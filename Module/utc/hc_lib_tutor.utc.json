@@ -110,11 +110,11 @@
   },
   "Color_Hair": {
     "type": "byte",
-    "value": 18
+    "value": 16
   },
   "Color_Skin": {
     "type": "byte",
-    "value": 16
+    "value": 164
   },
   "Color_Tattoo1": {
     "type": "byte",
