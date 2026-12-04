@@ -80,7 +80,15 @@
   },
   "TriggerList": {
     "type": "list",
-    "value": []
+    "value": [
+      {
+        "__struct_id": 1,
+        "Comment": {
+          "type": "cexostring",
+          "value": "Ascend to the Undercroft"
+        }
+      }
+    ]
   },
   "WaypointList": {
     "type": "list",

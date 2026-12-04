@@ -576,13 +576,6 @@
         "__struct_id": 9,
         "Comment": {
           "type": "cexostring",
-          "value": "Winch Door to Veiled Descent"
-        }
-      },
-      {
-        "__struct_id": 9,
-        "Comment": {
-          "type": "cexostring",
           "value": "Winch lintel"
         }
       },
@@ -604,13 +597,6 @@
         "__struct_id": 9,
         "Comment": {
           "type": "cexostring",
-          "value": "Quay Tunnel to Drowned Prism"
-        }
-      },
-      {
-        "__struct_id": 9,
-        "Comment": {
-          "type": "cexostring",
           "value": "Passage marker light"
         }
       },
@@ -619,13 +605,6 @@
         "Comment": {
           "type": "cexostring",
           "value": "Passage marker light"
-        }
-      },
-      {
-        "__struct_id": 9,
-        "Comment": {
-          "type": "cexostring",
-          "value": "Sluice Bulkhead to Old Quarter Underdrain"
         }
       },
       {
@@ -668,13 +647,6 @@
         "Comment": {
           "type": "cexostring",
           "value": "Sluice inspection lamp"
-        }
-      },
-      {
-        "__struct_id": 9,
-        "Comment": {
-          "type": "cexostring",
-          "value": "Freight Tunnel to Scraplands"
         }
       },
       {

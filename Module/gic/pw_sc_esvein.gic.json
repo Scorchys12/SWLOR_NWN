@@ -3643,13 +3643,6 @@
         "__struct_id": 9,
         "Comment": {
           "type": "cexostring",
-          "value": "Ruin Door to Veiled Descent"
-        }
-      },
-      {
-        "__struct_id": 9,
-        "Comment": {
-          "type": "cexostring",
           "value": "Passage marker light"
         }
       },

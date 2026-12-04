@@ -584,13 +584,6 @@
         "__struct_id": 9,
         "Comment": {
           "type": "cexostring",
-          "value": "Freight Door to Sluice Nine Exchange"
-        }
-      },
-      {
-        "__struct_id": 9,
-        "Comment": {
-          "type": "cexostring",
           "value": "Passage marker light"
         }
       },

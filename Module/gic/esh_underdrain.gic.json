@@ -261,13 +261,6 @@
         "__struct_id": 9,
         "Comment": {
           "type": "cexostring",
-          "value": "Service Hatch to Old Quarter Undercroft"
-        }
-      },
-      {
-        "__struct_id": 9,
-        "Comment": {
-          "type": "cexostring",
           "value": "Fixed ladder to the Quarter grate"
         }
       },
@@ -374,13 +367,6 @@
         "Comment": {
           "type": "cexostring",
           "value": "Condensation over the open sump"
-        }
-      },
-      {
-        "__struct_id": 9,
-        "Comment": {
-          "type": "cexostring",
-          "value": "Sluice Bulkhead to Sluice Nine Exchange"
         }
       },
       {

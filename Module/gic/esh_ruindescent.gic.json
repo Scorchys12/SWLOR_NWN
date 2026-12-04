@@ -1339,28 +1339,7 @@
         "__struct_id": 9,
         "Comment": {
           "type": "cexostring",
-          "value": "Ruin Door to Shattervein"
-        }
-      },
-      {
-        "__struct_id": 9,
-        "Comment": {
-          "type": "cexostring",
           "value": "Passage marker light"
-        }
-      },
-      {
-        "__struct_id": 9,
-        "Comment": {
-          "type": "cexostring",
-          "value": "Passage marker light"
-        }
-      },
-      {
-        "__struct_id": 9,
-        "Comment": {
-          "type": "cexostring",
-          "value": "Prism Door to Drowned Prism"
         }
       },
       {
@@ -1381,7 +1360,7 @@
         "__struct_id": 9,
         "Comment": {
           "type": "cexostring",
-          "value": "Winch Door to Sluice Nine Exchange"
+          "value": "Passage marker light"
         }
       },
       {

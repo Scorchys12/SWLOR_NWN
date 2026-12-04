@@ -1227,13 +1227,6 @@
         "__struct_id": 9,
         "Comment": {
           "type": "cexostring",
-          "value": "Basalt Door to Drowned Prism"
-        }
-      },
-      {
-        "__struct_id": 9,
-        "Comment": {
-          "type": "cexostring",
           "value": "Basalt stair lintel"
         }
       },

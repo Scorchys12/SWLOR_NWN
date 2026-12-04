@@ -360,7 +360,29 @@
   },
   "TriggerList": {
     "type": "list",
-    "value": []
+    "value": [
+      {
+        "__struct_id": 1,
+        "Comment": {
+          "type": "cexostring",
+          "value": "Return to the Old Quarter"
+        }
+      },
+      {
+        "__struct_id": 1,
+        "Comment": {
+          "type": "cexostring",
+          "value": "Descend to the Storehouse"
+        }
+      },
+      {
+        "__struct_id": 1,
+        "Comment": {
+          "type": "cexostring",
+          "value": "The Old Quarter Underdrain"
+        }
+      }
+    ]
   },
   "WaypointList": {
     "type": "list",
@@ -377,6 +399,13 @@
         "Comment": {
           "type": "cexostring",
           "value": "Storehouse Stair"
+        }
+      },
+      {
+        "__struct_id": 5,
+        "Comment": {
+          "type": "cexostring",
+          "value": "Old Quarter Underdrain Arrival"
         }
       }
     ]

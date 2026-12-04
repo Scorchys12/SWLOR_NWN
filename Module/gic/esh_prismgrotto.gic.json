@@ -1346,28 +1346,7 @@
         "__struct_id": 9,
         "Comment": {
           "type": "cexostring",
-          "value": "Cave Mouth to Veiled Descent"
-        }
-      },
-      {
-        "__struct_id": 9,
-        "Comment": {
-          "type": "cexostring",
           "value": "Passage marker light"
-        }
-      },
-      {
-        "__struct_id": 9,
-        "Comment": {
-          "type": "cexostring",
-          "value": "Passage marker light"
-        }
-      },
-      {
-        "__struct_id": 9,
-        "Comment": {
-          "type": "cexostring",
-          "value": "Quayside Cave to Sluice Nine Exchange"
         }
       },
       {
@@ -1388,7 +1367,7 @@
         "__struct_id": 9,
         "Comment": {
           "type": "cexostring",
-          "value": "Volcanic Fissure to Cinderheart Nexus"
+          "value": "Passage marker light"
         }
       },
       {
