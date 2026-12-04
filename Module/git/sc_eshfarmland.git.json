@@ -9163,10 +9163,9 @@
           "value": ""
         },
         "Description": {
-          "id": 12429,
           "type": "cexolocstring",
           "value": {
-            "0": ""
+            "0": "A silver-tailed crag cat with a favorite spot beneath the cafe chairs. Moonlight watches each visitor from there before tucking her paws back under her."
           }
         },
         "Dex": {
@@ -10156,7 +10155,7 @@
         },
         "Tag": {
           "type": "cexostring",
-          "value": "NW_CRAGCAT"
+          "value": "esh_farm_moonlight"
         },
         "Tail_New": {
           "type": "dword",
@@ -10266,10 +10265,9 @@
           "value": ""
         },
         "Description": {
-          "id": 12429,
           "type": "cexolocstring",
           "value": {
-            "0": "The attraction of the cafe."
+            "0": "The cafe's smallest attraction is a crag-cat kitten with paws she has yet to grow into. Starlight naps beside Moonlight by the heater and perks up at the clink of a cup of cream."
           }
         },
         "Dex": {
@@ -11259,7 +11257,7 @@
         },
         "Tag": {
           "type": "cexostring",
-          "value": "NW_CRAGCAT"
+          "value": "esh_farm_starlight"
         },
         "Tail_New": {
           "type": "dword",
