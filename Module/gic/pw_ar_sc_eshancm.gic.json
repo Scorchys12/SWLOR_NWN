@@ -5828,6 +5828,13 @@
           "type": "cexostring",
           "value": "Echani monk waypoint: es_monk_path_hc_20"
         }
+      },
+      {
+        "__struct_id": 5,
+        "Comment": {
+          "type": "cexostring",
+          "value": "Arrival point outside the front door of Highcrest Library."
+        }
       }
     ]
   }

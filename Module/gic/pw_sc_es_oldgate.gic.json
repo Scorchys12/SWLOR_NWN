@@ -5407,20 +5407,6 @@
         "__struct_id": 9,
         "Comment": {
           "type": "cexostring",
-          "value": ""
-        }
-      },
-      {
-        "__struct_id": 9,
-        "Comment": {
-          "type": "cexostring",
-          "value": ""
-        }
-      },
-      {
-        "__struct_id": 9,
-        "Comment": {
-          "type": "cexostring",
           "value": "Source: LOKPak v3 by Danmar"
         }
       },
@@ -8509,6 +8495,13 @@
         "Comment": {
           "type": "cexostring",
           "value": ""
+        }
+      },
+      {
+        "__struct_id": 9,
+        "Comment": {
+          "type": "cexostring",
+          "value": "Entrance to Old Quarter Undercroft at the sealed gate."
         }
       }
     ]
@@ -8579,6 +8572,13 @@
         "Comment": {
           "type": "cexostring",
           "value": ""
+        }
+      },
+      {
+        "__struct_id": 1,
+        "Comment": {
+          "type": "cexostring",
+          "value": "Grand Citadel District"
         }
       }
     ]
@@ -8843,6 +8843,20 @@
         "Comment": {
           "type": "cexostring",
           "value": "Echani monk waypoint: es_monk_path_old_grove"
+        }
+      },
+      {
+        "__struct_id": 5,
+        "Comment": {
+          "type": "cexostring",
+          "value": "Return from Old Quarter Undercroft. Faces the street."
+        }
+      },
+      {
+        "__struct_id": 5,
+        "Comment": {
+          "type": "cexostring",
+          "value": "Area transition arrival"
         }
       }
     ]
