@@ -1,0 +1,231 @@
+using System;
+using System.Collections.Generic;
+using SWLOR.Game.Server.Core;
+using SWLOR.Game.Server.Service;
+using SWLOR.Game.Server.Service.AnimationService;
+using SWLOR.Game.Server.Service.LogService;
+using SWLOR.NWN.API.NWScript.Enum;
+
+namespace SWLOR.Game.Server.Feature
+{
+    public static class HighcrestLibraryPupils
+    {
+        private const int DawnHour = 6;
+        private const int DuskHour = 18;
+        private const float ArrivalDistance = 0.8f;
+        private const int SparringInterval = 4;
+
+        internal static IReadOnlyList<string> StreetAndHallRoute { get; } = new[]
+        {
+            "hc_pupil_sg_01",
+            "hc_pupil_sg_02",
+            "hc_pupil_sg_portal",
+            "hc_pupil_hc_portal",
+            "WP_eshan_mcityside2",
+            "es_monk_path_hc_01",
+            "es_monk_path_hc_02",
+            "es_monk_path_hc_03",
+            "hc_pupil_hc_turn",
+            "hc_pupil_hc_arch",
+            "hc_library_out",
+            "hc_pupil_hc_door",
+            "hc_pupil_lib_door",
+            "hc_library_in",
+            "hc_pupil_lib_hall",
+            "hc_pupil_lib_gap",
+            "hc_pupil_lib_floor"
+        };
+
+        private static IDisposable _schedule;
+
+        [NWNEventHandler(ScriptName.OnModuleLoad)]
+        public static void Start()
+        {
+            _schedule?.Dispose();
+            _schedule = null;
+
+            if (!GetIsObjectValid(Area.GetAreaByResref("pw_sc_hclibrary")))
+                return;
+
+            var street = ResolveWaypoints(StreetAndHallRoute);
+            var endpoints = ResolveWaypoints(new[]
+            {
+                "hc_pupil_home_1", "hc_pupil_home_2", "hc_pupil_mat_1", "hc_pupil_mat_2"
+            });
+            if (street == null || endpoints == null)
+                return;
+
+            var pupils = new[]
+            {
+                new HighcrestLibraryPupil("hc_pupil_neris", endpoints[0], street, endpoints[2]),
+                new HighcrestLibraryPupil("hc_pupil_davin", endpoints[1], street, endpoints[3])
+            };
+            var beat = 0;
+            var attackerIndex = 0;
+
+            _schedule = Scheduler.ScheduleRepeating(() =>
+            {
+                var daylight = IsPracticeHours(GetTimeHour());
+                var bothAtMat = true;
+                var transferred = false;
+                foreach (var pupil in pupils)
+                    if (!FollowSchedule(pupil, daylight, ref transferred))
+                        bothAtMat = false;
+
+                if (!bothAtMat)
+                {
+                    beat = 0;
+                    return;
+                }
+
+                if (++beat >= SparringInterval)
+                {
+                    Spar(pupils[attackerIndex].Creature, pupils[1 - attackerIndex].Creature);
+                    attackerIndex = 1 - attackerIndex;
+                    beat = 0;
+                }
+            }, TimeSpan.FromSeconds(1));
+        }
+
+        internal static bool IsPracticeHours(int hour) => hour >= DawnHour && hour < DuskHour;
+
+        private static uint[] ResolveWaypoints(IReadOnlyList<string> tags)
+        {
+            var points = new uint[tags.Count];
+            for (var index = 0; index < tags.Count; index++)
+            {
+                var tag = tags[index];
+                var point = GetObjectByTag(tag);
+                if (!GetIsObjectValid(point) || GetObjectType(point) != ObjectType.Waypoint ||
+                    GetIsObjectValid(GetObjectByTag(tag, 1)))
+                {
+                    Log.Write(LogGroup.Error, $"Highcrest pupil route requires one waypoint tagged '{tag}'.");
+                    return null;
+                }
+                points[index] = point;
+            }
+            return points;
+        }
+
+        private static bool FollowSchedule(HighcrestLibraryPupil pupil, bool daylight, ref bool transferred)
+        {
+            if (!GetIsObjectValid(pupil.Creature))
+            {
+                if (!daylight)
+                    return false;
+
+                pupil.Creature = CreateObject(ObjectType.Creature, pupil.Resref, GetLocation(pupil.Route[0]));
+                pupil.Direction = 1;
+                pupil.TargetIndex = 1;
+                pupil.WalkTarget = OBJECT_INVALID;
+                if (!GetIsObjectValid(pupil.Creature))
+                    return false;
+            }
+
+            var creature = pupil.Creature;
+            if (GetIsDMPossessed(creature) || GetIsDead(creature) || GetIsInCombat(creature) ||
+                !GetCommandable(creature) || IsInConversation(creature))
+                return false;
+
+            var direction = daylight ? 1 : -1;
+            var lastIndex = pupil.Route.Length - 1;
+            if (pupil.Direction != direction)
+            {
+                StopWalking(pupil);
+                pupil.Direction = direction;
+                // Return to the last passage or corner before reversing through it.
+                pupil.TargetIndex = Math.Clamp(pupil.TargetIndex + direction, 0, lastIndex);
+            }
+
+            var target = pupil.Route[pupil.TargetIndex];
+            var area = GetArea(creature);
+            if (GetArea(target) != area)
+            {
+                var previousIndex = pupil.TargetIndex - direction;
+                if (previousIndex < 0 || previousIndex > lastIndex)
+                    return false;
+
+                var departure = pupil.Route[previousIndex];
+                if (GetArea(departure) != area)
+                    return false;
+                if (GetDistanceBetween(creature, departure) > ArrivalDistance)
+                    Walk(pupil, departure);
+                else if (!transferred)
+                {
+                    StopWalking(pupil);
+                    AssignCommand(creature, () => JumpToLocation(GetLocation(target)));
+                    transferred = true;
+                }
+                return false;
+            }
+
+            if (GetDistanceBetween(creature, target) > ArrivalDistance)
+            {
+                Walk(pupil, target);
+                return false;
+            }
+
+            StopWalking(pupil);
+            if (daylight && pupil.TargetIndex == lastIndex)
+                return GetCurrentAction(creature) == ActionType.Invalid;
+
+            if (!daylight && pupil.TargetIndex == 0)
+            {
+                DestroyObject(creature);
+                pupil.Creature = OBJECT_INVALID;
+                return false;
+            }
+
+            pupil.TargetIndex += direction;
+            return false;
+        }
+
+        private static void Walk(HighcrestLibraryPupil pupil, uint waypoint)
+        {
+            var creature = pupil.Creature;
+            var position = GetPosition(creature);
+            var action = GetCurrentAction(creature);
+
+            if (action == ActionType.MoveToPoint && GetIsObjectValid(pupil.WalkTarget))
+            {
+                if (pupil.WalkTarget == waypoint)
+                {
+                    if (System.Numerics.Vector3.DistanceSquared(position, pupil.LastPosition) >= 0.2f * 0.2f)
+                    {
+                        pupil.LastPosition = position;
+                        pupil.StillTicks = 0;
+                    }
+
+                    if (++pupil.StillTicks < 6)
+                        return;
+                }
+                StopWalking(pupil);
+            }
+            else if (action != ActionType.Invalid)
+            {
+                return;
+            }
+
+            pupil.WalkTarget = waypoint;
+            pupil.LastPosition = position;
+            pupil.StillTicks = 0;
+            AssignCommand(creature, () => ActionMoveToLocation(GetLocation(waypoint)));
+        }
+
+        private static void StopWalking(HighcrestLibraryPupil pupil)
+        {
+            if (GetIsObjectValid(pupil.WalkTarget) && GetCurrentAction(pupil.Creature) == ActionType.MoveToPoint)
+                ClearAllActions(false, pupil.Creature);
+
+            pupil.WalkTarget = OBJECT_INVALID;
+        }
+
+        private static void Spar(uint attacker, uint partner)
+        {
+            SetFacingPoint(GetPosition(partner), attacker);
+            SetFacingPoint(GetPosition(attacker), partner);
+            NamedAnimation.Play(attacker, AuthoredAnimation.Jab);
+            AssignCommand(partner, () => ActionPlayAnimation(Animation.FireForgetDodgeSide));
+        }
+    }
+}

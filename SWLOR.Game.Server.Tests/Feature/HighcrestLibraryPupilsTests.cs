@@ -1,0 +1,84 @@
+using System.Reflection;
+using System.Text;
+using System.Text.Json;
+using FluentAssertions;
+using NUnit.Framework;
+using SWLOR.Game.Server.Feature;
+
+namespace SWLOR.Game.Server.Tests.Feature;
+
+public class HighcrestLibraryPupilsTests
+{
+    private const BindingFlags ControllerMembers = BindingFlags.Static | BindingFlags.NonPublic;
+
+    [TestCase(0, false)]
+    [TestCase(5, false)]
+    [TestCase(6, true)]
+    [TestCase(12, true)]
+    [TestCase(17, true)]
+    [TestCase(18, false)]
+    [TestCase(23, false)]
+    public void Schedule_UsesWorldDawnAndDusk(int hour, bool daylight)
+    {
+        var schedule = typeof(HighcrestLibraryPupils).GetMethod("IsPracticeHours", ControllerMembers);
+        ((bool)schedule!.Invoke(null, new object[] { hour })!).Should().Be(daylight);
+    }
+
+    [Test]
+    public void BothPupils_TravelThroughTheThreeAreasToSeparateMatPositions()
+    {
+        var areas = new[] { "pw_ar_sc_eshanci", "pw_ar_sc_eshancm", "pw_sc_hclibrary" };
+        var waypoints = areas
+            .SelectMany(area => ReadList($"Module/git/{area}.git.json", "WaypointList")
+                .Select(waypoint => (Area: area, Tag: Value(waypoint, "Tag").GetString()!)))
+            .ToLookup(waypoint => waypoint.Tag, StringComparer.OrdinalIgnoreCase);
+        var commonRoute = (IReadOnlyList<string>)typeof(HighcrestLibraryPupils)
+            .GetProperty("StreetAndHallRoute", ControllerMembers)!.GetValue(null)!;
+
+        for (var pupil = 1; pupil <= 2; pupil++)
+        {
+            var route = new[] { $"hc_pupil_home_{pupil}" }
+                .Concat(commonRoute)
+                .Append($"hc_pupil_mat_{pupil}");
+            var routeAreas = route.Select(tag => waypoints[tag].Single().Area).ToArray();
+            var crossings = routeAreas.Where((area, index) => index == 0 || area != routeAreas[index - 1]);
+
+            crossings.Should().Equal(areas);
+        }
+    }
+
+    [Test]
+    public void Pupils_AreSafeToStageAndOnlyCreatedByTheirSchedule()
+    {
+        var routes = new[] { "pw_ar_sc_eshanci", "pw_ar_sc_eshancm", "pw_sc_hclibrary" };
+        var placed = routes.SelectMany(area => ReadList($"Module/git/{area}.git.json", "Creature List"))
+            .Select(creature => Value(creature, "Tag").GetString())
+            .ToArray();
+        foreach (var resref in new[] { "hc_pupil_neris", "hc_pupil_davin" })
+        {
+            using var blueprint = Read($"Module/utc/{resref}.utc.json");
+            Value(blueprint.RootElement, "Tag").GetString().Should().Be(resref);
+            Value(blueprint.RootElement, "TemplateResRef").GetString().Should().Be(resref);
+            Value(blueprint.RootElement, "Plot").GetInt32().Should().Be(1);
+            Value(blueprint.RootElement, "IsImmortal").GetInt32().Should().Be(1);
+            placed.Should().NotContain(resref);
+        }
+    }
+
+    private static JsonElement[] ReadList(string path, string field)
+    {
+        using var document = Read(path);
+        return Value(document.RootElement, field).EnumerateArray().Select(value => value.Clone()).ToArray();
+    }
+
+    private static JsonDocument Read(string path)
+    {
+        var root = new DirectoryInfo(TestContext.CurrentContext.TestDirectory);
+        while (root != null && !File.Exists(Path.Combine(root.FullName, "SWLOR.Game.Server.sln")))
+            root = root.Parent;
+
+        return JsonDocument.Parse(File.ReadAllText(Path.Combine(root!.FullName, path), Encoding.Latin1));
+    }
+
+    private static JsonElement Value(JsonElement element, string field) => element.GetProperty(field).GetProperty("value");
+}
