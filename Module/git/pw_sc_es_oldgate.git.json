@@ -1,55 +1,5 @@
 {
   "__data_type": "GIT ",
-  "VarTable": {
-    "type": "list",
-    "value": [
-      {
-        "__struct_id": 0,
-        "Name": {
-          "type": "cexostring",
-          "value": "WEATHER_HAZARD_SAFE"
-        },
-        "Type": {
-          "type": "dword",
-          "value": 1
-        },
-        "Value": {
-          "type": "int",
-          "value": 1
-        }
-      },
-      {
-        "__struct_id": 0,
-        "Name": {
-          "type": "cexostring",
-          "value": "EXPLORE_ACHIEVEMENT_ID"
-        },
-        "Type": {
-          "type": "dword",
-          "value": 1
-        },
-        "Value": {
-          "type": "int",
-          "value": 202
-        }
-      },
-      {
-        "__struct_id": 0,
-        "Name": {
-          "type": "cexostring",
-          "value": "MAP_KEY_ITEM_ID"
-        },
-        "Type": {
-          "type": "dword",
-          "value": 1
-        },
-        "Value": {
-          "type": "int",
-          "value": 2153
-        }
-      }
-    ]
-  },
   "AreaProperties": {
     "__struct_id": 100,
     "type": "struct",
@@ -1854,6 +1804,10 @@
           "type": "resref",
           "value": "esh_war_nara"
         },
+        "VarTable": {
+          "type": "list",
+          "value": []
+        },
         "WalkRate": {
           "type": "int",
           "value": 4
@@ -1965,10 +1919,6 @@
         "ZPosition": {
           "type": "float",
           "value": 0.0
-        },
-        "VarTable": {
-          "type": "list",
-          "value": []
         }
       },
       {
@@ -2260,6 +2210,10 @@
                   "0": "Practical work clothes worn by Ilya Venn in Eshan City's Old Quarter."
                 }
               },
+              "Dropable": {
+                "type": "byte",
+                "value": 0
+              },
               "Identified": {
                 "type": "byte",
                 "value": 1
@@ -2313,6 +2267,26 @@
               "TemplateResRef": {
                 "type": "resref",
                 "value": "es_oq_ilyawear"
+              },
+              "VarTable": {
+                "type": "list",
+                "value": [
+                  {
+                    "__struct_id": 0,
+                    "Name": {
+                      "type": "cexostring",
+                      "value": "NO_ECONOMY"
+                    },
+                    "Type": {
+                      "type": "dword",
+                      "value": 1
+                    },
+                    "Value": {
+                      "type": "int",
+                      "value": 1
+                    }
+                  }
+                ]
               },
               "xArmorPart_Belt": {
                 "type": "word",
@@ -2389,30 +2363,6 @@
               "xArmorPart_Torso": {
                 "type": "word",
                 "value": 53
-              },
-              "VarTable": {
-                "type": "list",
-                "value": [
-                  {
-                    "__struct_id": 0,
-                    "Name": {
-                      "type": "cexostring",
-                      "value": "NO_ECONOMY"
-                    },
-                    "Type": {
-                      "type": "dword",
-                      "value": 1
-                    },
-                    "Value": {
-                      "type": "int",
-                      "value": 1
-                    }
-                  }
-                ]
-              },
-              "Dropable": {
-                "type": "byte",
-                "value": 0
               }
             }
           ]
@@ -2540,6 +2490,10 @@
         "IsPC": {
           "type": "byte",
           "value": 0
+        },
+        "ItemList": {
+          "type": "list",
+          "value": []
         },
         "LastName": {
           "type": "cexolocstring",
@@ -2880,6 +2834,56 @@
           "type": "resref",
           "value": "es_oq_ilya"
         },
+        "VarTable": {
+          "type": "list",
+          "value": [
+            {
+              "__struct_id": 0,
+              "Name": {
+                "type": "cexostring",
+                "value": "AI_FLAGS"
+              },
+              "Type": {
+                "type": "dword",
+                "value": 1
+              },
+              "Value": {
+                "type": "int",
+                "value": 0
+              }
+            },
+            {
+              "__struct_id": 0,
+              "Name": {
+                "type": "cexostring",
+                "value": "ESHAN_PATROL_ROUTE"
+              },
+              "Type": {
+                "type": "dword",
+                "value": 3
+              },
+              "Value": {
+                "type": "cexostring",
+                "value": "eoq_ilya_1,eoq_ilya_2,eoq_ilya_3,eoq_ilya_4"
+              }
+            },
+            {
+              "__struct_id": 0,
+              "Name": {
+                "type": "cexostring",
+                "value": "ESHAN_PATROL_PAUSE_SECONDS"
+              },
+              "Type": {
+                "type": "dword",
+                "value": 1
+              },
+              "Value": {
+                "type": "int",
+                "value": 6
+              }
+            }
+          ]
+        },
         "WalkRate": {
           "type": "int",
           "value": 4
@@ -2972,77 +2976,23 @@
           "type": "word",
           "value": 1
         },
-        "VarTable": {
-          "type": "list",
-          "value": [
-            {
-              "__struct_id": 0,
-              "Name": {
-                "type": "cexostring",
-                "value": "AI_FLAGS"
-              },
-              "Type": {
-                "type": "dword",
-                "value": 1
-              },
-              "Value": {
-                "type": "int",
-                "value": 0
-              }
-            },
-            {
-              "__struct_id": 0,
-              "Name": {
-                "type": "cexostring",
-                "value": "ESHAN_PATROL_ROUTE"
-              },
-              "Type": {
-                "type": "dword",
-                "value": 3
-              },
-              "Value": {
-                "type": "cexostring",
-                "value": "eoq_ilya_1,eoq_ilya_2,eoq_ilya_3,eoq_ilya_4"
-              }
-            },
-            {
-              "__struct_id": 0,
-              "Name": {
-                "type": "cexostring",
-                "value": "ESHAN_PATROL_PAUSE_SECONDS"
-              },
-              "Type": {
-                "type": "dword",
-                "value": 1
-              },
-              "Value": {
-                "type": "int",
-                "value": 6
-              }
-            }
-          ]
-        },
-        "ItemList": {
-          "type": "list",
-          "value": []
+        "XOrientation": {
+          "type": "float",
+          "value": 1.0
         },
         "XPosition": {
           "type": "float",
           "value": 71.0
+        },
+        "YOrientation": {
+          "type": "float",
+          "value": 0.0
         },
         "YPosition": {
           "type": "float",
           "value": 21.0
         },
         "ZPosition": {
-          "type": "float",
-          "value": 0.0
-        },
-        "XOrientation": {
-          "type": "float",
-          "value": 1.0
-        },
-        "YOrientation": {
           "type": "float",
           "value": 0.0
         }
@@ -3336,6 +3286,10 @@
                   "0": "Practical work clothes worn by Cerin Tal in Eshan City's Old Quarter."
                 }
               },
+              "Dropable": {
+                "type": "byte",
+                "value": 0
+              },
               "Identified": {
                 "type": "byte",
                 "value": 1
@@ -3389,6 +3343,26 @@
               "TemplateResRef": {
                 "type": "resref",
                 "value": "es_oq_cerinwear"
+              },
+              "VarTable": {
+                "type": "list",
+                "value": [
+                  {
+                    "__struct_id": 0,
+                    "Name": {
+                      "type": "cexostring",
+                      "value": "NO_ECONOMY"
+                    },
+                    "Type": {
+                      "type": "dword",
+                      "value": 1
+                    },
+                    "Value": {
+                      "type": "int",
+                      "value": 1
+                    }
+                  }
+                ]
               },
               "xArmorPart_Belt": {
                 "type": "word",
@@ -3465,30 +3439,6 @@
               "xArmorPart_Torso": {
                 "type": "word",
                 "value": 27
-              },
-              "VarTable": {
-                "type": "list",
-                "value": [
-                  {
-                    "__struct_id": 0,
-                    "Name": {
-                      "type": "cexostring",
-                      "value": "NO_ECONOMY"
-                    },
-                    "Type": {
-                      "type": "dword",
-                      "value": 1
-                    },
-                    "Value": {
-                      "type": "int",
-                      "value": 1
-                    }
-                  }
-                ]
-              },
-              "Dropable": {
-                "type": "byte",
-                "value": 0
               }
             }
           ]
@@ -3616,6 +3566,10 @@
         "IsPC": {
           "type": "byte",
           "value": 0
+        },
+        "ItemList": {
+          "type": "list",
+          "value": []
         },
         "LastName": {
           "type": "cexolocstring",
@@ -3956,6 +3910,56 @@
           "type": "resref",
           "value": "es_oq_cerin"
         },
+        "VarTable": {
+          "type": "list",
+          "value": [
+            {
+              "__struct_id": 0,
+              "Name": {
+                "type": "cexostring",
+                "value": "AI_FLAGS"
+              },
+              "Type": {
+                "type": "dword",
+                "value": 1
+              },
+              "Value": {
+                "type": "int",
+                "value": 0
+              }
+            },
+            {
+              "__struct_id": 0,
+              "Name": {
+                "type": "cexostring",
+                "value": "ESHAN_PATROL_ROUTE"
+              },
+              "Type": {
+                "type": "dword",
+                "value": 3
+              },
+              "Value": {
+                "type": "cexostring",
+                "value": "eoq_cerin_1,eoq_cerin_2,eoq_cerin_3,eoq_cerin_4"
+              }
+            },
+            {
+              "__struct_id": 0,
+              "Name": {
+                "type": "cexostring",
+                "value": "ESHAN_PATROL_PAUSE_SECONDS"
+              },
+              "Type": {
+                "type": "dword",
+                "value": 1
+              },
+              "Value": {
+                "type": "int",
+                "value": 6
+              }
+            }
+          ]
+        },
         "WalkRate": {
           "type": "int",
           "value": 4
@@ -4048,77 +4052,23 @@
           "type": "word",
           "value": 1
         },
-        "VarTable": {
-          "type": "list",
-          "value": [
-            {
-              "__struct_id": 0,
-              "Name": {
-                "type": "cexostring",
-                "value": "AI_FLAGS"
-              },
-              "Type": {
-                "type": "dword",
-                "value": 1
-              },
-              "Value": {
-                "type": "int",
-                "value": 0
-              }
-            },
-            {
-              "__struct_id": 0,
-              "Name": {
-                "type": "cexostring",
-                "value": "ESHAN_PATROL_ROUTE"
-              },
-              "Type": {
-                "type": "dword",
-                "value": 3
-              },
-              "Value": {
-                "type": "cexostring",
-                "value": "eoq_cerin_1,eoq_cerin_2,eoq_cerin_3,eoq_cerin_4"
-              }
-            },
-            {
-              "__struct_id": 0,
-              "Name": {
-                "type": "cexostring",
-                "value": "ESHAN_PATROL_PAUSE_SECONDS"
-              },
-              "Type": {
-                "type": "dword",
-                "value": 1
-              },
-              "Value": {
-                "type": "int",
-                "value": 6
-              }
-            }
-          ]
-        },
-        "ItemList": {
-          "type": "list",
-          "value": []
+        "XOrientation": {
+          "type": "float",
+          "value": 1.0
         },
         "XPosition": {
           "type": "float",
           "value": 71.0
+        },
+        "YOrientation": {
+          "type": "float",
+          "value": 0.0
         },
         "YPosition": {
           "type": "float",
           "value": 44.0
         },
         "ZPosition": {
-          "type": "float",
-          "value": 0.0
-        },
-        "XOrientation": {
-          "type": "float",
-          "value": 1.0
-        },
-        "YOrientation": {
           "type": "float",
           "value": 0.0
         }
@@ -4412,6 +4362,10 @@
                   "0": "A fitted practice coat worn by Toren Senn in Eshan City's Old Quarter."
                 }
               },
+              "Dropable": {
+                "type": "byte",
+                "value": 0
+              },
               "Identified": {
                 "type": "byte",
                 "value": 1
@@ -4465,6 +4419,26 @@
               "TemplateResRef": {
                 "type": "resref",
                 "value": "es_oq_torenwear"
+              },
+              "VarTable": {
+                "type": "list",
+                "value": [
+                  {
+                    "__struct_id": 0,
+                    "Name": {
+                      "type": "cexostring",
+                      "value": "NO_ECONOMY"
+                    },
+                    "Type": {
+                      "type": "dword",
+                      "value": 1
+                    },
+                    "Value": {
+                      "type": "int",
+                      "value": 1
+                    }
+                  }
+                ]
               },
               "xArmorPart_Belt": {
                 "type": "word",
@@ -4541,30 +4515,6 @@
               "xArmorPart_Torso": {
                 "type": "word",
                 "value": 27
-              },
-              "VarTable": {
-                "type": "list",
-                "value": [
-                  {
-                    "__struct_id": 0,
-                    "Name": {
-                      "type": "cexostring",
-                      "value": "NO_ECONOMY"
-                    },
-                    "Type": {
-                      "type": "dword",
-                      "value": 1
-                    },
-                    "Value": {
-                      "type": "int",
-                      "value": 1
-                    }
-                  }
-                ]
-              },
-              "Dropable": {
-                "type": "byte",
-                "value": 0
               }
             }
           ]
@@ -4692,6 +4642,10 @@
         "IsPC": {
           "type": "byte",
           "value": 0
+        },
+        "ItemList": {
+          "type": "list",
+          "value": []
         },
         "LastName": {
           "type": "cexolocstring",
@@ -5032,6 +4986,56 @@
           "type": "resref",
           "value": "es_oq_toren"
         },
+        "VarTable": {
+          "type": "list",
+          "value": [
+            {
+              "__struct_id": 0,
+              "Name": {
+                "type": "cexostring",
+                "value": "AI_FLAGS"
+              },
+              "Type": {
+                "type": "dword",
+                "value": 1
+              },
+              "Value": {
+                "type": "int",
+                "value": 0
+              }
+            },
+            {
+              "__struct_id": 0,
+              "Name": {
+                "type": "cexostring",
+                "value": "ESHAN_PATROL_ROUTE"
+              },
+              "Type": {
+                "type": "dword",
+                "value": 3
+              },
+              "Value": {
+                "type": "cexostring",
+                "value": "eoq_toren_1,eoq_toren_2,eoq_toren_3,eoq_toren_4"
+              }
+            },
+            {
+              "__struct_id": 0,
+              "Name": {
+                "type": "cexostring",
+                "value": "ESHAN_PATROL_PAUSE_SECONDS"
+              },
+              "Type": {
+                "type": "dword",
+                "value": 1
+              },
+              "Value": {
+                "type": "int",
+                "value": 6
+              }
+            }
+          ]
+        },
         "WalkRate": {
           "type": "int",
           "value": 4
@@ -5124,77 +5128,23 @@
           "type": "word",
           "value": 1
         },
-        "VarTable": {
-          "type": "list",
-          "value": [
-            {
-              "__struct_id": 0,
-              "Name": {
-                "type": "cexostring",
-                "value": "AI_FLAGS"
-              },
-              "Type": {
-                "type": "dword",
-                "value": 1
-              },
-              "Value": {
-                "type": "int",
-                "value": 0
-              }
-            },
-            {
-              "__struct_id": 0,
-              "Name": {
-                "type": "cexostring",
-                "value": "ESHAN_PATROL_ROUTE"
-              },
-              "Type": {
-                "type": "dword",
-                "value": 3
-              },
-              "Value": {
-                "type": "cexostring",
-                "value": "eoq_toren_1,eoq_toren_2,eoq_toren_3,eoq_toren_4"
-              }
-            },
-            {
-              "__struct_id": 0,
-              "Name": {
-                "type": "cexostring",
-                "value": "ESHAN_PATROL_PAUSE_SECONDS"
-              },
-              "Type": {
-                "type": "dword",
-                "value": 1
-              },
-              "Value": {
-                "type": "int",
-                "value": 6
-              }
-            }
-          ]
-        },
-        "ItemList": {
-          "type": "list",
-          "value": []
+        "XOrientation": {
+          "type": "float",
+          "value": 1.0
         },
         "XPosition": {
           "type": "float",
           "value": 71.0
+        },
+        "YOrientation": {
+          "type": "float",
+          "value": 0.0
         },
         "YPosition": {
           "type": "float",
           "value": 89.0
         },
         "ZPosition": {
-          "type": "float",
-          "value": 0.0
-        },
-        "XOrientation": {
-          "type": "float",
-          "value": 1.0
-        },
-        "YOrientation": {
           "type": "float",
           "value": 0.0
         }
@@ -5488,6 +5438,10 @@
                   "0": "Practical work clothes worn by Sera Vey in Eshan City's Old Quarter."
                 }
               },
+              "Dropable": {
+                "type": "byte",
+                "value": 0
+              },
               "Identified": {
                 "type": "byte",
                 "value": 1
@@ -5541,6 +5495,26 @@
               "TemplateResRef": {
                 "type": "resref",
                 "value": "es_oq_serawear"
+              },
+              "VarTable": {
+                "type": "list",
+                "value": [
+                  {
+                    "__struct_id": 0,
+                    "Name": {
+                      "type": "cexostring",
+                      "value": "NO_ECONOMY"
+                    },
+                    "Type": {
+                      "type": "dword",
+                      "value": 1
+                    },
+                    "Value": {
+                      "type": "int",
+                      "value": 1
+                    }
+                  }
+                ]
               },
               "xArmorPart_Belt": {
                 "type": "word",
@@ -5617,30 +5591,6 @@
               "xArmorPart_Torso": {
                 "type": "word",
                 "value": 53
-              },
-              "VarTable": {
-                "type": "list",
-                "value": [
-                  {
-                    "__struct_id": 0,
-                    "Name": {
-                      "type": "cexostring",
-                      "value": "NO_ECONOMY"
-                    },
-                    "Type": {
-                      "type": "dword",
-                      "value": 1
-                    },
-                    "Value": {
-                      "type": "int",
-                      "value": 1
-                    }
-                  }
-                ]
-              },
-              "Dropable": {
-                "type": "byte",
-                "value": 0
               }
             }
           ]
@@ -5768,6 +5718,10 @@
         "IsPC": {
           "type": "byte",
           "value": 0
+        },
+        "ItemList": {
+          "type": "list",
+          "value": []
         },
         "LastName": {
           "type": "cexolocstring",
@@ -6108,6 +6062,56 @@
           "type": "resref",
           "value": "es_oq_sera"
         },
+        "VarTable": {
+          "type": "list",
+          "value": [
+            {
+              "__struct_id": 0,
+              "Name": {
+                "type": "cexostring",
+                "value": "AI_FLAGS"
+              },
+              "Type": {
+                "type": "dword",
+                "value": 1
+              },
+              "Value": {
+                "type": "int",
+                "value": 0
+              }
+            },
+            {
+              "__struct_id": 0,
+              "Name": {
+                "type": "cexostring",
+                "value": "ESHAN_PATROL_ROUTE"
+              },
+              "Type": {
+                "type": "dword",
+                "value": 3
+              },
+              "Value": {
+                "type": "cexostring",
+                "value": "eoq_sera_1,eoq_sera_2,eoq_sera_3,eoq_sera_4"
+              }
+            },
+            {
+              "__struct_id": 0,
+              "Name": {
+                "type": "cexostring",
+                "value": "ESHAN_PATROL_PAUSE_SECONDS"
+              },
+              "Type": {
+                "type": "dword",
+                "value": 1
+              },
+              "Value": {
+                "type": "int",
+                "value": 6
+              }
+            }
+          ]
+        },
         "WalkRate": {
           "type": "int",
           "value": 4
@@ -6200,77 +6204,23 @@
           "type": "word",
           "value": 1
         },
-        "VarTable": {
-          "type": "list",
-          "value": [
-            {
-              "__struct_id": 0,
-              "Name": {
-                "type": "cexostring",
-                "value": "AI_FLAGS"
-              },
-              "Type": {
-                "type": "dword",
-                "value": 1
-              },
-              "Value": {
-                "type": "int",
-                "value": 0
-              }
-            },
-            {
-              "__struct_id": 0,
-              "Name": {
-                "type": "cexostring",
-                "value": "ESHAN_PATROL_ROUTE"
-              },
-              "Type": {
-                "type": "dword",
-                "value": 3
-              },
-              "Value": {
-                "type": "cexostring",
-                "value": "eoq_sera_1,eoq_sera_2,eoq_sera_3,eoq_sera_4"
-              }
-            },
-            {
-              "__struct_id": 0,
-              "Name": {
-                "type": "cexostring",
-                "value": "ESHAN_PATROL_PAUSE_SECONDS"
-              },
-              "Type": {
-                "type": "dword",
-                "value": 1
-              },
-              "Value": {
-                "type": "int",
-                "value": 6
-              }
-            }
-          ]
-        },
-        "ItemList": {
-          "type": "list",
-          "value": []
+        "XOrientation": {
+          "type": "float",
+          "value": 1.0
         },
         "XPosition": {
           "type": "float",
           "value": 67.0
+        },
+        "YOrientation": {
+          "type": "float",
+          "value": 0.0
         },
         "YPosition": {
           "type": "float",
           "value": 106.0
         },
         "ZPosition": {
-          "type": "float",
-          "value": 0.0
-        },
-        "XOrientation": {
-          "type": "float",
-          "value": 1.0
-        },
-        "YOrientation": {
           "type": "float",
           "value": 0.0
         }
@@ -176751,460 +176701,6 @@
         },
         "Appearance": {
           "type": "dword",
-          "value": 32001
-        },
-        "AutoRemoveKey": {
-          "type": "byte",
-          "value": 0
-        },
-        "Bearing": {
-          "type": "float",
-          "value": -0.6872232556343079
-        },
-        "BodyBag": {
-          "type": "byte",
-          "value": 0
-        },
-        "CloseLockDC": {
-          "type": "byte",
-          "value": 0
-        },
-        "Conversation": {
-          "type": "resref",
-          "value": ""
-        },
-        "CurrentHP": {
-          "type": "short",
-          "value": 10
-        },
-        "Description": {
-          "type": "cexolocstring",
-          "value": {
-            "0": ""
-          }
-        },
-        "DisarmDC": {
-          "type": "byte",
-          "value": 0
-        },
-        "Faction": {
-          "type": "dword",
-          "value": 3
-        },
-        "Fort": {
-          "type": "byte",
-          "value": 5
-        },
-        "Hardness": {
-          "type": "byte",
-          "value": 5
-        },
-        "HasInventory": {
-          "type": "byte",
-          "value": 0
-        },
-        "HP": {
-          "type": "short",
-          "value": 10
-        },
-        "Interruptable": {
-          "type": "byte",
-          "value": 1
-        },
-        "KeyName": {
-          "type": "cexostring",
-          "value": ""
-        },
-        "KeyRequired": {
-          "type": "byte",
-          "value": 0
-        },
-        "Lockable": {
-          "type": "byte",
-          "value": 1
-        },
-        "Locked": {
-          "type": "byte",
-          "value": 0
-        },
-        "LocName": {
-          "type": "cexolocstring",
-          "value": {
-            "0": "[SWTOR] Cargo Stack 2"
-          }
-        },
-        "OnClick": {
-          "type": "resref",
-          "value": ""
-        },
-        "OnClosed": {
-          "type": "resref",
-          "value": ""
-        },
-        "OnDamaged": {
-          "type": "resref",
-          "value": ""
-        },
-        "OnDeath": {
-          "type": "resref",
-          "value": ""
-        },
-        "OnDisarm": {
-          "type": "resref",
-          "value": ""
-        },
-        "OnHeartbeat": {
-          "type": "resref",
-          "value": ""
-        },
-        "OnInvDisturbed": {
-          "type": "resref",
-          "value": ""
-        },
-        "OnLock": {
-          "type": "resref",
-          "value": ""
-        },
-        "OnMeleeAttacked": {
-          "type": "resref",
-          "value": ""
-        },
-        "OnOpen": {
-          "type": "resref",
-          "value": ""
-        },
-        "OnSpellCastAt": {
-          "type": "resref",
-          "value": ""
-        },
-        "OnTrapTriggered": {
-          "type": "resref",
-          "value": ""
-        },
-        "OnUnlock": {
-          "type": "resref",
-          "value": ""
-        },
-        "OnUsed": {
-          "type": "resref",
-          "value": ""
-        },
-        "OnUserDefined": {
-          "type": "resref",
-          "value": ""
-        },
-        "OpenLockDC": {
-          "type": "byte",
-          "value": 0
-        },
-        "Plot": {
-          "type": "byte",
-          "value": 0
-        },
-        "PortraitId": {
-          "type": "word",
-          "value": 0
-        },
-        "Ref": {
-          "type": "byte",
-          "value": 0
-        },
-        "Static": {
-          "type": "byte",
-          "value": 1
-        },
-        "Tag": {
-          "type": "cexostring",
-          "value": ""
-        },
-        "TemplateResRef": {
-          "type": "resref",
-          "value": "_mdrn_pl_carpt04"
-        },
-        "TrapDetectable": {
-          "type": "byte",
-          "value": 1
-        },
-        "TrapDetectDC": {
-          "type": "byte",
-          "value": 0
-        },
-        "TrapDisarmable": {
-          "type": "byte",
-          "value": 1
-        },
-        "TrapFlag": {
-          "type": "byte",
-          "value": 0
-        },
-        "TrapOneShot": {
-          "type": "byte",
-          "value": 1
-        },
-        "TrapType": {
-          "type": "byte",
-          "value": 0
-        },
-        "Type": {
-          "type": "byte",
-          "value": 0
-        },
-        "Useable": {
-          "type": "byte",
-          "value": 0
-        },
-        "Will": {
-          "type": "byte",
-          "value": 0
-        },
-        "X": {
-          "type": "float",
-          "value": 70.79930114746094
-        },
-        "Y": {
-          "type": "float",
-          "value": 123.8076553344727
-        },
-        "Z": {
-          "type": "float",
-          "value": -5.222045729169622e-006
-        }
-      },
-      {
-        "__struct_id": 9,
-        "AnimationState": {
-          "type": "byte",
-          "value": 0
-        },
-        "Appearance": {
-          "type": "dword",
-          "value": 32001
-        },
-        "AutoRemoveKey": {
-          "type": "byte",
-          "value": 0
-        },
-        "Bearing": {
-          "type": "float",
-          "value": -0.0
-        },
-        "BodyBag": {
-          "type": "byte",
-          "value": 0
-        },
-        "CloseLockDC": {
-          "type": "byte",
-          "value": 0
-        },
-        "Conversation": {
-          "type": "resref",
-          "value": ""
-        },
-        "CurrentHP": {
-          "type": "short",
-          "value": 10
-        },
-        "Description": {
-          "type": "cexolocstring",
-          "value": {
-            "0": ""
-          }
-        },
-        "DisarmDC": {
-          "type": "byte",
-          "value": 0
-        },
-        "Faction": {
-          "type": "dword",
-          "value": 3
-        },
-        "Fort": {
-          "type": "byte",
-          "value": 5
-        },
-        "Hardness": {
-          "type": "byte",
-          "value": 5
-        },
-        "HasInventory": {
-          "type": "byte",
-          "value": 0
-        },
-        "HP": {
-          "type": "short",
-          "value": 10
-        },
-        "Interruptable": {
-          "type": "byte",
-          "value": 1
-        },
-        "KeyName": {
-          "type": "cexostring",
-          "value": ""
-        },
-        "KeyRequired": {
-          "type": "byte",
-          "value": 0
-        },
-        "Lockable": {
-          "type": "byte",
-          "value": 1
-        },
-        "Locked": {
-          "type": "byte",
-          "value": 0
-        },
-        "LocName": {
-          "type": "cexolocstring",
-          "value": {
-            "0": "[SWTOR] Cargo Stack 2"
-          }
-        },
-        "OnClick": {
-          "type": "resref",
-          "value": ""
-        },
-        "OnClosed": {
-          "type": "resref",
-          "value": ""
-        },
-        "OnDamaged": {
-          "type": "resref",
-          "value": ""
-        },
-        "OnDeath": {
-          "type": "resref",
-          "value": ""
-        },
-        "OnDisarm": {
-          "type": "resref",
-          "value": ""
-        },
-        "OnHeartbeat": {
-          "type": "resref",
-          "value": ""
-        },
-        "OnInvDisturbed": {
-          "type": "resref",
-          "value": ""
-        },
-        "OnLock": {
-          "type": "resref",
-          "value": ""
-        },
-        "OnMeleeAttacked": {
-          "type": "resref",
-          "value": ""
-        },
-        "OnOpen": {
-          "type": "resref",
-          "value": ""
-        },
-        "OnSpellCastAt": {
-          "type": "resref",
-          "value": ""
-        },
-        "OnTrapTriggered": {
-          "type": "resref",
-          "value": ""
-        },
-        "OnUnlock": {
-          "type": "resref",
-          "value": ""
-        },
-        "OnUsed": {
-          "type": "resref",
-          "value": ""
-        },
-        "OnUserDefined": {
-          "type": "resref",
-          "value": ""
-        },
-        "OpenLockDC": {
-          "type": "byte",
-          "value": 0
-        },
-        "Plot": {
-          "type": "byte",
-          "value": 0
-        },
-        "PortraitId": {
-          "type": "word",
-          "value": 0
-        },
-        "Ref": {
-          "type": "byte",
-          "value": 0
-        },
-        "Static": {
-          "type": "byte",
-          "value": 1
-        },
-        "Tag": {
-          "type": "cexostring",
-          "value": ""
-        },
-        "TemplateResRef": {
-          "type": "resref",
-          "value": "_mdrn_pl_carpt04"
-        },
-        "TrapDetectable": {
-          "type": "byte",
-          "value": 1
-        },
-        "TrapDetectDC": {
-          "type": "byte",
-          "value": 0
-        },
-        "TrapDisarmable": {
-          "type": "byte",
-          "value": 1
-        },
-        "TrapFlag": {
-          "type": "byte",
-          "value": 0
-        },
-        "TrapOneShot": {
-          "type": "byte",
-          "value": 1
-        },
-        "TrapType": {
-          "type": "byte",
-          "value": 0
-        },
-        "Type": {
-          "type": "byte",
-          "value": 0
-        },
-        "Useable": {
-          "type": "byte",
-          "value": 0
-        },
-        "Will": {
-          "type": "byte",
-          "value": 0
-        },
-        "X": {
-          "type": "float",
-          "value": 75.99299621582031
-        },
-        "Y": {
-          "type": "float",
-          "value": 121.7570190429688
-        },
-        "Z": {
-          "type": "float",
-          "value": -5.222045729169622e-006
-        }
-      },
-      {
-        "__struct_id": 9,
-        "AnimationState": {
-          "type": "byte",
-          "value": 0
-        },
-        "Appearance": {
-          "type": "dword",
           "value": 31923
         },
         "AutoRemoveKey": {
@@ -279817,7 +279313,7 @@
                     },
                     "XOrientation": {
                       "type": "float",
-                      "value": 1.750761531490164E-26
+                      "value": 1.750761531490164e-026
                     },
                     "XPosition": {
                       "type": "float",
@@ -283262,7 +282758,7 @@
                     },
                     "XOrientation": {
                       "type": "float",
-                      "value": 1.401298464324817E-44
+                      "value": 1.401298464324817e-044
                     },
                     "XPosition": {
                       "type": "float",
@@ -284884,7 +284380,7 @@
                     },
                     "XOrientation": {
                       "type": "float",
-                      "value": 1.282319285935207E-26
+                      "value": 1.282319285935207e-026
                     },
                     "XPosition": {
                       "type": "float",
@@ -285899,7 +285395,7 @@
         },
         "XOrientation": {
           "type": "float",
-          "value": 1.541428310757299E-44
+          "value": 1.541428310757299e-044
         },
         "XPosition": {
           "type": "float",
@@ -285915,7 +285411,7 @@
         },
         "ZPosition": {
           "type": "float",
-          "value": 2.384185791015625E-07
+          "value": 2.384185791015625e-007
         }
       },
       {
@@ -292182,7 +291678,7 @@
                     },
                     "XOrientation": {
                       "type": "float",
-                      "value": 1.804593066506658E-32
+                      "value": 1.804593066506658e-032
                     },
                     "XPosition": {
                       "type": "float",
@@ -292397,7 +291893,7 @@
         },
         "XPosition": {
           "type": "float",
-          "value": 95.4582290649414
+          "value": 95.45822906494141
         },
         "YOrientation": {
           "type": "float",
@@ -292409,7 +291905,7 @@
         },
         "ZPosition": {
           "type": "float",
-          "value": 9.5367431640625E-07
+          "value": 9.5367431640625e-007
         }
       },
       {
@@ -295873,7 +295369,7 @@
                     },
                     "XOrientation": {
                       "type": "float",
-                      "value": 4.876518655850363E-43
+                      "value": 4.876518655850363e-043
                     },
                     "XPosition": {
                       "type": "float",
@@ -297022,7 +296518,7 @@
                     },
                     "XOrientation": {
                       "type": "float",
-                      "value": 9.614538105220539E-27
+                      "value": 9.614538105220539e-027
                     },
                     "XPosition": {
                       "type": "float",
@@ -297424,7 +296920,7 @@
                     },
                     "XOrientation": {
                       "type": "float",
-                      "value": 9.611715462294045E-27
+                      "value": 9.611715462294045e-027
                     },
                     "XPosition": {
                       "type": "float",
@@ -297826,7 +297322,7 @@
                     },
                     "XOrientation": {
                       "type": "float",
-                      "value": 9.609361205530026E-27
+                      "value": 9.609361205530026e-027
                     },
                     "XPosition": {
                       "type": "float",
@@ -298228,7 +297724,7 @@
                     },
                     "XOrientation": {
                       "type": "float",
-                      "value": 9.605700397891735E-27
+                      "value": 9.605700397891735e-027
                     },
                     "XPosition": {
                       "type": "float",
@@ -298467,11 +297963,11 @@
         },
         "XOrientation": {
           "type": "float",
-          "value": 1.541428310757299E-44
+          "value": 1.541428310757299e-044
         },
         "XPosition": {
           "type": "float",
-          "value": 95.4119644165039
+          "value": 95.41196441650391
         },
         "YOrientation": {
           "type": "float",
@@ -298483,7 +297979,7 @@
         },
         "ZPosition": {
           "type": "float",
-          "value": 7.152557373046875E-07
+          "value": 7.152557373046875e-007
         }
       },
       {
@@ -302042,7 +301538,7 @@
                     },
                     "XOrientation": {
                       "type": "float",
-                      "value": 1.401298464324817E-45
+                      "value": 1.401298464324817e-045
                     },
                     "XPosition": {
                       "type": "float",
@@ -302231,7 +301727,7 @@
                     },
                     "XOrientation": {
                       "type": "float",
-                      "value": 1.401298464324817E-45
+                      "value": 1.401298464324817e-045
                     },
                     "XPosition": {
                       "type": "float",
@@ -304899,7 +304395,7 @@
         },
         "XOrientation": {
           "type": "float",
-          "value": 1.541428310757299E-44
+          "value": 1.541428310757299e-044
         },
         "XPosition": {
           "type": "float",
@@ -304915,7 +304411,7 @@
         },
         "ZPosition": {
           "type": "float",
-          "value": 2.384185791015625E-07
+          "value": 2.384185791015625e-007
         }
       },
       {
@@ -305154,7 +304650,7 @@
                     },
                     "XOrientation": {
                       "type": "float",
-                      "value": 3.710358073839251E-41
+                      "value": 3.710358073839251e-041
                     },
                     "XPosition": {
                       "type": "float",
@@ -305834,7 +305330,7 @@
                     },
                     "XOrientation": {
                       "type": "float",
-                      "value": 1.914953765886433E-36
+                      "value": 1.914953765886433e-036
                     },
                     "XPosition": {
                       "type": "float",
@@ -306482,7 +305978,7 @@
                     },
                     "XOrientation": {
                       "type": "float",
-                      "value": 1.914121506702501E-36
+                      "value": 1.914121506702501e-036
                     },
                     "XPosition": {
                       "type": "float",
@@ -308458,7 +307954,7 @@
                     },
                     "XOrientation": {
                       "type": "float",
-                      "value": 3.85202934858249E-41
+                      "value": 3.85202934858249e-041
                     },
                     "XPosition": {
                       "type": "float",
@@ -308688,7 +308184,7 @@
                     },
                     "XOrientation": {
                       "type": "float",
-                      "value": 4.876518655850363E-43
+                      "value": 4.876518655850363e-043
                     },
                     "XPosition": {
                       "type": "float",
@@ -310209,7 +309705,7 @@
                     },
                     "XOrientation": {
                       "type": "float",
-                      "value": 1.126896431274366E-26
+                      "value": 1.126896431274366e-026
                     },
                     "XPosition": {
                       "type": "float",
@@ -310611,7 +310107,7 @@
                     },
                     "XOrientation": {
                       "type": "float",
-                      "value": 1.127247720896223E-26
+                      "value": 1.127247720896223e-026
                     },
                     "XPosition": {
                       "type": "float",
@@ -311013,7 +310509,7 @@
                     },
                     "XOrientation": {
                       "type": "float",
-                      "value": 1.498843115490909E-26
+                      "value": 1.498843115490909e-026
                     },
                     "XPosition": {
                       "type": "float",
@@ -311415,7 +310911,7 @@
                     },
                     "XOrientation": {
                       "type": "float",
-                      "value": 1.498152862198841E-26
+                      "value": 1.498152862198841e-026
                     },
                     "XPosition": {
                       "type": "float",
@@ -311827,7 +311323,7 @@
         },
         "XOrientation": {
           "type": "float",
-          "value": 1.541428310757299E-44
+          "value": 1.541428310757299e-044
         },
         "XPosition": {
           "type": "float",
@@ -311843,7 +311339,7 @@
         },
         "ZPosition": {
           "type": "float",
-          "value": 7.152557373046875E-07
+          "value": 7.152557373046875e-007
         }
       }
     ]
@@ -312452,6 +311948,462 @@
         "ZPosition": {
           "type": "float",
           "value": 0.0
+        }
+      },
+      {
+        "__struct_id": 1,
+        "AutoRemoveKey": {
+          "type": "byte",
+          "value": 0
+        },
+        "Cursor": {
+          "type": "byte",
+          "value": 1
+        },
+        "DisarmDC": {
+          "type": "byte",
+          "value": 0
+        },
+        "Faction": {
+          "type": "dword",
+          "value": 1
+        },
+        "Geometry": {
+          "type": "list",
+          "value": [
+            {
+              "__struct_id": 3,
+              "PointX": {
+                "type": "float",
+                "value": -4.699999809265137
+              },
+              "PointY": {
+                "type": "float",
+                "value": -0.949999988079071
+              },
+              "PointZ": {
+                "type": "float",
+                "value": 0.02500000037252903
+              }
+            },
+            {
+              "__struct_id": 3,
+              "PointX": {
+                "type": "float",
+                "value": 4.699999809265137
+              },
+              "PointY": {
+                "type": "float",
+                "value": -0.949999988079071
+              },
+              "PointZ": {
+                "type": "float",
+                "value": 0.02500000037252903
+              }
+            },
+            {
+              "__struct_id": 3,
+              "PointX": {
+                "type": "float",
+                "value": 4.699999809265137
+              },
+              "PointY": {
+                "type": "float",
+                "value": 0.949999988079071
+              },
+              "PointZ": {
+                "type": "float",
+                "value": 0.02500000037252903
+              }
+            },
+            {
+              "__struct_id": 3,
+              "PointX": {
+                "type": "float",
+                "value": -4.699999809265137
+              },
+              "PointY": {
+                "type": "float",
+                "value": 0.949999988079071
+              },
+              "PointZ": {
+                "type": "float",
+                "value": 0.02500000037252903
+              }
+            }
+          ]
+        },
+        "HighlightHeight": {
+          "type": "float",
+          "value": 0.0
+        },
+        "KeyName": {
+          "type": "cexostring",
+          "value": ""
+        },
+        "LinkedTo": {
+          "type": "cexostring",
+          "value": "wp_esh_grand_in"
+        },
+        "LinkedToFlags": {
+          "type": "byte",
+          "value": 2
+        },
+        "LoadScreenID": {
+          "type": "word",
+          "value": 0
+        },
+        "LocalizedName": {
+          "id": 14760,
+          "type": "cexolocstring",
+          "value": {
+            "0": "Grand Citadel District"
+          }
+        },
+        "OnClick": {
+          "type": "resref",
+          "value": ""
+        },
+        "OnDisarm": {
+          "type": "resref",
+          "value": ""
+        },
+        "OnTrapTriggered": {
+          "type": "resref",
+          "value": ""
+        },
+        "PortraitId": {
+          "type": "word",
+          "value": 0
+        },
+        "ScriptHeartbeat": {
+          "type": "resref",
+          "value": ""
+        },
+        "ScriptOnEnter": {
+          "type": "resref",
+          "value": ""
+        },
+        "ScriptOnExit": {
+          "type": "resref",
+          "value": ""
+        },
+        "ScriptUserDefine": {
+          "type": "resref",
+          "value": ""
+        },
+        "Tag": {
+          "type": "cexostring",
+          "value": "esh_oq_grandgate"
+        },
+        "TemplateResRef": {
+          "type": "resref",
+          "value": "newtransition"
+        },
+        "TrapDetectable": {
+          "type": "byte",
+          "value": 1
+        },
+        "TrapDetectDC": {
+          "type": "byte",
+          "value": 0
+        },
+        "TrapDisarmable": {
+          "type": "byte",
+          "value": 1
+        },
+        "TrapFlag": {
+          "type": "byte",
+          "value": 0
+        },
+        "TrapOneShot": {
+          "type": "byte",
+          "value": 1
+        },
+        "TrapType": {
+          "type": "byte",
+          "value": 0
+        },
+        "Type": {
+          "type": "int",
+          "value": 1
+        },
+        "XOrientation": {
+          "type": "float",
+          "value": 0.0
+        },
+        "XPosition": {
+          "type": "float",
+          "value": 73.25
+        },
+        "YOrientation": {
+          "type": "float",
+          "value": 0.0
+        },
+        "YPosition": {
+          "type": "float",
+          "value": 127.1500015258789
+        },
+        "ZOrientation": {
+          "type": "float",
+          "value": 0.0
+        },
+        "ZPosition": {
+          "type": "float",
+          "value": 0.0
+        }
+      },
+      {
+        "__struct_id": 1,
+        "AutoRemoveKey": {
+          "type": "byte",
+          "value": 0
+        },
+        "Cursor": {
+          "type": "byte",
+          "value": 1
+        },
+        "DisarmDC": {
+          "type": "byte",
+          "value": 0
+        },
+        "Faction": {
+          "type": "dword",
+          "value": 1
+        },
+        "Geometry": {
+          "type": "list",
+          "value": [
+            {
+              "__struct_id": 3,
+              "PointX": {
+                "type": "float",
+                "value": -0.65
+              },
+              "PointY": {
+                "type": "float",
+                "value": -1.2
+              },
+              "PointZ": {
+                "type": "float",
+                "value": 0.02500000037252903
+              }
+            },
+            {
+              "__struct_id": 3,
+              "PointX": {
+                "type": "float",
+                "value": 0.65
+              },
+              "PointY": {
+                "type": "float",
+                "value": -1.2
+              },
+              "PointZ": {
+                "type": "float",
+                "value": 0.02500000037252903
+              }
+            },
+            {
+              "__struct_id": 3,
+              "PointX": {
+                "type": "float",
+                "value": 0.65
+              },
+              "PointY": {
+                "type": "float",
+                "value": 1.2
+              },
+              "PointZ": {
+                "type": "float",
+                "value": 0.02500000037252903
+              }
+            },
+            {
+              "__struct_id": 3,
+              "PointX": {
+                "type": "float",
+                "value": -0.65
+              },
+              "PointY": {
+                "type": "float",
+                "value": 1.2
+              },
+              "PointZ": {
+                "type": "float",
+                "value": 0.02500000037252903
+              }
+            }
+          ]
+        },
+        "HighlightHeight": {
+          "type": "float",
+          "value": 0.0
+        },
+        "KeyName": {
+          "type": "cexostring",
+          "value": ""
+        },
+        "LinkedTo": {
+          "type": "cexostring",
+          "value": "wp_esh_undercroft_entry"
+        },
+        "LinkedToFlags": {
+          "type": "byte",
+          "value": 2
+        },
+        "LoadScreenID": {
+          "type": "word",
+          "value": 0
+        },
+        "LocalizedName": {
+          "id": 14760,
+          "type": "cexolocstring",
+          "value": {
+            "0": "Old Quarter Undercroft"
+          }
+        },
+        "OnClick": {
+          "type": "resref",
+          "value": ""
+        },
+        "OnDisarm": {
+          "type": "resref",
+          "value": ""
+        },
+        "OnTrapTriggered": {
+          "type": "resref",
+          "value": ""
+        },
+        "PortraitId": {
+          "type": "word",
+          "value": 0
+        },
+        "ScriptHeartbeat": {
+          "type": "resref",
+          "value": ""
+        },
+        "ScriptOnEnter": {
+          "type": "resref",
+          "value": ""
+        },
+        "ScriptOnExit": {
+          "type": "resref",
+          "value": ""
+        },
+        "ScriptUserDefine": {
+          "type": "resref",
+          "value": ""
+        },
+        "Tag": {
+          "type": "cexostring",
+          "value": "esh_oq_undercroft"
+        },
+        "TemplateResRef": {
+          "type": "resref",
+          "value": "newtransition"
+        },
+        "TrapDetectable": {
+          "type": "byte",
+          "value": 1
+        },
+        "TrapDetectDC": {
+          "type": "byte",
+          "value": 0
+        },
+        "TrapDisarmable": {
+          "type": "byte",
+          "value": 1
+        },
+        "TrapFlag": {
+          "type": "byte",
+          "value": 0
+        },
+        "TrapOneShot": {
+          "type": "byte",
+          "value": 1
+        },
+        "TrapType": {
+          "type": "byte",
+          "value": 0
+        },
+        "Type": {
+          "type": "int",
+          "value": 1
+        },
+        "XOrientation": {
+          "type": "float",
+          "value": 0.0
+        },
+        "XPosition": {
+          "type": "float",
+          "value": 82.5
+        },
+        "YOrientation": {
+          "type": "float",
+          "value": 0.0
+        },
+        "YPosition": {
+          "type": "float",
+          "value": 93.7
+        },
+        "ZOrientation": {
+          "type": "float",
+          "value": 0.0
+        },
+        "ZPosition": {
+          "type": "float",
+          "value": 0.0
+        }
+      }
+    ]
+  },
+  "VarTable": {
+    "type": "list",
+    "value": [
+      {
+        "__struct_id": 0,
+        "Name": {
+          "type": "cexostring",
+          "value": "WEATHER_HAZARD_SAFE"
+        },
+        "Type": {
+          "type": "dword",
+          "value": 1
+        },
+        "Value": {
+          "type": "int",
+          "value": 1
+        }
+      },
+      {
+        "__struct_id": 0,
+        "Name": {
+          "type": "cexostring",
+          "value": "EXPLORE_ACHIEVEMENT_ID"
+        },
+        "Type": {
+          "type": "dword",
+          "value": 1
+        },
+        "Value": {
+          "type": "int",
+          "value": 202
+        }
+      },
+      {
+        "__struct_id": 0,
+        "Name": {
+          "type": "cexostring",
+          "value": "MAP_KEY_ITEM_ID"
+        },
+        "Type": {
+          "type": "dword",
+          "value": 1
+        },
+        "Value": {
+          "type": "int",
+          "value": 2153
         }
       }
     ]
@@ -313772,9 +313724,17 @@
           "type": "resref",
           "value": "wp_stuck"
         },
+        "XOrientation": {
+          "type": "float",
+          "value": 0.0
+        },
         "XPosition": {
           "type": "float",
           "value": 71.97164916992188
+        },
+        "YOrientation": {
+          "type": "float",
+          "value": 1.0
         },
         "YPosition": {
           "type": "float",
@@ -313783,17 +313743,10 @@
         "ZPosition": {
           "type": "float",
           "value": 0.0
-        },
-        "XOrientation": {
-          "type": "float",
-          "value": 0.0
-        },
-        "YOrientation": {
-          "type": "float",
-          "value": 1.0
         }
       },
       {
+        "__struct_id": 5,
         "Appearance": {
           "type": "byte",
           "value": 1
@@ -313836,6 +313789,7 @@
           "type": "list",
           "value": [
             {
+              "__struct_id": 0,
               "Name": {
                 "type": "cexostring",
                 "value": "ECHANI_SCENE"
@@ -313847,10 +313801,10 @@
               "Value": {
                 "type": "cexostring",
                 "value": ""
-              },
-              "__struct_id": 0
+              }
             },
             {
+              "__struct_id": 0,
               "Name": {
                 "type": "cexostring",
                 "value": "ECHANI_HOST"
@@ -313862,10 +313816,10 @@
               "Value": {
                 "type": "cexostring",
                 "value": ""
-              },
-              "__struct_id": 0
+              }
             },
             {
+              "__struct_id": 0,
               "Name": {
                 "type": "cexostring",
                 "value": "ECHANI_NEXT"
@@ -313877,14 +313831,13 @@
               "Value": {
                 "type": "cexostring",
                 "value": "es_monk_path_006"
-              },
-              "__struct_id": 0
+              }
             }
           ]
         },
         "XOrientation": {
           "type": "float",
-          "value": 4.224568749218635e-39
+          "value": 4.224568749218635e-039
         },
         "XPosition": {
           "type": "float",
@@ -313900,11 +313853,11 @@
         },
         "ZPosition": {
           "type": "float",
-          "value": -5.222045729169622e-06
-        },
-        "__struct_id": 5
+          "value": -5.222045729169622e-006
+        }
       },
       {
+        "__struct_id": 5,
         "Appearance": {
           "type": "byte",
           "value": 1
@@ -313947,6 +313900,7 @@
           "type": "list",
           "value": [
             {
+              "__struct_id": 0,
               "Name": {
                 "type": "cexostring",
                 "value": "ECHANI_SCENE"
@@ -313958,10 +313912,10 @@
               "Value": {
                 "type": "cexostring",
                 "value": "errands"
-              },
-              "__struct_id": 0
+              }
             },
             {
+              "__struct_id": 0,
               "Name": {
                 "type": "cexostring",
                 "value": "ECHANI_HOST"
@@ -313973,10 +313927,10 @@
               "Value": {
                 "type": "cexostring",
                 "value": "es_oq_ilya"
-              },
-              "__struct_id": 0
+              }
             },
             {
+              "__struct_id": 0,
               "Name": {
                 "type": "cexostring",
                 "value": "ECHANI_NEXT"
@@ -313988,14 +313942,13 @@
               "Value": {
                 "type": "cexostring",
                 "value": "es_monk_path_007"
-              },
-              "__struct_id": 0
+              }
             }
           ]
         },
         "XOrientation": {
           "type": "float",
-          "value": 4.224568749218635e-39
+          "value": 4.224568749218635e-039
         },
         "XPosition": {
           "type": "float",
@@ -314012,10 +313965,10 @@
         "ZPosition": {
           "type": "float",
           "value": 0.0
-        },
-        "__struct_id": 5
+        }
       },
       {
+        "__struct_id": 5,
         "Appearance": {
           "type": "byte",
           "value": 1
@@ -314058,6 +314011,7 @@
           "type": "list",
           "value": [
             {
+              "__struct_id": 0,
               "Name": {
                 "type": "cexostring",
                 "value": "ECHANI_SCENE"
@@ -314069,10 +314023,10 @@
               "Value": {
                 "type": "cexostring",
                 "value": "cloth"
-              },
-              "__struct_id": 0
+              }
             },
             {
+              "__struct_id": 0,
               "Name": {
                 "type": "cexostring",
                 "value": "ECHANI_HOST"
@@ -314084,10 +314038,10 @@
               "Value": {
                 "type": "cexostring",
                 "value": "es_oq_cerin"
-              },
-              "__struct_id": 0
+              }
             },
             {
+              "__struct_id": 0,
               "Name": {
                 "type": "cexostring",
                 "value": "ECHANI_NEXT"
@@ -314099,14 +314053,13 @@
               "Value": {
                 "type": "cexostring",
                 "value": "es_monk_path_008"
-              },
-              "__struct_id": 0
+              }
             }
           ]
         },
         "XOrientation": {
           "type": "float",
-          "value": 4.224568749218635e-39
+          "value": 4.224568749218635e-039
         },
         "XPosition": {
           "type": "float",
@@ -314123,10 +314076,10 @@
         "ZPosition": {
           "type": "float",
           "value": 0.0
-        },
-        "__struct_id": 5
+        }
       },
       {
+        "__struct_id": 5,
         "Appearance": {
           "type": "byte",
           "value": 1
@@ -314169,6 +314122,7 @@
           "type": "list",
           "value": [
             {
+              "__struct_id": 0,
               "Name": {
                 "type": "cexostring",
                 "value": "ECHANI_SCENE"
@@ -314180,10 +314134,10 @@
               "Value": {
                 "type": "cexostring",
                 "value": "teacher"
-              },
-              "__struct_id": 0
+              }
             },
             {
+              "__struct_id": 0,
               "Name": {
                 "type": "cexostring",
                 "value": "ECHANI_HOST"
@@ -314195,10 +314149,10 @@
               "Value": {
                 "type": "cexostring",
                 "value": "es_oq_toren"
-              },
-              "__struct_id": 0
+              }
             },
             {
+              "__struct_id": 0,
               "Name": {
                 "type": "cexostring",
                 "value": "ECHANI_NEXT"
@@ -314210,14 +314164,13 @@
               "Value": {
                 "type": "cexostring",
                 "value": "es_monk_path_old_grove"
-              },
-              "__struct_id": 0
+              }
             }
           ]
         },
         "XOrientation": {
           "type": "float",
-          "value": 4.224568749218635e-39
+          "value": 4.224568749218635e-039
         },
         "XPosition": {
           "type": "float",
@@ -314234,10 +314187,10 @@
         "ZPosition": {
           "type": "float",
           "value": 0.0
-        },
-        "__struct_id": 5
+        }
       },
       {
+        "__struct_id": 5,
         "Appearance": {
           "type": "byte",
           "value": 1
@@ -314280,6 +314233,7 @@
           "type": "list",
           "value": [
             {
+              "__struct_id": 0,
               "Name": {
                 "type": "cexostring",
                 "value": "ECHANI_SCENE"
@@ -314291,10 +314245,10 @@
               "Value": {
                 "type": "cexostring",
                 "value": ""
-              },
-              "__struct_id": 0
+              }
             },
             {
+              "__struct_id": 0,
               "Name": {
                 "type": "cexostring",
                 "value": "ECHANI_HOST"
@@ -314306,10 +314260,10 @@
               "Value": {
                 "type": "cexostring",
                 "value": ""
-              },
-              "__struct_id": 0
+              }
             },
             {
+              "__struct_id": 0,
               "Name": {
                 "type": "cexostring",
                 "value": "ECHANI_TRANSFER"
@@ -314321,10 +314275,10 @@
               "Value": {
                 "type": "cexostring",
                 "value": "WP_eshan_city_tunright"
-              },
-              "__struct_id": 0
+              }
             },
             {
+              "__struct_id": 0,
               "Name": {
                 "type": "cexostring",
                 "value": "ECHANI_NEXT"
@@ -314336,14 +314290,13 @@
               "Value": {
                 "type": "cexostring",
                 "value": "es_monk_path_010"
-              },
-              "__struct_id": 0
+              }
             }
           ]
         },
         "XOrientation": {
           "type": "float",
-          "value": 4.224568749218635e-39
+          "value": 4.224568749218635e-039
         },
         "XPosition": {
           "type": "float",
@@ -314359,11 +314312,11 @@
         },
         "ZPosition": {
           "type": "float",
-          "value": -5.222045729169622e-06
-        },
-        "__struct_id": 5
+          "value": -5.222045729169622e-006
+        }
       },
       {
+        "__struct_id": 5,
         "Appearance": {
           "type": "byte",
           "value": 1
@@ -314406,6 +314359,7 @@
           "type": "list",
           "value": [
             {
+              "__struct_id": 0,
               "Name": {
                 "type": "cexostring",
                 "value": "ECHANI_SCENE"
@@ -314417,10 +314371,10 @@
               "Value": {
                 "type": "cexostring",
                 "value": ""
-              },
-              "__struct_id": 0
+              }
             },
             {
+              "__struct_id": 0,
               "Name": {
                 "type": "cexostring",
                 "value": "ECHANI_HOST"
@@ -314432,10 +314386,10 @@
               "Value": {
                 "type": "cexostring",
                 "value": ""
-              },
-              "__struct_id": 0
+              }
             },
             {
+              "__struct_id": 0,
               "Name": {
                 "type": "cexostring",
                 "value": "ECHANI_NEXT"
@@ -314447,14 +314401,13 @@
               "Value": {
                 "type": "cexostring",
                 "value": "es_monk_path_old_04"
-              },
-              "__struct_id": 0
+              }
             }
           ]
         },
         "XOrientation": {
           "type": "float",
-          "value": 4.224568749218635e-39
+          "value": 4.224568749218635e-039
         },
         "XPosition": {
           "type": "float",
@@ -314470,11 +314423,11 @@
         },
         "ZPosition": {
           "type": "float",
-          "value": -5.222045729169622e-06
-        },
-        "__struct_id": 5
+          "value": -5.222045729169622e-006
+        }
       },
       {
+        "__struct_id": 5,
         "Appearance": {
           "type": "byte",
           "value": 1
@@ -314517,6 +314470,7 @@
           "type": "list",
           "value": [
             {
+              "__struct_id": 0,
               "Name": {
                 "type": "cexostring",
                 "value": "ECHANI_SCENE"
@@ -314528,10 +314482,10 @@
               "Value": {
                 "type": "cexostring",
                 "value": ""
-              },
-              "__struct_id": 0
+              }
             },
             {
+              "__struct_id": 0,
               "Name": {
                 "type": "cexostring",
                 "value": "ECHANI_HOST"
@@ -314543,10 +314497,10 @@
               "Value": {
                 "type": "cexostring",
                 "value": ""
-              },
-              "__struct_id": 0
+              }
             },
             {
+              "__struct_id": 0,
               "Name": {
                 "type": "cexostring",
                 "value": "ECHANI_TRANSFER"
@@ -314558,10 +314512,10 @@
               "Value": {
                 "type": "cexostring",
                 "value": "WP_eshan_to_oldgate"
-              },
-              "__struct_id": 0
+              }
             },
             {
+              "__struct_id": 0,
               "Name": {
                 "type": "cexostring",
                 "value": "ECHANI_NEXT"
@@ -314573,14 +314527,13 @@
               "Value": {
                 "type": "cexostring",
                 "value": "es_monk_path_030"
-              },
-              "__struct_id": 0
+              }
             }
           ]
         },
         "XOrientation": {
           "type": "float",
-          "value": 4.224568749218635e-39
+          "value": 4.224568749218635e-039
         },
         "XPosition": {
           "type": "float",
@@ -314596,11 +314549,11 @@
         },
         "ZPosition": {
           "type": "float",
-          "value": -5.222045729169622e-06
-        },
-        "__struct_id": 5
+          "value": -5.222045729169622e-006
+        }
       },
       {
+        "__struct_id": 5,
         "Appearance": {
           "type": "byte",
           "value": 1
@@ -314647,11 +314600,11 @@
         },
         "XOrientation": {
           "type": "float",
-          "value": 4.224568749218635e-39
+          "value": 4.224568749218635e-039
         },
         "XPosition": {
           "type": "float",
-          "value": 92.4
+          "value": 92.40000152587891
         },
         "YOrientation": {
           "type": "float",
@@ -314659,15 +314612,15 @@
         },
         "YPosition": {
           "type": "float",
-          "value": 109.2
+          "value": 109.1999969482422
         },
         "ZPosition": {
           "type": "float",
           "value": 0.0
-        },
-        "__struct_id": 5
+        }
       },
       {
+        "__struct_id": 5,
         "Appearance": {
           "type": "byte",
           "value": 1
@@ -314714,11 +314667,11 @@
         },
         "XOrientation": {
           "type": "float",
-          "value": 4.224568749218635e-39
+          "value": 4.224568749218635e-039
         },
         "XPosition": {
           "type": "float",
-          "value": 95.6
+          "value": 95.59999847412109
         },
         "YOrientation": {
           "type": "float",
@@ -314731,10 +314684,10 @@
         "ZPosition": {
           "type": "float",
           "value": 0.0
-        },
-        "__struct_id": 5
+        }
       },
       {
+        "__struct_id": 5,
         "Appearance": {
           "type": "byte",
           "value": 1
@@ -314777,6 +314730,7 @@
           "type": "list",
           "value": [
             {
+              "__struct_id": 0,
               "Name": {
                 "type": "cexostring",
                 "value": "ECHANI_SCENE"
@@ -314788,10 +314742,10 @@
               "Value": {
                 "type": "cexostring",
                 "value": ""
-              },
-              "__struct_id": 0
+              }
             },
             {
+              "__struct_id": 0,
               "Name": {
                 "type": "cexostring",
                 "value": "ECHANI_HOST"
@@ -314803,10 +314757,10 @@
               "Value": {
                 "type": "cexostring",
                 "value": ""
-              },
-              "__struct_id": 0
+              }
             },
             {
+              "__struct_id": 0,
               "Name": {
                 "type": "cexostring",
                 "value": "ECHANI_NEXT"
@@ -314818,14 +314772,13 @@
               "Value": {
                 "type": "cexostring",
                 "value": "es_monk_path_old_02"
-              },
-              "__struct_id": 0
+              }
             }
           ]
         },
         "XOrientation": {
           "type": "float",
-          "value": 4.224568749218635e-39
+          "value": 4.224568749218635e-039
         },
         "XPosition": {
           "type": "float",
@@ -314837,15 +314790,15 @@
         },
         "YPosition": {
           "type": "float",
-          "value": 70.85
+          "value": 70.84999847412109
         },
         "ZPosition": {
           "type": "float",
           "value": 0.0
-        },
-        "__struct_id": 5
+        }
       },
       {
+        "__struct_id": 5,
         "Appearance": {
           "type": "byte",
           "value": 1
@@ -314888,6 +314841,7 @@
           "type": "list",
           "value": [
             {
+              "__struct_id": 0,
               "Name": {
                 "type": "cexostring",
                 "value": "ECHANI_SCENE"
@@ -314899,10 +314853,10 @@
               "Value": {
                 "type": "cexostring",
                 "value": ""
-              },
-              "__struct_id": 0
+              }
             },
             {
+              "__struct_id": 0,
               "Name": {
                 "type": "cexostring",
                 "value": "ECHANI_HOST"
@@ -314914,10 +314868,10 @@
               "Value": {
                 "type": "cexostring",
                 "value": ""
-              },
-              "__struct_id": 0
+              }
             },
             {
+              "__struct_id": 0,
               "Name": {
                 "type": "cexostring",
                 "value": "ECHANI_NEXT"
@@ -314929,14 +314883,13 @@
               "Value": {
                 "type": "cexostring",
                 "value": "es_monk_path_old_03"
-              },
-              "__struct_id": 0
+              }
             }
           ]
         },
         "XOrientation": {
           "type": "float",
-          "value": 4.224568749218635e-39
+          "value": 4.224568749218635e-039
         },
         "XPosition": {
           "type": "float",
@@ -314948,15 +314901,15 @@
         },
         "YPosition": {
           "type": "float",
-          "value": 70.85
+          "value": 70.84999847412109
         },
         "ZPosition": {
           "type": "float",
           "value": 0.0
-        },
-        "__struct_id": 5
+        }
       },
       {
+        "__struct_id": 5,
         "Appearance": {
           "type": "byte",
           "value": 1
@@ -314999,6 +314952,7 @@
           "type": "list",
           "value": [
             {
+              "__struct_id": 0,
               "Name": {
                 "type": "cexostring",
                 "value": "ECHANI_SCENE"
@@ -315010,10 +314964,10 @@
               "Value": {
                 "type": "cexostring",
                 "value": ""
-              },
-              "__struct_id": 0
+              }
             },
             {
+              "__struct_id": 0,
               "Name": {
                 "type": "cexostring",
                 "value": "ECHANI_HOST"
@@ -315025,10 +314979,10 @@
               "Value": {
                 "type": "cexostring",
                 "value": ""
-              },
-              "__struct_id": 0
+              }
             },
             {
+              "__struct_id": 0,
               "Name": {
                 "type": "cexostring",
                 "value": "ECHANI_NEXT"
@@ -315040,14 +314994,13 @@
               "Value": {
                 "type": "cexostring",
                 "value": "es_monk_path_009"
-              },
-              "__struct_id": 0
+              }
             }
           ]
         },
         "XOrientation": {
           "type": "float",
-          "value": 4.224568749218635e-39
+          "value": 4.224568749218635e-039
         },
         "XPosition": {
           "type": "float",
@@ -315064,10 +315017,10 @@
         "ZPosition": {
           "type": "float",
           "value": 0.0
-        },
-        "__struct_id": 5
+        }
       },
       {
+        "__struct_id": 5,
         "Appearance": {
           "type": "byte",
           "value": 1
@@ -315110,6 +315063,7 @@
           "type": "list",
           "value": [
             {
+              "__struct_id": 0,
               "Name": {
                 "type": "cexostring",
                 "value": "ECHANI_SCENE"
@@ -315121,10 +315075,10 @@
               "Value": {
                 "type": "cexostring",
                 "value": ""
-              },
-              "__struct_id": 0
+              }
             },
             {
+              "__struct_id": 0,
               "Name": {
                 "type": "cexostring",
                 "value": "ECHANI_HOST"
@@ -315136,10 +315090,10 @@
               "Value": {
                 "type": "cexostring",
                 "value": ""
-              },
-              "__struct_id": 0
+              }
             },
             {
+              "__struct_id": 0,
               "Name": {
                 "type": "cexostring",
                 "value": "ECHANI_NEXT"
@@ -315151,14 +315105,13 @@
               "Value": {
                 "type": "cexostring",
                 "value": "es_monk_path_old_05"
-              },
-              "__struct_id": 0
+              }
             }
           ]
         },
         "XOrientation": {
           "type": "float",
-          "value": 4.224568749218635e-39
+          "value": 4.224568749218635e-039
         },
         "XPosition": {
           "type": "float",
@@ -315175,10 +315128,10 @@
         "ZPosition": {
           "type": "float",
           "value": 0.0
-        },
-        "__struct_id": 5
+        }
       },
       {
+        "__struct_id": 5,
         "Appearance": {
           "type": "byte",
           "value": 1
@@ -315221,6 +315174,7 @@
           "type": "list",
           "value": [
             {
+              "__struct_id": 0,
               "Name": {
                 "type": "cexostring",
                 "value": "ECHANI_SCENE"
@@ -315232,10 +315186,10 @@
               "Value": {
                 "type": "cexostring",
                 "value": ""
-              },
-              "__struct_id": 0
+              }
             },
             {
+              "__struct_id": 0,
               "Name": {
                 "type": "cexostring",
                 "value": "ECHANI_HOST"
@@ -315247,10 +315201,10 @@
               "Value": {
                 "type": "cexostring",
                 "value": ""
-              },
-              "__struct_id": 0
+              }
             },
             {
+              "__struct_id": 0,
               "Name": {
                 "type": "cexostring",
                 "value": "ECHANI_NEXT"
@@ -315262,14 +315216,13 @@
               "Value": {
                 "type": "cexostring",
                 "value": "es_monk_path_029"
-              },
-              "__struct_id": 0
+              }
             }
           ]
         },
         "XOrientation": {
           "type": "float",
-          "value": 4.224568749218635e-39
+          "value": 4.224568749218635e-039
         },
         "XPosition": {
           "type": "float",
@@ -315286,10 +315239,10 @@
         "ZPosition": {
           "type": "float",
           "value": 0.0
-        },
-        "__struct_id": 5
+        }
       },
       {
+        "__struct_id": 5,
         "Appearance": {
           "type": "byte",
           "value": 1
@@ -315332,6 +315285,7 @@
           "type": "list",
           "value": [
             {
+              "__struct_id": 0,
               "Name": {
                 "type": "cexostring",
                 "value": "ECHANI_SCENE"
@@ -315343,10 +315297,10 @@
               "Value": {
                 "type": "cexostring",
                 "value": "grove"
-              },
-              "__struct_id": 0
+              }
             },
             {
+              "__struct_id": 0,
               "Name": {
                 "type": "cexostring",
                 "value": "ECHANI_HOST"
@@ -315358,10 +315312,10 @@
               "Value": {
                 "type": "cexostring",
                 "value": "es_oq_sera"
-              },
-              "__struct_id": 0
+              }
             },
             {
+              "__struct_id": 0,
               "Name": {
                 "type": "cexostring",
                 "value": "ECHANI_NEXT"
@@ -315373,14 +315327,13 @@
               "Value": {
                 "type": "cexostring",
                 "value": "es_monk_path_old_01"
-              },
-              "__struct_id": 0
+              }
             }
           ]
         },
         "XOrientation": {
           "type": "float",
-          "value": 4.224568749218635e-39
+          "value": 4.224568749218635e-039
         },
         "XPosition": {
           "type": "float",
@@ -315397,8 +315350,128 @@
         "ZPosition": {
           "type": "float",
           "value": 0.0
+        }
+      },
+      {
+        "__struct_id": 5,
+        "Appearance": {
+          "type": "byte",
+          "value": 1
         },
-        "__struct_id": 5
+        "Description": {
+          "type": "cexolocstring",
+          "value": {}
+        },
+        "HasMapNote": {
+          "type": "byte",
+          "value": 1
+        },
+        "LinkedTo": {
+          "type": "cexostring",
+          "value": ""
+        },
+        "LocalizedName": {
+          "id": 14817,
+          "type": "cexolocstring",
+          "value": {}
+        },
+        "MapNote": {
+          "type": "cexolocstring",
+          "value": {
+            "0": "Old Quarter Undercroft"
+          }
+        },
+        "MapNoteEnabled": {
+          "type": "byte",
+          "value": 1
+        },
+        "Tag": {
+          "type": "cexostring",
+          "value": "wp_esh_undercroft_gate"
+        },
+        "TemplateResRef": {
+          "type": "resref",
+          "value": "nw_waypoint001"
+        },
+        "XOrientation": {
+          "type": "float",
+          "value": -1.0
+        },
+        "XPosition": {
+          "type": "float",
+          "value": 80.5
+        },
+        "YOrientation": {
+          "type": "float",
+          "value": 0.0
+        },
+        "YPosition": {
+          "type": "float",
+          "value": 93.69999694824219
+        },
+        "ZPosition": {
+          "type": "float",
+          "value": 0.0
+        }
+      },
+      {
+        "__struct_id": 5,
+        "Appearance": {
+          "type": "byte",
+          "value": 1
+        },
+        "Description": {
+          "type": "cexolocstring",
+          "value": {}
+        },
+        "HasMapNote": {
+          "type": "byte",
+          "value": 0
+        },
+        "LinkedTo": {
+          "type": "cexostring",
+          "value": ""
+        },
+        "LocalizedName": {
+          "type": "cexolocstring",
+          "value": {}
+        },
+        "MapNote": {
+          "type": "cexolocstring",
+          "value": {}
+        },
+        "MapNoteEnabled": {
+          "type": "byte",
+          "value": 0
+        },
+        "Tag": {
+          "type": "cexostring",
+          "value": "wp_esh_oq_return"
+        },
+        "TemplateResRef": {
+          "type": "resref",
+          "value": ""
+        },
+        "XOrientation": {
+          "type": "float",
+          "value": 6.123234262925839e-017
+        },
+        "XPosition": {
+          "type": "float",
+          "value": 73.25
+        },
+        "YOrientation": {
+          "type": "float",
+          "value": -1.0
+        },
+        "YPosition": {
+          "type": "float",
+          "value": 119.3000030517578
+        },
+        "ZPosition": {
+          "type": "float",
+          "value": 0.0
+        }
       }
     ]
   }
