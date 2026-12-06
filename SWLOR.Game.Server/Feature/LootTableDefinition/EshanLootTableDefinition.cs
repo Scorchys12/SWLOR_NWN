@@ -91,6 +91,18 @@ namespace SWLOR.Game.Server.Feature.LootTableDefinition
                 .AddItem("esh_mando_salv", 1)
                 .AddItem("esh_sun_insignia", 1);
 
+            _builder.Create("ESHAN_CINDERHEART_WYRM")
+                .IsRare()
+                .AddItem("nx_basalt_belt", 1, 1, true);
+
+            _builder.Create("ESHAN_CINDERHEART_ASHVEIL")
+                .IsRare()
+                .AddItem("nx_ashstep_boot", 1, 1, true);
+
+            _builder.Create("ESHAN_CINDERHEART_EMBERCLAW")
+                .IsRare()
+                .AddItem("nx_kiln_gloves", 1, 1, true);
+
             _builder.Create("ESHAN_MAP_RARES")
                 .IsRare()
                 .AddItem("esh_map_orbit", 2, 1, true)

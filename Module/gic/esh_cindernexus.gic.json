@@ -2,7 +2,22 @@
   "__data_type": "GIC ",
   "Creature List": {
     "type": "list",
-    "value": []
+    "value": [
+      {
+        "__struct_id": 4,
+        "Comment": {
+          "type": "cexostring",
+          "value": "Eshan - The Cinderheart Nexus. Ashveil Wyrmling at eu_nx_west."
+        }
+      },
+      {
+        "__struct_id": 4,
+        "Comment": {
+          "type": "cexostring",
+          "value": "Eshan - The Cinderheart Nexus. Emberclaw Wyrmling at eu_nx_east."
+        }
+      }
+    ]
   },
   "Door List": {
     "type": "list",

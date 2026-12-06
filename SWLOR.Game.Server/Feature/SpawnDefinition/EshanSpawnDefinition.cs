@@ -17,6 +17,7 @@ namespace SWLOR.Game.Server.Feature.SpawnDefinition
             EshanScraplandCaves();
             EshanShattervein();
             EshanShimmerdeep();
+            EshanCinderheartNexus();
 
             return _builder.Build();
         }
@@ -131,6 +132,15 @@ namespace SWLOR.Game.Server.Feature.SpawnDefinition
 
             _builder.Create("ESHAN_SHATTERVEIN_WARDEN", "Eshan - Crystal Den Warden")
                 .AddSpawn(ObjectType.Creature, "esh_veinboss")
+                .WithFrequency(100)
+                .ReturnsHome()
+                .RespawnDelay(61, 160);
+        }
+
+        private void EshanCinderheartNexus()
+        {
+            _builder.Create("eu_nx_boss", "Eshan - Cinderheart Wyrm")
+                .AddSpawn(ObjectType.Creature, "esh_nx_wyrm")
                 .WithFrequency(100)
                 .ReturnsHome()
                 .RespawnDelay(61, 160);
