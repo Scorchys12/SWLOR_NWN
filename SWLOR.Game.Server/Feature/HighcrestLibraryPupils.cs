@@ -17,6 +17,10 @@ namespace SWLOR.Game.Server.Feature
         private const float ArrivalDistance = 0.8f;
         private const int SparringInterval = 4;
         private const int MeditationDuration = 6;
+        private const int FarewellFirstLineSecond = 2;
+        private const int FarewellReplySecond = 6;
+        private const int FarewellBowSecond = 10;
+        private const int FarewellDepartureSecond = 13;
 
         private static readonly string[] PracticeExchange =
         {
@@ -74,10 +78,19 @@ namespace SWLOR.Game.Server.Feature
             var meditationTicks = 0;
             var nextExchangeLine = 0;
             (int Year, int Month, int Day) exchangeDate = default;
+            (int Year, int Month, int Day)? lastSparringDate = null;
+            (int Year, int Month, int Day)? farewellDate = null;
+            var farewellSecond = -1;
 
             _schedule = Scheduler.ScheduleRepeating(() =>
             {
                 var hour = GetTimeHour();
+                if (hour != DuskHour)
+                    farewellSecond = -1;
+                else if (lastSparringDate is { } today && today == GetInGameDate() &&
+                         HoldForFarewell(pupils, today, ref farewellDate, ref farewellSecond))
+                    return;
+
                 var daylight = IsPracticeHours(hour);
                 var bothReady = true;
                 var transferred = false;
@@ -113,10 +126,10 @@ namespace SWLOR.Game.Server.Feature
                 beat = 0;
                 if (hour >= ConversationHour)
                 {
-                    var today = (GetCalendarYear(), GetCalendarMonth(), GetCalendarDay());
-                    if (today != exchangeDate)
+                    var conversationDate = GetInGameDate();
+                    if (conversationDate != exchangeDate)
                     {
-                        exchangeDate = today;
+                        exchangeDate = conversationDate;
                         nextExchangeLine = 0;
                     }
 
@@ -131,10 +144,75 @@ namespace SWLOR.Game.Server.Feature
 
                 Spar(pupils[attackerIndex].Creature, pupils[1 - attackerIndex].Creature);
                 attackerIndex = 1 - attackerIndex;
+                lastSparringDate = GetInGameDate();
             }, TimeSpan.FromSeconds(1));
         }
 
         internal static bool IsPracticeHours(int hour) => hour >= DawnHour && hour < DuskHour;
+
+        private static (int Year, int Month, int Day) GetInGameDate() =>
+            (GetCalendarYear(), GetCalendarMonth(), GetCalendarDay());
+
+        private static bool HoldForFarewell(
+            HighcrestLibraryPupil[] pupils,
+            (int Year, int Month, int Day) today,
+            ref (int Year, int Month, int Day)? farewellDate,
+            ref int farewellSecond)
+        {
+            if (farewellDate != today)
+            {
+                farewellDate = today;
+                farewellSecond = GetTimeMinute() == 0 ? 0 : -1;
+            }
+
+            if (farewellSecond < 0 || farewellSecond >= FarewellDepartureSecond ||
+                !CanFinishPractice(pupils[0]) || !CanFinishPractice(pupils[1]))
+            {
+                farewellSecond = -1;
+                return false;
+            }
+
+            var cue = farewellSecond++;
+            if (cue != FarewellFirstLineSecond && cue != FarewellReplySecond && cue != FarewellBowSecond)
+                return true;
+
+            var neris = pupils[0].Creature;
+            var davin = pupils[1].Creature;
+            if (GetCurrentAction(neris) != ActionType.Invalid || GetCurrentAction(davin) != ActionType.Invalid)
+            {
+                farewellSecond = -1;
+                return false;
+            }
+
+            switch (cue)
+            {
+                case FarewellFirstLineSecond:
+                    Talk(neris, davin, "Good spar, Davin.");
+                    break;
+                case FarewellReplySecond:
+                    Talk(davin, neris, "Good spar, Neris. I hope to see you again tomorrow.");
+                    break;
+                case FarewellBowSecond:
+                    FaceEachOther(neris, davin);
+                    AssignCommand(neris, () => ActionPlayAnimation(Animation.FireForgetBow));
+                    AssignCommand(davin, () => ActionPlayAnimation(Animation.FireForgetBow));
+                    break;
+            }
+
+            return true;
+        }
+
+        private static bool CanFinishPractice(HighcrestLibraryPupil pupil)
+        {
+            var creature = pupil.Creature;
+            var mat = pupil.Route[pupil.Route.Length - 1];
+            return IsAvailable(creature) && GetArea(creature) == GetArea(mat) &&
+                   GetDistanceBetween(creature, mat) <= ArrivalDistance;
+        }
+
+        private static bool IsAvailable(uint creature) =>
+            GetIsObjectValid(creature) && !GetIsDMPossessed(creature) && !GetIsDead(creature) &&
+            !GetIsInCombat(creature) && GetCommandable(creature) && !IsInConversation(creature);
 
         private static uint[] ResolveWaypoints(IReadOnlyList<string> tags)
         {
@@ -170,8 +248,7 @@ namespace SWLOR.Game.Server.Feature
             }
 
             var creature = pupil.Creature;
-            if (GetIsDMPossessed(creature) || GetIsDead(creature) || GetIsInCombat(creature) ||
-                !GetCommandable(creature) || IsInConversation(creature))
+            if (!IsAvailable(creature))
                 return false;
 
             var direction = daylight ? 1 : -1;
