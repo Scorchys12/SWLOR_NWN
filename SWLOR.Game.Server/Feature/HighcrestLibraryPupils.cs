@@ -11,9 +11,18 @@ namespace SWLOR.Game.Server.Feature
     public static class HighcrestLibraryPupils
     {
         private const int DawnHour = 6;
+        private const int MeditationHour = 13;
+        private const int ConversationHour = 14;
         private const int DuskHour = 18;
         private const float ArrivalDistance = 0.8f;
         private const int SparringInterval = 4;
+        private const int MeditationDuration = 6;
+
+        private static readonly string[] PracticeExchange =
+        {
+            "Ready to take the first form again?",
+            "Ready. This time, give me a moment to answer."
+        };
 
         internal static IReadOnlyList<string> StreetAndHallRoute { get; } = new[]
         {
@@ -62,28 +71,66 @@ namespace SWLOR.Game.Server.Feature
             };
             var beat = 0;
             var attackerIndex = 0;
+            var meditationTicks = 0;
+            var nextExchangeLine = 0;
+            (int Year, int Month, int Day) exchangeDate = default;
 
             _schedule = Scheduler.ScheduleRepeating(() =>
             {
-                var daylight = IsPracticeHours(GetTimeHour());
-                var bothAtMat = true;
+                var hour = GetTimeHour();
+                var daylight = IsPracticeHours(hour);
+                var bothReady = true;
                 var transferred = false;
                 foreach (var pupil in pupils)
                     if (!FollowSchedule(pupil, daylight, ref transferred))
-                        bothAtMat = false;
+                        bothReady = false;
 
-                if (!bothAtMat)
+                if (meditationTicks > 0)
+                    meditationTicks--;
+
+                if (!bothReady)
                 {
                     beat = 0;
                     return;
                 }
 
-                if (++beat >= SparringInterval)
+                if (hour == MeditationHour)
                 {
-                    Spar(pupils[attackerIndex].Creature, pupils[1 - attackerIndex].Creature);
-                    attackerIndex = 1 - attackerIndex;
                     beat = 0;
+                    if (meditationTicks == 0)
+                    {
+                        FaceEachOther(pupils[0].Creature, pupils[1].Creature);
+                        foreach (var pupil in pupils)
+                            AssignCommand(pupil.Creature, () => ActionPlayAnimation(Animation.LoopingMeditate, 1f, MeditationDuration));
+                        meditationTicks = MeditationDuration;
+                    }
+                    return;
                 }
+
+                if (meditationTicks > 0 || ++beat < SparringInterval)
+                    return;
+
+                beat = 0;
+                if (hour >= ConversationHour)
+                {
+                    var today = (GetCalendarYear(), GetCalendarMonth(), GetCalendarDay());
+                    if (today != exchangeDate)
+                    {
+                        exchangeDate = today;
+                        nextExchangeLine = 0;
+                    }
+
+                    if (nextExchangeLine < PracticeExchange.Length)
+                    {
+                        var speakerIndex = nextExchangeLine % pupils.Length;
+                        Talk(pupils[speakerIndex].Creature, pupils[1 - speakerIndex].Creature, PracticeExchange[nextExchangeLine]);
+                        nextExchangeLine++;
+                        return;
+                    }
+                }
+
+                Spar(pupils[attackerIndex].Creature, pupils[1 - attackerIndex].Creature);
+                attackerIndex = 1 - attackerIndex;
             }, TimeSpan.FromSeconds(1));
         }
 
@@ -222,10 +269,25 @@ namespace SWLOR.Game.Server.Feature
 
         private static void Spar(uint attacker, uint partner)
         {
-            SetFacingPoint(GetPosition(partner), attacker);
-            SetFacingPoint(GetPosition(attacker), partner);
+            FaceEachOther(attacker, partner);
             NamedAnimation.Play(attacker, AuthoredAnimation.Jab);
             AssignCommand(partner, () => ActionPlayAnimation(Animation.FireForgetDodgeSide));
+        }
+
+        private static void Talk(uint speaker, uint partner, string line)
+        {
+            FaceEachOther(speaker, partner);
+            AssignCommand(speaker, () =>
+            {
+                SpeakString(line);
+                ActionPlayAnimation(Animation.LoopingTalkNormal, 1f, 3f);
+            });
+        }
+
+        private static void FaceEachOther(uint first, uint second)
+        {
+            SetFacingPoint(GetPosition(second), first);
+            SetFacingPoint(GetPosition(first), second);
         }
     }
 }
