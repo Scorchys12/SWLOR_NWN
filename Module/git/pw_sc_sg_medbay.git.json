@@ -2299,7 +2299,7 @@
         },
         "X": {
           "type": "float",
-          "value": 3.75
+          "value": 1.232
         },
         "Y": {
           "type": "float",
@@ -2524,7 +2524,7 @@
         },
         "X": {
           "type": "float",
-          "value": 3.75
+          "value": 1.232
         },
         "Y": {
           "type": "float",
@@ -2551,7 +2551,7 @@
         },
         "Bearing": {
           "type": "float",
-          "value": 3.141592653589793
+          "value": 0.0
         },
         "BodyBag": {
           "type": "byte",
@@ -2749,11 +2749,11 @@
         },
         "X": {
           "type": "float",
-          "value": 25.6
+          "value": 4.15
         },
         "Y": {
           "type": "float",
-          "value": 25.55
+          "value": 27.25
         },
         "Z": {
           "type": "float",
@@ -3001,7 +3001,7 @@
         },
         "Bearing": {
           "type": "float",
-          "value": 0.0
+          "value": 1.5707963267948966
         },
         "BodyBag": {
           "type": "byte",
@@ -3203,7 +3203,7 @@
         },
         "Y": {
           "type": "float",
-          "value": 4.15
+          "value": 4.16
         },
         "Z": {
           "type": "float",
@@ -3226,7 +3226,7 @@
         },
         "Bearing": {
           "type": "float",
-          "value": 0.0
+          "value": -1.5707963267948966
         },
         "BodyBag": {
           "type": "byte",
@@ -3428,7 +3428,7 @@
         },
         "Y": {
           "type": "float",
-          "value": 4.15
+          "value": 4.16
         },
         "Z": {
           "type": "float",
@@ -5496,7 +5496,7 @@
         },
         "Bearing": {
           "type": "float",
-          "value": 3.141592653589793
+          "value": 0.0
         },
         "BodyBag": {
           "type": "byte",
@@ -5694,11 +5694,11 @@
         },
         "X": {
           "type": "float",
-          "value": 23.1
+          "value": 7.0
         },
         "Y": {
           "type": "float",
-          "value": 26.05
+          "value": 27.55
         },
         "Z": {
           "type": "float",
