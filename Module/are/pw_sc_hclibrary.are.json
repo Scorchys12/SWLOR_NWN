@@ -34,7 +34,7 @@
   },
   "FogClipDist": {
     "type": "float",
-    "value": 95.0
+    "value": 100.0
   },
   "Height": {
     "type": "int",
@@ -50,7 +50,7 @@
   },
   "LightingScheme": {
     "type": "byte",
-    "value": 12
+    "value": 13
   },
   "LoadScreenID": {
     "type": "word",
@@ -66,7 +66,7 @@
   },
   "MoonAmbientColor": {
     "type": "dword",
-    "value": 3947580
+    "value": 15790320
   },
   "MoonDiffuseColor": {
     "type": "dword",
