@@ -758,6 +758,13 @@
           "type": "cexostring",
           "value": "Library pupils: stop on the interior side of the door to Highcrest Quarter."
         }
+      },
+      {
+        "__struct_id": 5,
+        "Comment": {
+          "type": "cexostring",
+          "value": "Local /stuck recovery at the area entrance or medical terminal"
+        }
       }
     ]
   }
