@@ -347,6 +347,20 @@
           "type": "cexostring",
           "value": "Storehouse stair wall"
         }
+      },
+      {
+        "__struct_id": 9,
+        "Comment": {
+          "type": "cexostring",
+          "value": "Access Hatch to the Underdrain"
+        }
+      },
+      {
+        "__struct_id": 9,
+        "Comment": {
+          "type": "cexostring",
+          "value": "Underdrain access hatch"
+        }
       }
     ]
   },
@@ -373,13 +387,6 @@
         "Comment": {
           "type": "cexostring",
           "value": "Descend to the Storehouse"
-        }
-      },
-      {
-        "__struct_id": 1,
-        "Comment": {
-          "type": "cexostring",
-          "value": "The Old Quarter Underdrain"
         }
       }
     ]
