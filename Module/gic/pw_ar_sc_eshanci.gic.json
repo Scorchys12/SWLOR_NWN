@@ -5997,6 +5997,13 @@
           "type": "cexostring",
           "value": ""
         }
+      },
+      {
+        "__struct_id": 1,
+        "Comment": {
+          "type": "cexostring",
+          "value": ""
+        }
       }
     ]
   },
@@ -6232,6 +6239,13 @@
         "Comment": {
           "type": "cexostring",
           "value": "Library pupils: turn toward the east Highcrest gate past the pillars."
+        }
+      },
+      {
+        "__struct_id": 5,
+        "Comment": {
+          "type": "cexostring",
+          "value": ""
         }
       }
     ]
