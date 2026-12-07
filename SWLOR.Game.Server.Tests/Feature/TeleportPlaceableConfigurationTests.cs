@@ -42,18 +42,43 @@ public class TeleportPlaceableConfigurationTests
     public void CinderheartPassage_UsesClickablePersonalTravelWithAWarningOnEntry(
         string source, string deviceTag, string destination, string landingTag, string warning)
     {
-        var git = Path.Combine(FindRepositoryRoot().FullName, "Module", "git");
-        using var departure = JsonDocument.Parse(File.ReadAllText(Path.Combine(git, source + ".git.json")));
-        using var arrival = JsonDocument.Parse(File.ReadAllText(Path.Combine(git, destination + ".git.json")));
-        static JsonElement.ArrayEnumerator Objects(JsonDocument area, string field) =>
-            area.RootElement.GetProperty(field).GetProperty("value").EnumerateArray();
+        using var departure = ReadArea(source);
+        using var arrival = ReadArea(destination);
+        var device = AssertPersonalPassage(departure, deviceTag, arrival, landingTag);
+        GetLocalString(device, "TELEPORT_WARNING").Should().Be(warning);
+    }
 
+    [TestCase("esh_sluicemkt", "eu_d_sluicea", "esh_underdrain", "eu_w_sluiceb", 31908)]
+    [TestCase("esh_underdrain", "eu_d_sluiceb", "esh_sluicemkt", "eu_w_sluicea", 31908)]
+    [TestCase("esh_underdrain", "eu_d_draina", "pw_sc_es_undcrft", "eu_w_drainb", 31925)]
+    [TestCase("pw_sc_es_undcrft", "eu_d_drainb", "esh_underdrain", "eu_w_draina", 31885)]
+    public void UnderdrainPassages_HaveInvisibleClickTargetsSeparateFromDoorwayScenery(
+        string source, string deviceTag, string destination, string landingTag, int sceneryAppearance)
+    {
+        using var departure = ReadArea(source);
+        using var editor = ReadArea(source, "gic");
+        using var arrival = ReadArea(destination);
+        foreach (var field in new[] { "Placeable List", "TriggerList" })
+            Objects(editor, field).Count().Should().Be(Objects(departure, field).Count(),
+                $"{source} needs an editor entry for each object in {field}");
+        var device = AssertPersonalPassage(departure, deviceTag, arrival, landingTag);
+        GetLocalString(device, "TELEPORT_WARNING").Should().BeEmpty();
+        Number(device, "Appearance").Should().Be(479,
+            "tele_obj uses the stock large invisible object for its click target");
+        var scenery = Objects(departure, "Placeable List").Where(obj =>
+            Number(obj, "Appearance") == sceneryAppearance &&
+            new[] { "X", "Y", "Z" }.Sum(axis => Math.Pow(Number(obj, axis) - Number(device, axis), 2)) <= 3 * 3);
+        scenery.Should().Contain(obj => Number(obj, "Static") == 1 && Number(obj, "Useable") == 0 && GetString(obj, "OnUsed") == "",
+            "the visible frame or hatch must mark the click target without handling the transition");
+    }
+
+    private static JsonElement AssertPersonalPassage(JsonDocument departure, string deviceTag, JsonDocument arrival, string landingTag)
+    {
         var device = Objects(departure, "Placeable List").Single(obj => GetString(obj, "Tag") == deviceTag);
-        device.GetProperty("Static").GetProperty("value").GetInt32().Should().Be(0);
-        device.GetProperty("Useable").GetProperty("value").GetInt32().Should().Be(1);
+        Number(device, "Static").Should().Be(0);
+        Number(device, "Useable").Should().Be(1);
         GetString(device, "OnUsed").Should().Be(ScriptName.OnPlaceableTeleport);
         GetLocalInt(device, PartyTeleportVariable).Should().Be(0);
-        GetLocalString(device, "TELEPORT_WARNING").Should().Be(warning);
         GetLocalString(device, "DESTINATION").Should().Be(landingTag);
         Objects(arrival, "WaypointList").Should().ContainSingle(point => GetString(point, "Tag") == landingTag);
 
@@ -63,7 +88,16 @@ public class TeleportPlaceableConfigurationTests
             .Select(obj => GetString(obj, "LinkedTo"));
         nativeLinks.Should().NotContain(link => nativeTargets.Contains(link),
             "a native transition would let players bypass the clickable passage");
+        return device;
     }
+
+    private static JsonDocument ReadArea(string area, string type = "git") => JsonDocument.Parse(File.ReadAllText(
+        Path.Combine(FindRepositoryRoot().FullName, "Module", type, $"{area}.{type}.json")));
+
+    private static JsonElement.ArrayEnumerator Objects(JsonDocument area, string field) =>
+        area.RootElement.GetProperty(field).GetProperty("value").EnumerateArray();
+
+    private static double Number(JsonElement obj, string field) => obj.GetProperty(field).GetProperty("value").GetDouble();
 
     [Test]
     public void TeleportPlaceables_DefinePartyTeleportFlag()
