@@ -24,6 +24,33 @@ public class HighcrestLibraryPupilsTests
         ((bool)schedule!.Invoke(null, new object[] { hour })!).Should().Be(daylight);
     }
 
+    [TestCase(0, new[] { 6, 9, 14, 16 }, new[] { 0, 1, 2, 3 })]
+    [TestCase(12, new[] { 12, 14, 16 }, new[] { 1, 2, 3 })]
+    [TestCase(13, new[] { 14, 16 }, new[] { 2, 3 })]
+    [TestCase(18, new int[] { }, new int[] { })]
+    public void Coaching_OnlyOffersTheCurrentRemarkOncePerLessonSlot(
+        int tutorFreeFromHour, int[] expectedHours, int[] expectedRemarks)
+    {
+        var nextRemark = typeof(HighcrestLibraryPupils).GetMethod("GetNextCoachingIndex", ControllerMembers)!
+            .CreateDelegate<Func<int, int, int>>();
+        var spoken = new List<(int Hour, int Remark)>();
+        var lastRemark = -1;
+        for (var minute = 0; minute < 24 * 60; minute++)
+        {
+            var hour = minute / 60;
+            var remark = nextRemark(hour, lastRemark);
+            if (remark < 0 || hour < tutorFreeFromHour)
+                continue;
+
+            spoken.Add((hour, remark));
+            lastRemark = remark;
+        }
+
+        spoken.Select(line => line.Hour).Should().Equal(expectedHours);
+        spoken.Select(line => line.Remark).Should().Equal(expectedRemarks);
+        nextRemark(6, -1).Should().Be(0, "a fresh lesson starts with the morning remark again");
+    }
+
     [Test]
     public void BothPupils_TravelThroughTheThreeAreasToSeparateMatPositions()
     {

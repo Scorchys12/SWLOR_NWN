@@ -71,7 +71,15 @@
       "OnEnterActions": [],
       "Choices": [
         {
-          "ChoiceId": "return",
+          "ChoiceId": "admission",
+          "Conditions": []
+        },
+        {
+          "ChoiceId": "etiquette",
+          "Conditions": []
+        },
+        {
+          "ChoiceId": "watch-a-lesson",
           "Conditions": []
         },
         {
@@ -101,7 +109,15 @@
       "OnEnterActions": [],
       "Choices": [
         {
-          "ChoiceId": "return",
+          "ChoiceId": "purpose",
+          "Conditions": []
+        },
+        {
+          "ChoiceId": "etiquette",
+          "Conditions": []
+        },
+        {
+          "ChoiceId": "watch-a-lesson",
           "Conditions": []
         },
         {
@@ -131,7 +147,15 @@
       "OnEnterActions": [],
       "Choices": [
         {
-          "ChoiceId": "return",
+          "ChoiceId": "purpose",
+          "Conditions": []
+        },
+        {
+          "ChoiceId": "admission",
+          "Conditions": []
+        },
+        {
+          "ChoiceId": "watch-a-lesson",
           "Conditions": []
         },
         {
@@ -161,7 +185,15 @@
       "OnEnterActions": [],
       "Choices": [
         {
-          "ChoiceId": "return",
+          "ChoiceId": "purpose",
+          "Conditions": []
+        },
+        {
+          "ChoiceId": "admission",
+          "Conditions": []
+        },
+        {
+          "ChoiceId": "etiquette",
           "Conditions": []
         },
         {
@@ -258,29 +290,6 @@
       "Next": [
         {
           "TargetNodeId": "watch-a-lesson",
-          "Conditions": []
-        }
-      ],
-      "EndsConversation": false,
-      "IsAutomatic": false
-    },
-    "return": {
-      "Id": "return",
-      "Text": {
-        "Text": "I have another question.",
-        "Style": 4,
-        "Color": null
-      },
-      "SoundResref": "",
-      "Animation": 0,
-      "AnimationLoops": true,
-      "Delay": 4294967295,
-      "Comment": "",
-      "JournalQuest": "",
-      "Actions": [],
-      "Next": [
-        {
-          "TargetNodeId": "greeting",
           "Conditions": []
         }
       ],

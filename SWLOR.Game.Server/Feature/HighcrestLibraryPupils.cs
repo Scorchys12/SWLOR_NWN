@@ -38,12 +38,12 @@ namespace SWLOR.Game.Server.Feature
             (Neris, Davin, "Ready when you are, Davin.")
         };
 
-        private static readonly (int Listener, string Line)[] CoachingLines =
+        private static readonly (int FromHour, int Listener, string Line)[] CoachingLines =
         {
-            (Neris, "There, Neris. You gave Davin time to answer, and he surprised you."),
-            (Davin, "Davin, did you catch that little smile? She knew what you meant to do."),
-            (Neris, "Both of you paused at the same instant. What did you see?"),
-            (Davin, "Good. I could follow that whole exchange from here.")
+            (DawnHour, Neris, "There, Neris. You gave Davin time to answer, and he surprised you."),
+            (9, Davin, "Davin, did you catch that little smile? She knew what you meant to do."),
+            (ConversationHour, Neris, "Both of you paused at the same instant. What did you see?"),
+            (16, Davin, "Good. I could follow that whole exchange from here.")
         };
 
         private static readonly string[] PracticeExchange =
@@ -103,7 +103,7 @@ namespace SWLOR.Game.Server.Feature
             var nextGreetingLine = 0;
             var nextExchangeLine = 0;
             var roundsSinceComment = 0;
-            var nextComment = 0;
+            var lastCommentIndex = -1;
             (int Year, int Month, int Day)? lessonDate = null;
             (int Year, int Month, int Day)? lastSparringDate = null;
             (int Year, int Month, int Day)? farewellDate = null;
@@ -158,6 +158,7 @@ namespace SWLOR.Game.Server.Feature
                     nextGreetingLine = 0;
                     nextExchangeLine = 0;
                     roundsSinceComment = 0;
+                    lastCommentIndex = -1;
                 }
 
                 if (nextGreetingLine < ArrivalExchange.Length)
@@ -184,12 +185,13 @@ namespace SWLOR.Game.Server.Feature
                 if (nextGreetingLine == ArrivalExchange.Length && ++roundsSinceComment == RoundsPerComment)
                 {
                     roundsSinceComment = 0;
-                    var tutor = GetAvailableTutor(pupils);
+                    var commentIndex = GetNextCoachingIndex(hour, lastCommentIndex);
+                    var tutor = commentIndex >= 0 ? GetAvailableTutor(pupils) : OBJECT_INVALID;
                     if (tutor != OBJECT_INVALID)
                     {
-                        var comment = CoachingLines[nextComment];
+                        var comment = CoachingLines[commentIndex];
                         TutorRemark(tutor, pupils[comment.Listener].Creature, comment.Line);
-                        nextComment = (nextComment + 1) % CoachingLines.Length;
+                        lastCommentIndex = commentIndex;
                     }
                 }
                 attackerIndex = 1 - attackerIndex;
@@ -198,6 +200,18 @@ namespace SWLOR.Game.Server.Feature
         }
 
         internal static bool IsPracticeHours(int hour) => hour >= DawnHour && hour < DuskHour;
+
+        private static int GetNextCoachingIndex(int hour, int lastCommentIndex)
+        {
+            if (!IsPracticeHours(hour) || hour == MeditationHour)
+                return -1;
+
+            for (var index = CoachingLines.Length - 1; index > lastCommentIndex; index--)
+                if (CoachingLines[index].FromHour <= hour)
+                    return index;
+
+            return -1;
+        }
 
         private static (int Year, int Month, int Day) GetInGameDate() =>
             (GetCalendarYear(), GetCalendarMonth(), GetCalendarDay());
