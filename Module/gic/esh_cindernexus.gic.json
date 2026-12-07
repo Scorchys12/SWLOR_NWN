@@ -1258,6 +1258,20 @@
           "type": "cexostring",
           "value": "Passage marker light"
         }
+      },
+      {
+        "__struct_id": 9,
+        "Comment": {
+          "type": "cexostring",
+          "value": "Black Stone Altar"
+        }
+      },
+      {
+        "__struct_id": 9,
+        "Comment": {
+          "type": "cexostring",
+          "value": "Scorched Datapad"
+        }
       }
     ]
   },
