@@ -241,6 +241,13 @@
         "__struct_id": 9,
         "Comment": {
           "type": "cexostring",
+          "value": "Noninteractive bunker door dressing"
+        }
+      },
+      {
+        "__struct_id": 9,
+        "Comment": {
+          "type": "cexostring",
           "value": ""
         }
       },

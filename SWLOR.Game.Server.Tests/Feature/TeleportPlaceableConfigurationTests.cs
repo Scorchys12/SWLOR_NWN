@@ -53,14 +53,16 @@ public class TeleportPlaceableConfigurationTests
     public void SilverGateMedbay_HasASeparateExitControlBesideTheWorkingDoor()
     {
         using var medbay = ReadArea("pw_sc_sg_medbay");
+        using var medbayEditor = ReadArea("pw_sc_sg_medbay", "gic");
+        Objects(medbayEditor, "Placeable List").Count().Should().Be(Objects(medbay, "Placeable List").Count());
         using var district = ReadArea("pw_ar_sc_eshanci");
         var control = AssertPersonalPassage(medbay, "sgm_exit_control", district, "sgm_medbay_out");
         var door = AssertPersonalPassage(medbay, "sgm_medbay_exit", district, "sgm_medbay_out");
         AssertPersonalPassage(district, "sgm_medbay_entry", medbay, "sgm_medbay_in");
 
         GetLocalizedString(control, "LocName").Should().ContainEquivalentOf("Exit Teleporter").And.ContainEquivalentOf("Silver Gate");
-        Number(control, "Appearance").Should().Be(30518, "the dedicated exit must have a visible teleporter model");
-        Number(door, "Appearance").Should().Be(30092, "the southern entrance retains its bunker door");
+        Number(control, "Appearance").Should().Be(479, "the dedicated exit uses the stock invisible click target");
+        AssertInvisibleTargetBesideScenery(medbay, door, 30092);
         var distance = Math.Sqrt(new[] { "X", "Y", "Z" }.Sum(axis => Math.Pow(Number(control, axis) - Number(door, axis), 2)));
         distance.Should().BeInRange(0.8, 12, "the control must be easy to find and separately clickable in the entrance lobby");
 
@@ -74,8 +76,6 @@ public class TeleportPlaceableConfigurationTests
     }
 
     [TestCase("esh_sluicemkt", "eu_d_sluicea", "esh_underdrain", "eu_w_sluiceb", 31908)]
-    [TestCase("esh_underdrain", "eu_d_sluiceb", "esh_sluicemkt", "eu_w_sluicea", 31908)]
-    [TestCase("esh_underdrain", "eu_d_draina", "pw_sc_es_undcrft", "eu_w_drainb", 31925)]
     [TestCase("pw_sc_es_undcrft", "eu_d_drainb", "esh_underdrain", "eu_w_draina", 31885)]
     public void UnderdrainPassages_HaveInvisibleClickTargetsSeparateFromDoorwayScenery(
         string source, string deviceTag, string destination, string landingTag, int sceneryAppearance)
@@ -89,6 +89,53 @@ public class TeleportPlaceableConfigurationTests
         var device = AssertPersonalPassage(departure, deviceTag, arrival, landingTag);
         GetLocalString(device, "TELEPORT_WARNING").Should().BeEmpty();
         AssertInvisibleTargetBesideScenery(departure, device, sceneryAppearance);
+    }
+
+    [Test]
+    public void Underdrain_ContainsOnlyTwoInvisiblePersonalTeleporters()
+    {
+        using var underdrain = ReadArea("esh_underdrain");
+        using var editor = ReadArea("esh_underdrain", "gic");
+        using var sluice = ReadArea("esh_sluicemkt");
+        using var undercroft = ReadArea("pw_sc_es_undcrft");
+
+        var placeables = Objects(underdrain, "Placeable List").ToArray();
+        placeables.Select(obj => GetString(obj, "Tag"))
+            .Should().Equal("eu_d_sluiceb", "eu_d_draina");
+        Objects(editor, "Placeable List").Count().Should().Be(placeables.Length);
+        Objects(underdrain, "Door List").Should().BeEmpty();
+        Objects(underdrain, "TriggerList").Should().BeEmpty();
+
+        var west = AssertPersonalPassage(underdrain, "eu_d_sluiceb", sluice, "eu_w_sluicea");
+        var east = AssertPersonalPassage(underdrain, "eu_d_draina", undercroft, "eu_w_drainb");
+        foreach (var teleporter in new[] { west, east })
+        {
+            GetString(teleporter, "TemplateResRef").Should().Be("tele_obj");
+            GetLocalString(teleporter, "TELEPORT_WARNING").Should().BeEmpty();
+            Number(teleporter, "Appearance").Should().Be(479, "use the stock invisible click target");
+        }
+    }
+
+    [TestCase("esh_cindernexus", 1)]
+    [TestCase("esh_prismgrotto", 3)]
+    [TestCase("esh_ruindescent", 3)]
+    [TestCase("esh_sluicemkt", 4)]
+    [TestCase("esh_underdrain", 2)]
+    [TestCase("pw_sc_es_grandct", 0)]
+    [TestCase("pw_sc_es_moongdn", 0)]
+    [TestCase("pw_sc_es_storvlt", 0)]
+    [TestCase("pw_sc_es_undcrft", 1)]
+    [TestCase("pw_sc_hclibrary", 0)]
+    [TestCase("pw_sc_sg_medbay", 2)]
+    public void NewEshanAreas_UseStockInvisibleTeleporters(string area, int expectedCount)
+    {
+        using var git = ReadArea(area);
+        var placeables = Objects(git, "Placeable List").ToArray();
+
+        var teleporters = placeables
+            .Where(obj => GetString(obj, "OnUsed") == ScriptName.OnPlaceableTeleport).ToArray();
+        teleporters.Should().HaveCount(expectedCount);
+        teleporters.Should().OnlyContain(obj => Number(obj, "Appearance") == 479);
     }
 
     private static void AssertInvisibleTargetBesideScenery(JsonDocument departure, JsonElement device, int sceneryAppearance)
