@@ -873,15 +873,15 @@
         },
         "X": {
           "type": "float",
-          "value": 0.6925
+          "value": 0.657
         },
         "Y": {
           "type": "float",
-          "value": 5.88
+          "value": 4.997
         },
         "Z": {
           "type": "float",
-          "value": 0.0
+          "value": -0.012
         },
         "VisualTransform": {
           "__struct_id": 6,
@@ -890,15 +890,15 @@
             "__struct_id": 6,
             "ScaleX": {
               "type": "float",
-              "value": 0.57
+              "value": 0.624625
             },
             "ScaleY": {
               "type": "float",
-              "value": 0.57
+              "value": 0.49
             },
             "ScaleZ": {
               "type": "float",
-              "value": 0.57
+              "value": 1.0
             }
           }
         }
@@ -1117,15 +1117,15 @@
         },
         "X": {
           "type": "float",
-          "value": 29.3075
+          "value": 29.343
         },
         "Y": {
           "type": "float",
-          "value": 5.88
+          "value": 4.997
         },
         "Z": {
           "type": "float",
-          "value": 0.0
+          "value": -0.012
         },
         "VisualTransform": {
           "__struct_id": 6,
@@ -1134,15 +1134,15 @@
             "__struct_id": 6,
             "ScaleX": {
               "type": "float",
-              "value": 0.57
+              "value": 0.624625
             },
             "ScaleY": {
               "type": "float",
-              "value": 0.57
+              "value": 0.49
             },
             "ScaleZ": {
               "type": "float",
-              "value": 0.57
+              "value": 1.0
             }
           }
         }
@@ -1361,15 +1361,15 @@
         },
         "X": {
           "type": "float",
-          "value": 5.88
+          "value": 5.8
         },
         "Y": {
           "type": "float",
-          "value": 29.3075
+          "value": 29.343
         },
         "Z": {
           "type": "float",
-          "value": 0.0
+          "value": -0.012
         },
         "VisualTransform": {
           "__struct_id": 6,
@@ -1378,15 +1378,15 @@
             "__struct_id": 6,
             "ScaleX": {
               "type": "float",
-              "value": 0.57
+              "value": 0.574
             },
             "ScaleY": {
               "type": "float",
-              "value": 0.57
+              "value": 0.49
             },
             "ScaleZ": {
               "type": "float",
-              "value": 0.57
+              "value": 1.0
             }
           }
         }
@@ -1605,15 +1605,15 @@
         },
         "X": {
           "type": "float",
-          "value": 24.12
+          "value": 24.2
         },
         "Y": {
           "type": "float",
-          "value": 29.3075
+          "value": 29.343
         },
         "Z": {
           "type": "float",
-          "value": 0.0
+          "value": -0.012
         },
         "VisualTransform": {
           "__struct_id": 6,
@@ -1622,15 +1622,15 @@
             "__struct_id": 6,
             "ScaleX": {
               "type": "float",
-              "value": 0.57
+              "value": 0.574
             },
             "ScaleY": {
               "type": "float",
-              "value": 0.57
+              "value": 0.49
             },
             "ScaleZ": {
               "type": "float",
-              "value": 0.57
+              "value": 1.0
             }
           }
         }
@@ -3894,7 +3894,7 @@
         },
         "X": {
           "type": "float",
-          "value": 27.71995544433594
+          "value": 27.1
         },
         "Y": {
           "type": "float",
@@ -5263,7 +5263,7 @@
         },
         "Appearance": {
           "type": "dword",
-          "value": 31964
+          "value": 31965
         },
         "AutoRemoveKey": {
           "type": "byte",
@@ -5429,7 +5429,7 @@
         },
         "TemplateResRef": {
           "type": "resref",
-          "value": "aswtor_064"
+          "value": "aswtor_065"
         },
         "TrapDetectable": {
           "type": "byte",
@@ -5469,15 +5469,15 @@
         },
         "X": {
           "type": "float",
-          "value": 14.874
+          "value": 14.85
         },
         "Y": {
           "type": "float",
-          "value": 13.55
+          "value": 14.1
         },
         "Z": {
           "type": "float",
-          "value": 0.0
+          "value": -0.092
         },
         "VisualTransform": {
           "__struct_id": 6,
@@ -5486,15 +5486,15 @@
             "__struct_id": 6,
             "ScaleX": {
               "type": "float",
-              "value": 0.54
+              "value": 1.0
             },
             "ScaleY": {
               "type": "float",
-              "value": 0.54
+              "value": 1.0
             },
             "ScaleZ": {
               "type": "float",
-              "value": 0.54
+              "value": 1.0
             }
           }
         }
@@ -5507,7 +5507,7 @@
         },
         "Appearance": {
           "type": "dword",
-          "value": 31964
+          "value": 31965
         },
         "AutoRemoveKey": {
           "type": "byte",
@@ -5673,7 +5673,7 @@
         },
         "TemplateResRef": {
           "type": "resref",
-          "value": "aswtor_064"
+          "value": "aswtor_065"
         },
         "TrapDetectable": {
           "type": "byte",
@@ -5713,15 +5713,15 @@
         },
         "X": {
           "type": "float",
-          "value": 14.874
+          "value": 14.85
         },
         "Y": {
           "type": "float",
-          "value": 22.19
+          "value": 22.115
         },
         "Z": {
           "type": "float",
-          "value": 0.0
+          "value": -0.092
         },
         "VisualTransform": {
           "__struct_id": 6,
@@ -5730,15 +5730,15 @@
             "__struct_id": 6,
             "ScaleX": {
               "type": "float",
-              "value": 0.54
+              "value": 1.0
             },
             "ScaleY": {
               "type": "float",
-              "value": 0.54
+              "value": 1.0
             },
             "ScaleZ": {
               "type": "float",
-              "value": 0.54
+              "value": 1.0
             }
           }
         }
@@ -5957,15 +5957,15 @@
         },
         "X": {
           "type": "float",
-          "value": 5.64
+          "value": 5.129
         },
         "Y": {
           "type": "float",
-          "value": 17.87
+          "value": 18.1075
         },
         "Z": {
           "type": "float",
-          "value": 0.0
+          "value": -0.092
         },
         "VisualTransform": {
           "__struct_id": 6,
@@ -5974,7 +5974,7 @@
             "__struct_id": 6,
             "ScaleX": {
               "type": "float",
-              "value": 0.54
+              "value": 0.490125
             },
             "ScaleY": {
               "type": "float",
@@ -5982,7 +5982,7 @@
             },
             "ScaleZ": {
               "type": "float",
-              "value": 0.54
+              "value": 1.0
             }
           }
         }
@@ -6201,11 +6201,11 @@
         },
         "X": {
           "type": "float",
-          "value": 16.22
+          "value": 16.2
         },
         "Y": {
           "type": "float",
-          "value": 12.5
+          "value": 10.76
         },
         "Z": {
           "type": "float",
@@ -6426,11 +6426,11 @@
         },
         "X": {
           "type": "float",
-          "value": 15.75613307952881
+          "value": 16.2
         },
         "Y": {
           "type": "float",
-          "value": 20.85525703430176
+          "value": 18.775
         },
         "Z": {
           "type": "float",
@@ -6651,15 +6651,15 @@
         },
         "X": {
           "type": "float",
-          "value": 0.6925
+          "value": 0.657
         },
         "Y": {
           "type": "float",
-          "value": 24.12
+          "value": 25.003
         },
         "Z": {
           "type": "float",
-          "value": 0.0
+          "value": -0.012
         },
         "VisualTransform": {
           "__struct_id": 6,
@@ -6668,15 +6668,15 @@
             "__struct_id": 6,
             "ScaleX": {
               "type": "float",
-              "value": 0.57
+              "value": 0.624625
             },
             "ScaleY": {
               "type": "float",
-              "value": 0.57
+              "value": 0.49
             },
             "ScaleZ": {
               "type": "float",
-              "value": 0.57
+              "value": 1.0
             }
           }
         }
@@ -6895,15 +6895,15 @@
         },
         "X": {
           "type": "float",
-          "value": 29.3075
+          "value": 29.343
         },
         "Y": {
           "type": "float",
-          "value": 24.12
+          "value": 25.003
         },
         "Z": {
           "type": "float",
-          "value": 0.0
+          "value": -0.012
         },
         "VisualTransform": {
           "__struct_id": 6,
@@ -6912,15 +6912,15 @@
             "__struct_id": 6,
             "ScaleX": {
               "type": "float",
-              "value": 0.57
+              "value": 0.624625
             },
             "ScaleY": {
               "type": "float",
-              "value": 0.57
+              "value": 0.49
             },
             "ScaleZ": {
               "type": "float",
-              "value": 0.57
+              "value": 1.0
             }
           }
         }
@@ -7139,7 +7139,7 @@
         },
         "X": {
           "type": "float",
-          "value": 5.64
+          "value": 5.129
         },
         "Y": {
           "type": "float",
@@ -7147,7 +7147,7 @@
         },
         "Z": {
           "type": "float",
-          "value": 0.0
+          "value": -0.092
         },
         "VisualTransform": {
           "__struct_id": 6,
@@ -7156,7 +7156,7 @@
             "__struct_id": 6,
             "ScaleX": {
               "type": "float",
-              "value": 0.54
+              "value": 0.490125
             },
             "ScaleY": {
               "type": "float",
@@ -7164,7 +7164,7 @@
             },
             "ScaleZ": {
               "type": "float",
-              "value": 0.54
+              "value": 1.0
             }
           }
         }
@@ -7383,15 +7383,15 @@
         },
         "X": {
           "type": "float",
-          "value": 14.874
+          "value": 14.85
         },
         "Y": {
           "type": "float",
-          "value": 26.51
+          "value": 27.4595
         },
         "Z": {
           "type": "float",
-          "value": 0.0
+          "value": -0.092
         },
         "VisualTransform": {
           "__struct_id": 6,
@@ -7400,15 +7400,15 @@
             "__struct_id": 6,
             "ScaleX": {
               "type": "float",
-              "value": 0.54
+              "value": 0.333125
             },
             "ScaleY": {
               "type": "float",
-              "value": 0.54
+              "value": 0.22
             },
             "ScaleZ": {
               "type": "float",
-              "value": 0.54
+              "value": 1.0
             }
           }
         }
@@ -7429,7 +7429,7 @@
         },
         "Bearing": {
           "type": "float",
-          "value": -3.141592502593994
+          "value": 3.1415927
         },
         "BodyBag": {
           "type": "byte",
@@ -7664,15 +7664,15 @@
         },
         "X": {
           "type": "float",
-          "value": 14.99234771728516
+          "value": 15.0
         },
         "Y": {
           "type": "float",
-          "value": 2.258052349090576
+          "value": 1.545
         },
         "Z": {
           "type": "float",
-          "value": 9.5367431640625e-007
+          "value": 0.0
         }
       },
       {
@@ -7889,15 +7889,15 @@
         },
         "X": {
           "type": "float",
-          "value": 5.88
+          "value": 4.426
         },
         "Y": {
           "type": "float",
-          "value": 0.6925
+          "value": 0.657
         },
         "Z": {
           "type": "float",
-          "value": 0.0
+          "value": -0.012
         },
         "VisualTransform": {
           "__struct_id": 6,
@@ -7906,15 +7906,15 @@
             "__struct_id": 6,
             "ScaleX": {
               "type": "float",
-              "value": 0.57
+              "value": 0.40225
             },
             "ScaleY": {
               "type": "float",
-              "value": 0.57
+              "value": 0.49
             },
             "ScaleZ": {
               "type": "float",
-              "value": 0.57
+              "value": 1.0
             }
           }
         }
@@ -8133,15 +8133,15 @@
         },
         "X": {
           "type": "float",
-          "value": 24.12
+          "value": 25.574
         },
         "Y": {
           "type": "float",
-          "value": 0.6925
+          "value": 0.657
         },
         "Z": {
           "type": "float",
-          "value": 0.0
+          "value": -0.012
         },
         "VisualTransform": {
           "__struct_id": 6,
@@ -8150,15 +8150,15 @@
             "__struct_id": 6,
             "ScaleX": {
               "type": "float",
-              "value": 0.57
+              "value": 0.40225
             },
             "ScaleY": {
               "type": "float",
-              "value": 0.57
+              "value": 0.49
             },
             "ScaleZ": {
               "type": "float",
-              "value": 0.57
+              "value": 1.0
             }
           }
         }
@@ -8381,11 +8381,11 @@
         },
         "Y": {
           "type": "float",
-          "value": 1.38
+          "value": 0.657
         },
         "Z": {
           "type": "float",
-          "value": -0.012
+          "value": 0.0
         },
         "VisualTransform": {
           "__struct_id": 6,
@@ -8394,15 +8394,15 @@
             "__struct_id": 6,
             "ScaleX": {
               "type": "float",
-              "value": 0.57
+              "value": 1.0
             },
             "ScaleY": {
               "type": "float",
-              "value": 0.57
+              "value": 1.0
             },
             "ScaleZ": {
               "type": "float",
-              "value": 0.57
+              "value": 1.0
             }
           }
         }
@@ -8625,11 +8625,11 @@
         },
         "Y": {
           "type": "float",
-          "value": 2.22
+          "value": 1.155
         },
         "Z": {
           "type": "float",
-          "value": -0.23
+          "value": 0.0
         }
       },
       {
@@ -8846,7 +8846,7 @@
         },
         "X": {
           "type": "float",
-          "value": 0.6925
+          "value": 0.657
         },
         "Y": {
           "type": "float",
@@ -8854,7 +8854,7 @@
         },
         "Z": {
           "type": "float",
-          "value": 0.0
+          "value": -0.012
         },
         "VisualTransform": {
           "__struct_id": 6,
@@ -8863,15 +8863,15 @@
             "__struct_id": 6,
             "ScaleX": {
               "type": "float",
-              "value": 0.57
+              "value": 0.62425
             },
             "ScaleY": {
               "type": "float",
-              "value": 0.57
+              "value": 0.49
             },
             "ScaleZ": {
               "type": "float",
-              "value": 0.57
+              "value": 1.0
             }
           }
         }
@@ -9090,7 +9090,7 @@
         },
         "X": {
           "type": "float",
-          "value": 29.3075
+          "value": 29.343
         },
         "Y": {
           "type": "float",
@@ -9098,7 +9098,7 @@
         },
         "Z": {
           "type": "float",
-          "value": 0.0
+          "value": -0.012
         },
         "VisualTransform": {
           "__struct_id": 6,
@@ -9107,15 +9107,15 @@
             "__struct_id": 6,
             "ScaleX": {
               "type": "float",
-              "value": 0.57
+              "value": 0.62425
             },
             "ScaleY": {
               "type": "float",
-              "value": 0.57
+              "value": 0.49
             },
             "ScaleZ": {
               "type": "float",
-              "value": 0.57
+              "value": 1.0
             }
           }
         }
@@ -9338,11 +9338,11 @@
         },
         "Y": {
           "type": "float",
-          "value": 29.3075
+          "value": 29.343
         },
         "Z": {
           "type": "float",
-          "value": 0.0
+          "value": -0.012
         },
         "VisualTransform": {
           "__struct_id": 6,
@@ -9351,15 +9351,15 @@
             "__struct_id": 6,
             "ScaleX": {
               "type": "float",
-              "value": 0.57
+              "value": 0.5745
             },
             "ScaleY": {
               "type": "float",
-              "value": 0.57
+              "value": 0.49
             },
             "ScaleZ": {
               "type": "float",
-              "value": 0.57
+              "value": 1.0
             }
           }
         }
@@ -9578,15 +9578,15 @@
         },
         "X": {
           "type": "float",
-          "value": 12.72
+          "value": 9.322
         },
         "Y": {
           "type": "float",
-          "value": 0.6925
+          "value": 0.657
         },
         "Z": {
           "type": "float",
-          "value": 0.0
+          "value": -0.012
         },
         "VisualTransform": {
           "__struct_id": 6,
@@ -9595,15 +9595,15 @@
             "__struct_id": 6,
             "ScaleX": {
               "type": "float",
-              "value": 0.57
+              "value": 0.4165
             },
             "ScaleY": {
               "type": "float",
-              "value": 0.57
+              "value": 0.49
             },
             "ScaleZ": {
               "type": "float",
-              "value": 0.57
+              "value": 1.0
             }
           }
         }
@@ -9822,15 +9822,15 @@
         },
         "X": {
           "type": "float",
-          "value": 17.28
+          "value": 20.678
         },
         "Y": {
           "type": "float",
-          "value": 0.6925
+          "value": 0.657
         },
         "Z": {
           "type": "float",
-          "value": 0.0
+          "value": -0.012
         },
         "VisualTransform": {
           "__struct_id": 6,
@@ -9839,15 +9839,15 @@
             "__struct_id": 6,
             "ScaleX": {
               "type": "float",
-              "value": 0.57
+              "value": 0.4165
             },
             "ScaleY": {
               "type": "float",
-              "value": 0.57
+              "value": 0.49
             },
             "ScaleZ": {
               "type": "float",
-              "value": 0.57
+              "value": 1.0
             }
           }
         }
@@ -10066,15 +10066,15 @@
         },
         "X": {
           "type": "float",
-          "value": 14.874
+          "value": 14.85
         },
         "Y": {
           "type": "float",
-          "value": 9.23
+          "value": 9.244
         },
         "Z": {
           "type": "float",
-          "value": 0.0
+          "value": -0.092
         },
         "VisualTransform": {
           "__struct_id": 6,
@@ -10083,259 +10083,15 @@
             "__struct_id": 6,
             "ScaleX": {
               "type": "float",
-              "value": 0.54
+              "value": 0.211
             },
             "ScaleY": {
               "type": "float",
-              "value": 0.54
+              "value": 1.0
             },
             "ScaleZ": {
               "type": "float",
-              "value": 0.54
-            }
-          }
-        }
-      },
-      {
-        "__struct_id": 9,
-        "AnimationState": {
-          "type": "byte",
-          "value": 0
-        },
-        "Appearance": {
-          "type": "dword",
-          "value": 31962
-        },
-        "AutoRemoveKey": {
-          "type": "byte",
-          "value": 0
-        },
-        "Bearing": {
-          "type": "float",
-          "value": 1.57079633
-        },
-        "BodyBag": {
-          "type": "byte",
-          "value": 0
-        },
-        "CloseLockDC": {
-          "type": "byte",
-          "value": 0
-        },
-        "Conversation": {
-          "type": "resref",
-          "value": ""
-        },
-        "CurrentHP": {
-          "type": "short",
-          "value": 10
-        },
-        "Description": {
-          "type": "cexolocstring",
-          "value": {}
-        },
-        "DisarmDC": {
-          "type": "byte",
-          "value": 0
-        },
-        "Faction": {
-          "type": "dword",
-          "value": 3
-        },
-        "Fort": {
-          "type": "byte",
-          "value": 5
-        },
-        "Hardness": {
-          "type": "byte",
-          "value": 5
-        },
-        "HasInventory": {
-          "type": "byte",
-          "value": 0
-        },
-        "HP": {
-          "type": "short",
-          "value": 10
-        },
-        "Interruptable": {
-          "type": "byte",
-          "value": 1
-        },
-        "KeyName": {
-          "type": "cexostring",
-          "value": ""
-        },
-        "KeyRequired": {
-          "type": "byte",
-          "value": 0
-        },
-        "Lockable": {
-          "type": "byte",
-          "value": 0
-        },
-        "Locked": {
-          "type": "byte",
-          "value": 0
-        },
-        "LocName": {
-          "type": "cexolocstring",
-          "value": {
-            "0": "Exam room shared wall - front return"
-          }
-        },
-        "OnClick": {
-          "type": "resref",
-          "value": ""
-        },
-        "OnClosed": {
-          "type": "resref",
-          "value": ""
-        },
-        "OnDamaged": {
-          "type": "resref",
-          "value": ""
-        },
-        "OnDeath": {
-          "type": "resref",
-          "value": ""
-        },
-        "OnDisarm": {
-          "type": "resref",
-          "value": ""
-        },
-        "OnHeartbeat": {
-          "type": "resref",
-          "value": ""
-        },
-        "OnInvDisturbed": {
-          "type": "resref",
-          "value": ""
-        },
-        "OnLock": {
-          "type": "resref",
-          "value": ""
-        },
-        "OnMeleeAttacked": {
-          "type": "resref",
-          "value": ""
-        },
-        "OnOpen": {
-          "type": "resref",
-          "value": ""
-        },
-        "OnSpellCastAt": {
-          "type": "resref",
-          "value": ""
-        },
-        "OnTrapTriggered": {
-          "type": "resref",
-          "value": ""
-        },
-        "OnUnlock": {
-          "type": "resref",
-          "value": ""
-        },
-        "OnUsed": {
-          "type": "resref",
-          "value": ""
-        },
-        "OnUserDefined": {
-          "type": "resref",
-          "value": ""
-        },
-        "OpenLockDC": {
-          "type": "byte",
-          "value": 0
-        },
-        "Plot": {
-          "type": "byte",
-          "value": 0
-        },
-        "PortraitId": {
-          "type": "word",
-          "value": 0
-        },
-        "Ref": {
-          "type": "byte",
-          "value": 0
-        },
-        "Static": {
-          "type": "byte",
-          "value": 0
-        },
-        "Tag": {
-          "type": "cexostring",
-          "value": "sgm_exam_center_front"
-        },
-        "TemplateResRef": {
-          "type": "resref",
-          "value": "aswtor_062"
-        },
-        "TrapDetectable": {
-          "type": "byte",
-          "value": 1
-        },
-        "TrapDetectDC": {
-          "type": "byte",
-          "value": 0
-        },
-        "TrapDisarmable": {
-          "type": "byte",
-          "value": 1
-        },
-        "TrapFlag": {
-          "type": "byte",
-          "value": 0
-        },
-        "TrapOneShot": {
-          "type": "byte",
-          "value": 1
-        },
-        "TrapType": {
-          "type": "byte",
-          "value": 0
-        },
-        "Type": {
-          "type": "byte",
-          "value": 0
-        },
-        "Useable": {
-          "type": "byte",
-          "value": 0
-        },
-        "Will": {
-          "type": "byte",
-          "value": 0
-        },
-        "X": {
-          "type": "float",
-          "value": 14.874
-        },
-        "Y": {
-          "type": "float",
-          "value": 17.87
-        },
-        "Z": {
-          "type": "float",
-          "value": 0.0
-        },
-        "VisualTransform": {
-          "__struct_id": 6,
-          "type": "struct",
-          "value": {
-            "__struct_id": 6,
-            "ScaleX": {
-              "type": "float",
-              "value": 0.54
-            },
-            "ScaleY": {
-              "type": "float",
-              "value": 0.54
-            },
-            "ScaleZ": {
-              "type": "float",
-              "value": 0.54
+              "value": 1.0
             }
           }
         }
@@ -10554,15 +10310,15 @@
         },
         "X": {
           "type": "float",
-          "value": 12.12
+          "value": 12.506
         },
         "Y": {
           "type": "float",
-          "value": 7.07
+          "value": 7.432
         },
         "Z": {
           "type": "float",
-          "value": 0.0
+          "value": -0.092
         },
         "VisualTransform": {
           "__struct_id": 6,
@@ -10571,15 +10327,15 @@
             "__struct_id": 6,
             "ScaleX": {
               "type": "float",
-              "value": 0.54
+              "value": 0.861
             },
             "ScaleY": {
               "type": "float",
-              "value": 0.54
+              "value": 0.8690909
             },
             "ScaleZ": {
               "type": "float",
-              "value": 0.54
+              "value": 1.0
             }
           }
         }
@@ -10798,15 +10554,15 @@
         },
         "X": {
           "type": "float",
-          "value": 12.12
+          "value": 11.4
         },
         "Y": {
           "type": "float",
-          "value": 17.87
+          "value": 18.1075
         },
         "Z": {
           "type": "float",
-          "value": 0.0
+          "value": -0.092
         },
         "VisualTransform": {
           "__struct_id": 6,
@@ -10815,7 +10571,7 @@
             "__struct_id": 6,
             "ScaleX": {
               "type": "float",
-              "value": 0.54
+              "value": 0.5845
             },
             "ScaleY": {
               "type": "float",
@@ -10823,7 +10579,7 @@
             },
             "ScaleZ": {
               "type": "float",
-              "value": 0.54
+              "value": 1.0
             }
           }
         }
@@ -11275,7 +11031,7 @@
         },
         "Y": {
           "type": "float",
-          "value": 1.902131080627441
+          "value": 2.55
         },
         "Z": {
           "type": "float",
@@ -11502,7 +11258,7 @@
         },
         "Y": {
           "type": "float",
-          "value": 1.905839920043945
+          "value": 2.55
         },
         "Z": {
           "type": "float",
@@ -15362,233 +15118,6 @@
         "Z": {
           "type": "float",
           "value": -2.384185791015625e-007
-        }
-      },
-      {
-        "__struct_id": 9,
-        "AnimationState": {
-          "type": "byte",
-          "value": 0
-        },
-        "Appearance": {
-          "type": "dword",
-          "value": 31964
-        },
-        "AutoRemoveKey": {
-          "type": "byte",
-          "value": 0
-        },
-        "Bearing": {
-          "type": "float",
-          "value": -1.559999346733093
-        },
-        "BodyBag": {
-          "type": "byte",
-          "value": 0
-        },
-        "CloseLockDC": {
-          "type": "byte",
-          "value": 0
-        },
-        "Conversation": {
-          "type": "resref",
-          "value": ""
-        },
-        "CurrentHP": {
-          "type": "short",
-          "value": 10
-        },
-        "Description": {
-          "type": "cexolocstring",
-          "value": {
-            "0": ""
-          }
-        },
-        "DisarmDC": {
-          "type": "byte",
-          "value": 0
-        },
-        "Faction": {
-          "type": "dword",
-          "value": 3
-        },
-        "Fort": {
-          "type": "byte",
-          "value": 5
-        },
-        "Hardness": {
-          "type": "byte",
-          "value": 5
-        },
-        "HasInventory": {
-          "type": "byte",
-          "value": 0
-        },
-        "HP": {
-          "type": "short",
-          "value": 10
-        },
-        "Interruptable": {
-          "type": "byte",
-          "value": 1
-        },
-        "KeyName": {
-          "type": "cexostring",
-          "value": ""
-        },
-        "KeyRequired": {
-          "type": "byte",
-          "value": 0
-        },
-        "Lockable": {
-          "type": "byte",
-          "value": 1
-        },
-        "Locked": {
-          "type": "byte",
-          "value": 0
-        },
-        "LocName": {
-          "type": "cexolocstring",
-          "value": {
-            "0": "[SWTOR] Wall - White Panel (Door 1)"
-          }
-        },
-        "OnClick": {
-          "type": "resref",
-          "value": ""
-        },
-        "OnClosed": {
-          "type": "resref",
-          "value": ""
-        },
-        "OnDamaged": {
-          "type": "resref",
-          "value": ""
-        },
-        "OnDeath": {
-          "type": "resref",
-          "value": ""
-        },
-        "OnDisarm": {
-          "type": "resref",
-          "value": ""
-        },
-        "OnHeartbeat": {
-          "type": "resref",
-          "value": ""
-        },
-        "OnInvDisturbed": {
-          "type": "resref",
-          "value": ""
-        },
-        "OnLock": {
-          "type": "resref",
-          "value": ""
-        },
-        "OnMeleeAttacked": {
-          "type": "resref",
-          "value": ""
-        },
-        "OnOpen": {
-          "type": "resref",
-          "value": ""
-        },
-        "OnSpellCastAt": {
-          "type": "resref",
-          "value": ""
-        },
-        "OnTrapTriggered": {
-          "type": "resref",
-          "value": ""
-        },
-        "OnUnlock": {
-          "type": "resref",
-          "value": ""
-        },
-        "OnUsed": {
-          "type": "resref",
-          "value": ""
-        },
-        "OnUserDefined": {
-          "type": "resref",
-          "value": ""
-        },
-        "OpenLockDC": {
-          "type": "byte",
-          "value": 0
-        },
-        "Plot": {
-          "type": "byte",
-          "value": 0
-        },
-        "PortraitId": {
-          "type": "word",
-          "value": 0
-        },
-        "Ref": {
-          "type": "byte",
-          "value": 0
-        },
-        "Static": {
-          "type": "byte",
-          "value": 1
-        },
-        "Tag": {
-          "type": "cexostring",
-          "value": "ASWTOR_064"
-        },
-        "TemplateResRef": {
-          "type": "resref",
-          "value": "aswtor_064"
-        },
-        "TrapDetectable": {
-          "type": "byte",
-          "value": 1
-        },
-        "TrapDetectDC": {
-          "type": "byte",
-          "value": 0
-        },
-        "TrapDisarmable": {
-          "type": "byte",
-          "value": 1
-        },
-        "TrapFlag": {
-          "type": "byte",
-          "value": 0
-        },
-        "TrapOneShot": {
-          "type": "byte",
-          "value": 1
-        },
-        "TrapType": {
-          "type": "byte",
-          "value": 0
-        },
-        "Type": {
-          "type": "byte",
-          "value": 0
-        },
-        "Useable": {
-          "type": "byte",
-          "value": 0
-        },
-        "Will": {
-          "type": "byte",
-          "value": 0
-        },
-        "X": {
-          "type": "float",
-          "value": 13.38602542877197
-        },
-        "Y": {
-          "type": "float",
-          "value": 3.790738582611084
-        },
-        "Z": {
-          "type": "float",
-          "value": 2.86102294921875e-006
         }
       }
     ]

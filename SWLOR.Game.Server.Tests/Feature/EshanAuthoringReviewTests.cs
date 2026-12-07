@@ -10,6 +10,20 @@ namespace SWLOR.Game.Server.Tests.Feature;
 public sealed class EshanAuthoringReviewTests
 {
     [Test]
+    public void SilverGateMedbay_UsesFullHeightClinicWallsAndDoorways()
+    {
+        var fixtures = Read("Module/git/pw_sc_sg_medbay.git.json")["Placeable List"]!["value"]!;
+        var walls = fixtures.Where(fixture => fixture["Appearance"]!["value"]!.Value<int>()
+            is 31962 or 31963 or 31964 or 31965).ToArray();
+        walls.Select(wall => Value(wall, "Tag")).Should().Contain(new[] { "sgm_exam_arch_a", "sgm_exam_arch_b" });
+        foreach (var wall in walls)
+        {
+            var scale = wall["VisualTransform"]?["value"]?["ScaleZ"]?["value"]?.Value<float>() ?? 1f;
+            scale.Should().Be(1f, $"{Value(wall, "Tag")} uses a five-metre clinic wall model");
+        }
+    }
+
+    [Test]
     public void GorakVesh_UsesOneStandardWeightedGemRoll()
     {
         var tables = new EshanLootTableDefinition().BuildLootTables();
