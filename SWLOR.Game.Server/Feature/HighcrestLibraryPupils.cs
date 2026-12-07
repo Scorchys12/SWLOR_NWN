@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using SWLOR.Game.Server.Core;
 using SWLOR.Game.Server.Service;
 using SWLOR.Game.Server.Service.AnimationService;
@@ -16,11 +17,34 @@ namespace SWLOR.Game.Server.Feature
         private const int DuskHour = 18;
         private const float ArrivalDistance = 0.8f;
         private const int SparringInterval = 4;
+        private const int RoundsPerComment = 18;
+        private const float TutorTalkRange = 20f;
         private const int MeditationDuration = 6;
         private const int FarewellFirstLineSecond = 2;
         private const int FarewellReplySecond = 6;
-        private const int FarewellBowSecond = 10;
-        private const int FarewellDepartureSecond = 13;
+        private const int TutorFarewellSecond = 10;
+        private const int FarewellBowSecond = 14;
+        private const int FarewellDepartureSecond = 17;
+
+        private const int Neris = 0;
+        private const int Davin = 1;
+        private const int Marek = 2;
+
+        private static readonly (int Speaker, int Listener, string Line)[] ArrivalExchange =
+        {
+            (Neris, Marek, "Good to see you, Tutor Venn. I think I've worked out how Davin keeps catching me."),
+            (Davin, Marek, "Good to see you, Tutor. She made me promise to let her show you."),
+            (Marek, Neris, "Then I'll keep my guesses to myself. Show me when you're both ready."),
+            (Neris, Davin, "Ready when you are, Davin.")
+        };
+
+        private static readonly (int Listener, string Line)[] CoachingLines =
+        {
+            (Neris, "There, Neris. You gave Davin time to answer, and he surprised you."),
+            (Davin, "Davin, did you catch that little smile? She knew what you meant to do."),
+            (Neris, "Both of you paused at the same instant. What did you see?"),
+            (Davin, "Good. I could follow that whole exchange from here.")
+        };
 
         private static readonly string[] PracticeExchange =
         {
@@ -76,8 +100,11 @@ namespace SWLOR.Game.Server.Feature
             var beat = 0;
             var attackerIndex = 0;
             var meditationTicks = 0;
+            var nextGreetingLine = 0;
             var nextExchangeLine = 0;
-            (int Year, int Month, int Day) exchangeDate = default;
+            var roundsSinceComment = 0;
+            var nextComment = 0;
+            (int Year, int Month, int Day)? lessonDate = null;
             (int Year, int Month, int Day)? lastSparringDate = null;
             (int Year, int Month, int Day)? farewellDate = null;
             var farewellSecond = -1;
@@ -124,27 +151,49 @@ namespace SWLOR.Game.Server.Feature
                     return;
 
                 beat = 0;
-                if (hour >= ConversationHour)
+                var date = GetInGameDate();
+                if (date != lessonDate)
                 {
-                    var conversationDate = GetInGameDate();
-                    if (conversationDate != exchangeDate)
-                    {
-                        exchangeDate = conversationDate;
-                        nextExchangeLine = 0;
-                    }
+                    lessonDate = date;
+                    nextGreetingLine = 0;
+                    nextExchangeLine = 0;
+                    roundsSinceComment = 0;
+                }
 
-                    if (nextExchangeLine < PracticeExchange.Length)
+                if (nextGreetingLine < ArrivalExchange.Length)
+                {
+                    var tutor = GetAvailableTutor(pupils);
+                    if (tutor != OBJECT_INVALID)
                     {
-                        var speakerIndex = nextExchangeLine % pupils.Length;
-                        Talk(pupils[speakerIndex].Creature, pupils[1 - speakerIndex].Creature, PracticeExchange[nextExchangeLine]);
-                        nextExchangeLine++;
+                        var speakers = new[] { pupils[Neris].Creature, pupils[Davin].Creature, tutor };
+                        var line = ArrivalExchange[nextGreetingLine++];
+                        Talk(speakers[line.Speaker], speakers[line.Listener], line.Line);
                         return;
                     }
                 }
 
+                if (hour >= ConversationHour && nextExchangeLine < PracticeExchange.Length)
+                {
+                    var speakerIndex = nextExchangeLine % pupils.Length;
+                    Talk(pupils[speakerIndex].Creature, pupils[1 - speakerIndex].Creature, PracticeExchange[nextExchangeLine]);
+                    nextExchangeLine++;
+                    return;
+                }
+
                 Spar(pupils[attackerIndex].Creature, pupils[1 - attackerIndex].Creature);
+                if (nextGreetingLine == ArrivalExchange.Length && ++roundsSinceComment == RoundsPerComment)
+                {
+                    roundsSinceComment = 0;
+                    var tutor = GetAvailableTutor(pupils);
+                    if (tutor != OBJECT_INVALID)
+                    {
+                        var comment = CoachingLines[nextComment];
+                        TutorRemark(tutor, pupils[comment.Listener].Creature, comment.Line);
+                        nextComment = (nextComment + 1) % CoachingLines.Length;
+                    }
+                }
                 attackerIndex = 1 - attackerIndex;
-                lastSparringDate = GetInGameDate();
+                lastSparringDate = date;
             }, TimeSpan.FromSeconds(1));
         }
 
@@ -173,6 +222,13 @@ namespace SWLOR.Game.Server.Feature
             }
 
             var cue = farewellSecond++;
+            if (cue == TutorFarewellSecond)
+            {
+                var tutor = GetAvailableTutor(pupils);
+                if (tutor != OBJECT_INVALID)
+                    TutorRemark(tutor, pupils[Neris].Creature, "Goodbye, Neris. Goodbye, Davin. I'll see you both on this mat tomorrow.");
+                return true;
+            }
             if (cue != FarewellFirstLineSecond && cue != FarewellReplySecond && cue != FarewellBowSecond)
                 return true;
 
@@ -213,6 +269,29 @@ namespace SWLOR.Game.Server.Feature
         private static bool IsAvailable(uint creature) =>
             GetIsObjectValid(creature) && !GetIsDMPossessed(creature) && !GetIsDead(creature) &&
             !GetIsInCombat(creature) && GetCommandable(creature) && !IsInConversation(creature);
+
+        private static uint GetAvailableTutor(HighcrestLibraryPupil[] pupils)
+        {
+            var tutor = GetObjectByTag("hc_lib_tutor");
+            if (!IsAvailable(tutor) || GetObjectType(tutor) != ObjectType.Creature ||
+                GetCurrentAction(tutor) != ActionType.Invalid || Activity.IsBusy(tutor))
+                return OBJECT_INVALID;
+
+            var area = GetArea(tutor);
+            foreach (var pupil in pupils)
+                if (GetArea(pupil.Creature) != area || GetDistanceBetween(tutor, pupil.Creature) > TutorTalkRange)
+                    return OBJECT_INVALID;
+
+            return Area.GetPlayersInArea(area).Any(player => Gui.HasOpenWindowTetheredTo(player, tutor))
+                ? OBJECT_INVALID
+                : tutor;
+        }
+
+        private static void TutorRemark(uint tutor, uint pupil, string line)
+        {
+            SetFacingPoint(GetPosition(pupil), tutor);
+            AssignCommand(tutor, () => SpeakString(line));
+        }
 
         private static uint[] ResolveWaypoints(IReadOnlyList<string> tags)
         {

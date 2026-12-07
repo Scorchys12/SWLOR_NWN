@@ -48,6 +48,23 @@ public class HighcrestLibraryPupilsTests
     }
 
     [Test]
+    public void BothMatPositions_AreWithinTalkingDistanceOfTutorVenn()
+    {
+        const string library = "Module/git/pw_sc_hclibrary.git.json";
+        var tutor = ReadList(library, "Creature List")
+            .Single(creature => Value(creature, "Tag").GetString() == "hc_lib_tutor");
+        var waypoints = ReadList(library, "WaypointList");
+        foreach (var tag in new[] { "hc_pupil_mat_1", "hc_pupil_mat_2" })
+        {
+            var mat = waypoints.Single(waypoint => Value(waypoint, "Tag").GetString() == tag);
+            var distance = Math.Sqrt(new[] { "XPosition", "YPosition", "ZPosition" }.Sum(field =>
+                Math.Pow(Value(tutor, field).GetDouble() - Value(mat, field).GetDouble(), 2)));
+            (distance + 0.8).Should().BeLessThanOrEqualTo(20,
+                $"a pupil arriving within 0.8 meters of {tag} must be able to hear Marek at normal volume");
+        }
+    }
+
+    [Test]
     public void Pupils_AreSafeToStageAndOnlyCreatedByTheirSchedule()
     {
         var routes = new[] { "pw_ar_sc_eshanci", "pw_ar_sc_eshancm", "pw_sc_hclibrary" };
