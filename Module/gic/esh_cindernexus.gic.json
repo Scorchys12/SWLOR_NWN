@@ -1277,70 +1277,14 @@
         "__struct_id": 9,
         "Comment": {
           "type": "cexostring",
-          "value": "Return stair approach."
+          "value": "Cooling gallery approach paving"
         }
       },
       {
         "__struct_id": 9,
         "Comment": {
           "type": "cexostring",
-          "value": "Return stair ascent."
-        }
-      },
-      {
-        "__struct_id": 9,
-        "Comment": {
-          "type": "cexostring",
-          "value": "Return stair ascent."
-        }
-      },
-      {
-        "__struct_id": 9,
-        "Comment": {
-          "type": "cexostring",
-          "value": "Return stair ascent."
-        }
-      },
-      {
-        "__struct_id": 9,
-        "Comment": {
-          "type": "cexostring",
-          "value": "Return stair ascent."
-        }
-      },
-      {
-        "__struct_id": 9,
-        "Comment": {
-          "type": "cexostring",
-          "value": "Return stair upper landing."
-        }
-      },
-      {
-        "__struct_id": 9,
-        "Comment": {
-          "type": "cexostring",
-          "value": "Basalt stair riser."
-        }
-      },
-      {
-        "__struct_id": 9,
-        "Comment": {
-          "type": "cexostring",
-          "value": "Basalt stair riser."
-        }
-      },
-      {
-        "__struct_id": 9,
-        "Comment": {
-          "type": "cexostring",
-          "value": "Basalt stair riser."
-        }
-      },
-      {
-        "__struct_id": 9,
-        "Comment": {
-          "type": "cexostring",
-          "value": "Basalt stair riser."
+          "value": "Cinderheart threshold paving"
         }
       },
       {
@@ -1390,6 +1334,20 @@
         "Comment": {
           "type": "cexostring",
           "value": "Climb to the Drowned Prism. Click to travel."
+        }
+      },
+      {
+        "__struct_id": 9,
+        "Comment": {
+          "type": "cexostring",
+          "value": "Heat-fractured sample canister"
+        }
+      },
+      {
+        "__struct_id": 9,
+        "Comment": {
+          "type": "cexostring",
+          "value": "Scorch beside the heat-split wardstone"
         }
       }
     ]
