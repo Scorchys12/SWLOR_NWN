@@ -39387,7 +39387,7 @@
         },
         "Bearing": {
           "type": "float",
-          "value": -2.007128715515137
+          "value": 3.016057729721069
         },
         "BodyBag": {
           "type": "byte",
@@ -39606,15 +39606,15 @@
         },
         "X": {
           "type": "float",
-          "value": 39.0
+          "value": 35.45854949951172
         },
         "Y": {
           "type": "float",
-          "value": 33.0
+          "value": 42.22614669799805
         },
         "Z": {
           "type": "float",
-          "value": 1.015499949455261
+          "value": 0.8065185546875
         }
       },
       {
@@ -39879,7 +39879,7 @@
         },
         "Bearing": {
           "type": "float",
-          "value": 1.256637096405029
+          "value": -3.116549730300903
         },
         "BodyBag": {
           "type": "byte",
@@ -51928,7 +51928,7 @@
         },
         "Bearing": {
           "type": "float",
-          "value": 2.68
+          "value": 2.680000066757202
         },
         "BodyBag": {
           "type": "byte",
@@ -52163,15 +52163,15 @@
         },
         "X": {
           "type": "float",
-          "value": 29.91983
+          "value": 29.7901611328125
         },
         "Y": {
           "type": "float",
-          "value": 21.83884
+          "value": 21.14954376220703
         },
         "Z": {
           "type": "float",
-          "value": 1.015
+          "value": 0.9999990463256836
         },
         "VisualTransform": {
           "__struct_id": 6,
@@ -53390,7 +53390,7 @@
         },
         "Bearing": {
           "type": "float",
-          "value": -1.82
+          "value": -1.820000052452087
         },
         "BodyBag": {
           "type": "byte",
@@ -53625,15 +53625,15 @@
         },
         "X": {
           "type": "float",
-          "value": 174.1066
+          "value": 175.2995758056641
         },
         "Y": {
           "type": "float",
-          "value": 47.97287
+          "value": 47.91304016113281
         },
         "Z": {
           "type": "float",
-          "value": 1.015
+          "value": 1.000000953674316
         }
       }
     ]
