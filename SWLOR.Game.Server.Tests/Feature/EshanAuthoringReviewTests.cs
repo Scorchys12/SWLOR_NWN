@@ -70,7 +70,8 @@ public sealed class EshanAuthoringReviewTests
         var expected = Directory.EnumerateFiles(Path.Combine(Root(), "Module", extension), $"*.{extension}.json")
             .Select(Path.GetFileName).Select(name => name![..^($".{extension}.json".Length)])
             .Where(name => name.StartsWith("esh_", StringComparison.Ordinal) ||
-                           name.StartsWith("es_", StringComparison.Ordinal) || name.StartsWith("hc_", StringComparison.Ordinal))
+                           name.StartsWith("es_", StringComparison.Ordinal) || name.StartsWith("hc_", StringComparison.Ordinal) ||
+                           name.StartsWith("nx_", StringComparison.Ordinal) || name.StartsWith("sgm_", StringComparison.Ordinal))
             .ToArray();
         expected.Should().NotBeEmpty();
         expected.Should().OnlyContain(name => name.Length <= 16, "NWN archives omit resources with longer resrefs");

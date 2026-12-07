@@ -11232,6 +11232,101 @@
                       "type": "resref",
                       "value": "es_monk_sai"
                     }
+                  },
+                  {
+                    "__struct_id": 0,
+                    "CR": {
+                      "type": "float",
+                      "value": 0.5
+                    },
+                    "FACTION": {
+                      "type": "cexostring",
+                      "value": "Commoner"
+                    },
+                    "NAME": {
+                      "type": "cexostring",
+                      "value": "Archivist Teya Orin"
+                    },
+                    "RESREF": {
+                      "type": "resref",
+                      "value": "hc_lib_archivist"
+                    }
+                  },
+                  {
+                    "__struct_id": 0,
+                    "CR": {
+                      "type": "float",
+                      "value": 0.5
+                    },
+                    "FACTION": {
+                      "type": "cexostring",
+                      "value": "Commoner"
+                    },
+                    "NAME": {
+                      "type": "cexostring",
+                      "value": "Forms Tutor Marek Venn"
+                    },
+                    "RESREF": {
+                      "type": "resref",
+                      "value": "hc_lib_tutor"
+                    }
+                  },
+                  {
+                    "__struct_id": 0,
+                    "CR": {
+                      "type": "float",
+                      "value": 0.5
+                    },
+                    "FACTION": {
+                      "type": "cexostring",
+                      "value": "Commoner"
+                    },
+                    "NAME": {
+                      "type": "cexostring",
+                      "value": "Davin Oris"
+                    },
+                    "RESREF": {
+                      "type": "resref",
+                      "value": "hc_pupil_davin"
+                    }
+                  },
+                  {
+                    "__struct_id": 0,
+                    "CR": {
+                      "type": "float",
+                      "value": 0.5
+                    },
+                    "FACTION": {
+                      "type": "cexostring",
+                      "value": "Commoner"
+                    },
+                    "NAME": {
+                      "type": "cexostring",
+                      "value": "Neris Tal"
+                    },
+                    "RESREF": {
+                      "type": "resref",
+                      "value": "hc_pupil_neris"
+                    }
+                  },
+                  {
+                    "__struct_id": 0,
+                    "CR": {
+                      "type": "float",
+                      "value": 1.0
+                    },
+                    "FACTION": {
+                      "type": "cexostring",
+                      "value": "Commoner"
+                    },
+                    "NAME": {
+                      "type": "cexostring",
+                      "value": "Silver Gate Medical Droid"
+                    },
+                    "RESREF": {
+                      "type": "resref",
+                      "value": "sgm_clinic_droid"
+                    }
                   }
                 ]
               },
@@ -20959,6 +21054,63 @@
                     "RESREF": {
                       "type": "resref",
                       "value": "es_spa_vaelen"
+                    }
+                  },
+                  {
+                    "__struct_id": 0,
+                    "CR": {
+                      "type": "float",
+                      "value": 50.0
+                    },
+                    "FACTION": {
+                      "type": "cexostring",
+                      "value": "Hostile"
+                    },
+                    "NAME": {
+                      "type": "cexostring",
+                      "value": "Ashveil Wyrmling"
+                    },
+                    "RESREF": {
+                      "type": "resref",
+                      "value": "esh_nx_ashveil"
+                    }
+                  },
+                  {
+                    "__struct_id": 0,
+                    "CR": {
+                      "type": "float",
+                      "value": 50.0
+                    },
+                    "FACTION": {
+                      "type": "cexostring",
+                      "value": "Hostile"
+                    },
+                    "NAME": {
+                      "type": "cexostring",
+                      "value": "Emberclaw Wyrmling"
+                    },
+                    "RESREF": {
+                      "type": "resref",
+                      "value": "esh_nx_emberclaw"
+                    }
+                  },
+                  {
+                    "__struct_id": 0,
+                    "CR": {
+                      "type": "float",
+                      "value": 65.0
+                    },
+                    "FACTION": {
+                      "type": "cexostring",
+                      "value": "Hostile"
+                    },
+                    "NAME": {
+                      "type": "cexostring",
+                      "value": "Cinderheart Wyrm"
+                    },
+                    "RESREF": {
+                      "type": "resref",
+                      "value": "esh_nx_wyrm"
                     }
                   }
                 ]

@@ -9921,6 +9921,39 @@
                       "type": "resref",
                       "value": "esh_wolfalpha_wp"
                     }
+                  },
+                  {
+                    "__struct_id": 0,
+                    "NAME": {
+                      "type": "cexostring",
+                      "value": "Ashveil Wyrmling Bite"
+                    },
+                    "RESREF": {
+                      "type": "resref",
+                      "value": "esh_nx_ash_wp"
+                    }
+                  },
+                  {
+                    "__struct_id": 0,
+                    "NAME": {
+                      "type": "cexostring",
+                      "value": "Emberclaw Wyrmling Bite"
+                    },
+                    "RESREF": {
+                      "type": "resref",
+                      "value": "esh_nx_emb_wp"
+                    }
+                  },
+                  {
+                    "__struct_id": 0,
+                    "NAME": {
+                      "type": "cexostring",
+                      "value": "Cinderheart Wyrm Bite"
+                    },
+                    "RESREF": {
+                      "type": "resref",
+                      "value": "esh_nx_wyrm_wp"
+                    }
                   }
                 ]
               },
@@ -20375,6 +20408,39 @@
                       "type": "resref",
                       "value": "esh_wolfalpha_sk"
                     }
+                  },
+                  {
+                    "__struct_id": 0,
+                    "NAME": {
+                      "type": "cexostring",
+                      "value": "Ashveil Wyrmling Skin"
+                    },
+                    "RESREF": {
+                      "type": "resref",
+                      "value": "esh_nx_ash_sk"
+                    }
+                  },
+                  {
+                    "__struct_id": 0,
+                    "NAME": {
+                      "type": "cexostring",
+                      "value": "Emberclaw Wyrmling Skin"
+                    },
+                    "RESREF": {
+                      "type": "resref",
+                      "value": "esh_nx_emb_sk"
+                    }
+                  },
+                  {
+                    "__struct_id": 0,
+                    "NAME": {
+                      "type": "cexostring",
+                      "value": "Cinderheart Wyrm Skin"
+                    },
+                    "RESREF": {
+                      "type": "resref",
+                      "value": "esh_nx_wyrm_sk"
+                    }
                   }
                 ]
               },
@@ -28025,6 +28091,17 @@
                             "type": "resref",
                             "value": "sabstorm_l4"
                           }
+                        },
+                        {
+                          "__struct_id": 0,
+                          "NAME": {
+                            "type": "cexostring",
+                            "value": "Basalt Ward Belt"
+                          },
+                          "RESREF": {
+                            "type": "resref",
+                            "value": "nx_basalt_belt"
+                          }
                         }
                       ]
                     },
@@ -29745,6 +29822,17 @@
                           "RESREF": {
                             "type": "resref",
                             "value": "sabcycl_l8"
+                          }
+                        },
+                        {
+                          "__struct_id": 0,
+                          "NAME": {
+                            "type": "cexostring",
+                            "value": "Ashstep Boots"
+                          },
+                          "RESREF": {
+                            "type": "resref",
+                            "value": "nx_ashstep_boot"
                           }
                         }
                       ]
@@ -34259,6 +34347,17 @@
                           "RESREF": {
                             "type": "resref",
                             "value": "perflurry_l3"
+                          }
+                        },
+                        {
+                          "__struct_id": 0,
+                          "NAME": {
+                            "type": "cexostring",
+                            "value": "Kiln-Grip Gloves"
+                          },
+                          "RESREF": {
+                            "type": "resref",
+                            "value": "nx_kiln_gloves"
                           }
                         }
                       ]

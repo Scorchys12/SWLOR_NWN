@@ -30841,6 +30841,39 @@
                       "type": "resref",
                       "value": "_mdrn_pl_walleto"
                     }
+                  },
+                  {
+                    "__struct_id": 0,
+                    "NAME": {
+                      "type": "cexostring",
+                      "value": "The Three Tiers of the Echani Art"
+                    },
+                    "RESREF": {
+                      "type": "resref",
+                      "value": "hc_lib_forms"
+                    }
+                  },
+                  {
+                    "__struct_id": 0,
+                    "NAME": {
+                      "type": "cexostring",
+                      "value": "The Highcrest Register"
+                    },
+                    "RESREF": {
+                      "type": "resref",
+                      "value": "hc_lib_register"
+                    }
+                  },
+                  {
+                    "__struct_id": 0,
+                    "NAME": {
+                      "type": "cexostring",
+                      "value": "Vigil of the First Snow"
+                    },
+                    "RESREF": {
+                      "type": "resref",
+                      "value": "hc_lib_vigil"
+                    }
                   }
                 ]
               },
