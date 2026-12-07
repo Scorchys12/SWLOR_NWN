@@ -46,6 +46,7 @@ public class TeleportPlaceableConfigurationTests
         using var arrival = ReadArea(destination);
         var device = AssertPersonalPassage(departure, deviceTag, arrival, landingTag);
         GetLocalString(device, "TELEPORT_WARNING").Should().Be(warning);
+        AssertInvisibleTargetBesideScenery(departure, device, 20448);
     }
 
     [Test]
@@ -87,13 +88,18 @@ public class TeleportPlaceableConfigurationTests
                 $"{source} needs an editor entry for each object in {field}");
         var device = AssertPersonalPassage(departure, deviceTag, arrival, landingTag);
         GetLocalString(device, "TELEPORT_WARNING").Should().BeEmpty();
+        AssertInvisibleTargetBesideScenery(departure, device, sceneryAppearance);
+    }
+
+    private static void AssertInvisibleTargetBesideScenery(JsonDocument departure, JsonElement device, int sceneryAppearance)
+    {
         Number(device, "Appearance").Should().Be(479,
             "tele_obj uses the stock large invisible object for its click target");
         var scenery = Objects(departure, "Placeable List").Where(obj =>
             Number(obj, "Appearance") == sceneryAppearance &&
             new[] { "X", "Y", "Z" }.Sum(axis => Math.Pow(Number(obj, axis) - Number(device, axis), 2)) <= 3 * 3);
         scenery.Should().Contain(obj => Number(obj, "Static") == 1 && Number(obj, "Useable") == 0 && GetString(obj, "OnUsed") == "",
-            "the visible frame or hatch must mark the click target without handling the transition");
+            "the visible scenery must mark the click target without handling the transition");
     }
 
     private static JsonElement AssertPersonalPassage(JsonDocument departure, string deviceTag, JsonDocument arrival, string landingTag)
