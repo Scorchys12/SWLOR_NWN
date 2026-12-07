@@ -1374,13 +1374,6 @@
         "__struct_id": 9,
         "Comment": {
           "type": "cexostring",
-          "value": "Basalt shoulder"
-        }
-      },
-      {
-        "__struct_id": 9,
-        "Comment": {
-          "type": "cexostring",
           "value": "Cinderheart crystal seam"
         }
       },
@@ -1388,21 +1381,7 @@
         "__struct_id": 9,
         "Comment": {
           "type": "cexostring",
-          "value": "Basalt shoulder"
-        }
-      },
-      {
-        "__struct_id": 9,
-        "Comment": {
-          "type": "cexostring",
           "value": "Cinderheart crystal seam"
-        }
-      },
-      {
-        "__struct_id": 9,
-        "Comment": {
-          "type": "cexostring",
-          "value": "Natural basalt lintel"
         }
       },
       {
@@ -1423,56 +1402,133 @@
         "__struct_id": 9,
         "Comment": {
           "type": "cexostring",
-          "value": "Basalt shoulder"
+          "value": "Cinder stair approach."
         }
       },
       {
         "__struct_id": 9,
         "Comment": {
           "type": "cexostring",
-          "value": "Basalt shoulder"
+          "value": "Cinder stair upper landing."
         }
       },
       {
         "__struct_id": 9,
         "Comment": {
           "type": "cexostring",
-          "value": "Basalt shoulder"
+          "value": "Cinder stair descent."
         }
       },
       {
         "__struct_id": 9,
         "Comment": {
           "type": "cexostring",
-          "value": "Basalt shoulder"
+          "value": "Cinder stair descent."
         }
       },
       {
         "__struct_id": 9,
         "Comment": {
           "type": "cexostring",
-          "value": "Basalt shoulder"
+          "value": "Cinder stair descent."
         }
       },
       {
         "__struct_id": 9,
         "Comment": {
           "type": "cexostring",
-          "value": "Basalt shoulder"
+          "value": "Cinder stair lower landing."
         }
       },
       {
         "__struct_id": 9,
         "Comment": {
           "type": "cexostring",
-          "value": "Basalt shoulder"
+          "value": "Basalt stair riser."
         }
       },
       {
         "__struct_id": 9,
         "Comment": {
           "type": "cexostring",
-          "value": "Basalt shoulder"
+          "value": "Basalt stair riser."
+        }
+      },
+      {
+        "__struct_id": 9,
+        "Comment": {
+          "type": "cexostring",
+          "value": "Basalt stair riser."
+        }
+      },
+      {
+        "__struct_id": 9,
+        "Comment": {
+          "type": "cexostring",
+          "value": "Basalt stair riser."
+        }
+      },
+      {
+        "__struct_id": 9,
+        "Comment": {
+          "type": "cexostring",
+          "value": "Basalt stair riser."
+        }
+      },
+      {
+        "__struct_id": 9,
+        "Comment": {
+          "type": "cexostring",
+          "value": "Basalt stair cheek."
+        }
+      },
+      {
+        "__struct_id": 9,
+        "Comment": {
+          "type": "cexostring",
+          "value": "Basalt stair cheek."
+        }
+      },
+      {
+        "__struct_id": 9,
+        "Comment": {
+          "type": "cexostring",
+          "value": "Basalt stair cheek."
+        }
+      },
+      {
+        "__struct_id": 9,
+        "Comment": {
+          "type": "cexostring",
+          "value": "Basalt stair cheek."
+        }
+      },
+      {
+        "__struct_id": 9,
+        "Comment": {
+          "type": "cexostring",
+          "value": "Basalt approach light."
+        }
+      },
+      {
+        "__struct_id": 9,
+        "Comment": {
+          "type": "cexostring",
+          "value": "Basalt approach light."
+        }
+      },
+      {
+        "__struct_id": 9,
+        "Comment": {
+          "type": "cexostring",
+          "value": "Descend to Cinderheart Nexus. Click to travel."
+        }
+      },
+      {
+        "__struct_id": 9,
+        "Comment": {
+          "type": "cexostring",
+          "value": "Basalt arch over the descent. Mirrors the Nexus return arch."
         }
       }
     ]
@@ -1556,13 +1612,6 @@
         "Comment": {
           "type": "cexostring",
           "value": "Sluice Nine Exchange"
-        }
-      },
-      {
-        "__struct_id": 1,
-        "Comment": {
-          "type": "cexostring",
-          "value": "The Cinderheart Nexus"
         }
       }
     ]

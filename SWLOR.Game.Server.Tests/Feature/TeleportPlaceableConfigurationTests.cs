@@ -37,6 +37,34 @@ public class TeleportPlaceableConfigurationTests
             .And.Contain(GetLocalString(exit, "DESTINATION"));
     }
 
+    [TestCase("esh_prismgrotto", "eu_d_hearta", "esh_cindernexus", "eu_w_heartb", "You feel a strong sense of wrongness below.")]
+    [TestCase("esh_cindernexus", "eu_d_heartb", "esh_prismgrotto", "eu_w_hearta", "")]
+    public void CinderheartPassage_UsesClickablePersonalTravelWithAWarningOnEntry(
+        string source, string deviceTag, string destination, string landingTag, string warning)
+    {
+        var git = Path.Combine(FindRepositoryRoot().FullName, "Module", "git");
+        using var departure = JsonDocument.Parse(File.ReadAllText(Path.Combine(git, source + ".git.json")));
+        using var arrival = JsonDocument.Parse(File.ReadAllText(Path.Combine(git, destination + ".git.json")));
+        static JsonElement.ArrayEnumerator Objects(JsonDocument area, string field) =>
+            area.RootElement.GetProperty(field).GetProperty("value").EnumerateArray();
+
+        var device = Objects(departure, "Placeable List").Single(obj => GetString(obj, "Tag") == deviceTag);
+        device.GetProperty("Static").GetProperty("value").GetInt32().Should().Be(0);
+        device.GetProperty("Useable").GetProperty("value").GetInt32().Should().Be(1);
+        GetString(device, "OnUsed").Should().Be(ScriptName.OnPlaceableTeleport);
+        GetLocalInt(device, PartyTeleportVariable).Should().Be(0);
+        GetLocalString(device, "TELEPORT_WARNING").Should().Be(warning);
+        GetLocalString(device, "DESTINATION").Should().Be(landingTag);
+        Objects(arrival, "WaypointList").Should().ContainSingle(point => GetString(point, "Tag") == landingTag);
+
+        var nativeTargets = Objects(arrival, "WaypointList").Concat(Objects(arrival, "Door List"))
+            .Select(obj => GetString(obj, "Tag")).ToHashSet(StringComparer.OrdinalIgnoreCase);
+        var nativeLinks = Objects(departure, "TriggerList").Concat(Objects(departure, "Door List"))
+            .Select(obj => GetString(obj, "LinkedTo"));
+        nativeLinks.Should().NotContain(link => nativeTargets.Contains(link),
+            "a native transition would let players bypass the clickable passage");
+    }
+
     [Test]
     public void TeleportPlaceables_DefinePartyTeleportFlag()
     {
