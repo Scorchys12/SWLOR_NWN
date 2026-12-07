@@ -48,6 +48,30 @@ public class TeleportPlaceableConfigurationTests
         GetLocalString(device, "TELEPORT_WARNING").Should().Be(warning);
     }
 
+    [Test]
+    public void SilverGateMedbay_HasASeparateExitControlBesideTheWorkingDoor()
+    {
+        using var medbay = ReadArea("pw_sc_sg_medbay");
+        using var district = ReadArea("pw_ar_sc_eshanci");
+        var control = AssertPersonalPassage(medbay, "sgm_exit_control", district, "sgm_medbay_out");
+        var door = AssertPersonalPassage(medbay, "sgm_medbay_exit", district, "sgm_medbay_out");
+        AssertPersonalPassage(district, "sgm_medbay_entry", medbay, "sgm_medbay_in");
+
+        GetLocalizedString(control, "LocName").Should().ContainEquivalentOf("Exit Teleporter").And.ContainEquivalentOf("Silver Gate");
+        Number(control, "Appearance").Should().Be(30518, "the dedicated exit must have a visible teleporter model");
+        Number(door, "Appearance").Should().Be(30092, "the southern entrance retains its bunker door");
+        var distance = Math.Sqrt(new[] { "X", "Y", "Z" }.Sum(axis => Math.Pow(Number(control, axis) - Number(door, axis), 2)));
+        distance.Should().BeInRange(0.8, 12, "the control must be easy to find and separately clickable in the entrance lobby");
+
+        var exitNote = Objects(medbay, "WaypointList")
+            .Single(point => GetLocalizedString(point, "MapNote") == "Exit to Silver Gate District");
+        Number(exitNote, "HasMapNote").Should().Be(1);
+        Number(exitNote, "MapNoteEnabled").Should().Be(1);
+        var mapDistance = Math.Sqrt(new[] { "X", "Y" }.Sum(axis =>
+            Math.Pow(Number(exitNote, axis + "Position") - Number(control, axis), 2)));
+        mapDistance.Should().BeLessThan(3, "the map pin marks the teleporter itself");
+    }
+
     [TestCase("esh_sluicemkt", "eu_d_sluicea", "esh_underdrain", "eu_w_sluiceb", 31908)]
     [TestCase("esh_underdrain", "eu_d_sluiceb", "esh_sluicemkt", "eu_w_sluicea", 31908)]
     [TestCase("esh_underdrain", "eu_d_draina", "pw_sc_es_undcrft", "eu_w_drainb", 31925)]
