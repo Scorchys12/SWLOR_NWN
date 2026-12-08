@@ -1,0 +1,127 @@
+using System;
+using System.Linq;
+using System.Numerics;
+using SWLOR.Game.Server.Service;
+using SWLOR.NWN.API.NWScript.Enum;
+
+namespace SWLOR.Game.Server.Feature
+{
+    internal sealed class EshanCitadelResident
+    {
+        private const float ArrivalDistance = 0.8f;
+        private const int RetryAfterSeconds = 6;
+
+        private uint[] _route = Array.Empty<uint>();
+        private int _next;
+        private uint _walkTarget = OBJECT_INVALID;
+        private Vector3 _lastPosition;
+        private int _stillTicks;
+
+        public EshanCitadelResident(uint creature, uint initialStop)
+        {
+            Creature = creature;
+            LastStop = initialStop;
+        }
+
+        public uint Creature { get; }
+        public uint LastStop { get; private set; }
+        public bool HasRoute => _next < _route.Length;
+
+        public void SetRoute(uint[] route)
+        {
+            _route = route;
+            _next = 0;
+        }
+
+        public static bool CanAct(uint creature) =>
+            GetIsObjectValid(creature) && !GetIsDMPossessed(creature) && !GetIsDead(creature) &&
+            !GetIsInCombat(creature) && GetCommandable(creature) && !IsInConversation(creature) &&
+            !Activity.IsBusy(creature) &&
+            !Area.GetPlayersInArea(GetArea(creature)).Any(player => Gui.HasOpenWindowTetheredTo(player, creature));
+
+        public bool IsAvailable() => CanAct(Creature);
+
+        public bool IsAt(uint waypoint) =>
+            GetIsObjectValid(Creature) && GetArea(Creature) == GetArea(waypoint) &&
+            GetDistanceBetween(Creature, waypoint) <= ArrivalDistance;
+
+        public void Track(ref bool crossed)
+        {
+            if (!IsAvailable())
+                return;
+
+            if (!HasRoute)
+            {
+                if (!IsAt(LastStop))
+                    Walk(LastStop);
+
+                return;
+            }
+
+            var target = _route[_next];
+            if (GetArea(Creature) != GetArea(target))
+            {
+                // Cross only from the explicit off-center waypoint on our side of the authored gate.
+                if (_next == 0)
+                    return;
+                var departure = _route[_next - 1];
+                if (GetArea(departure) != GetArea(Creature))
+                    return;
+                if (!IsAt(departure))
+                    Walk(departure);
+                else if (!crossed && GetCurrentAction(Creature) == ActionType.Invalid)
+                {
+                    crossed = true;
+                    AssignCommand(Creature, () => JumpToLocation(GetLocation(target)));
+                }
+                return;
+            }
+
+            if (!IsAt(target))
+            {
+                Walk(target);
+                return;
+            }
+
+            StopWalking();
+            LastStop = target;
+            if (++_next == _route.Length)
+                SetFacing(GetFacing(target), Creature);
+        }
+
+        private void Walk(uint target)
+        {
+            var action = GetCurrentAction(Creature);
+            var position = GetPosition(Creature);
+            if (action == ActionType.MoveToPoint && _walkTarget == target)
+            {
+                if (System.Numerics.Vector3.DistanceSquared(position, _lastPosition) >= 0.2f * 0.2f)
+                {
+                    _lastPosition = position;
+                    _stillTicks = 0;
+                }
+
+                if (++_stillTicks < RetryAfterSeconds)
+                    return;
+                StopWalking();
+            }
+            else if (action != ActionType.Invalid)
+            {
+                return;
+            }
+
+            _walkTarget = target;
+            _lastPosition = position;
+            _stillTicks = 0;
+            AssignCommand(Creature, () => ActionMoveToLocation(GetLocation(target)));
+        }
+
+        private void StopWalking()
+        {
+            if (GetIsObjectValid(_walkTarget) && GetCurrentAction(Creature) == ActionType.MoveToPoint)
+                ClearAllActions(false, Creature);
+
+            _walkTarget = OBJECT_INVALID;
+        }
+    }
+}

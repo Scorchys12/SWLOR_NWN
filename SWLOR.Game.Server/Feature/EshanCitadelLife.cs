@@ -1,0 +1,275 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using SWLOR.Game.Server.Core;
+using SWLOR.Game.Server.Service;
+using SWLOR.Game.Server.Service.AnimationService;
+using SWLOR.Game.Server.Service.LogService;
+using SWLOR.NWN.API.NWScript.Enum;
+
+namespace SWLOR.Game.Server.Feature
+{
+    public static class EshanCitadelLife
+    {
+        private const string ShopOpen = "es_gc_shop_open";
+        private const int MinutesPerDay = 24 * 60;
+        private const int SecondPatrolDelay = 4;
+        private const int PatrolWindow = 40;
+
+        private static readonly int[] PatrolTimes = { 7 * 60, 12 * 60, 17 * 60, 21 * 60 };
+
+        private static readonly string[] CityLinks =
+        {
+            "iv_home,middle", "ks_home,middle", "me_home,south", "ve_home,south",
+            "south,middle,pat_square", "south,artisan,ve_stall", "pat_square,court,iv_mat,ks_mat",
+            "court,iv_dummy", "court,ks_dummy", "pat_square,pat_market,me_stall",
+            "pat_market,browse1", "pat_market,browse2", "pat_market,browse3",
+            "pat_market,pat_west1", "pat_market,pat_west2"
+        };
+
+        private static readonly string[] GardenLinks =
+        {
+            "pat_south1,pat_sw,pat_w1,pat_w2,pat_nw,pat_n1,pat_pav",
+            "pat_south2,pat_se,pat_e2,pat_e1,pat_ne,pat_n2,pat_pav",
+            "pat_nw,ta_home", "pat_w1,ta_west", "pat_e1,ta_east", "pat_pav,ta_lamp", "pat_pav,ks_pav",
+            "pat_west1,pat_south1", "pat_west2,pat_south2"
+        };
+
+        private static readonly string[] GardenLoop =
+        {
+            "pat_sw", "pat_w1", "pat_w2", "pat_nw", "pat_n1", "pat_pav",
+            "pat_n2", "pat_ne", "pat_e1", "pat_e2", "pat_se"
+        };
+
+        private static IDisposable _schedule;
+
+        [NWNEventHandler(ScriptName.OnModuleLoad)]
+        public static void Start()
+        {
+            _schedule?.Dispose();
+            _schedule = null;
+
+            if (!GetIsObjectValid(Area.GetAreaByResref("pw_sc_es_grandct")) ||
+                !GetIsObjectValid(Area.GetAreaByResref("pw_sc_es_moongdn")))
+                return;
+
+            var points = new Dictionary<string, uint>();
+            var links = new Dictionary<uint, List<uint>>();
+            uint Resolve(string key)
+            {
+                if (points.TryGetValue(key, out var point))
+                    return point;
+
+                var tag = "es_wp_" + key;
+                point = FindUnique(tag, ObjectType.Waypoint);
+                points.Add(key, point);
+                if (GetIsObjectValid(point))
+                    links.Add(point, new List<uint>());
+                return point;
+            }
+
+            foreach (var line in CityLinks.Concat(GardenLinks))
+            {
+                var route = line.Split(',').Select(Resolve).ToArray();
+                if (route.Any(point => !GetIsObjectValid(point)))
+                    return;
+
+                for (var index = 1; index < route.Length; index++)
+                {
+                    links[route[index - 1]].Add(route[index]);
+                    links[route[index]].Add(route[index - 1]);
+                }
+            }
+
+            var routes = Enumerable.Range(1, 2).Select(number => new[]
+                {
+                    "pat_home" + number, "pat_avenue", "pat_square", "pat_market",
+                    "pat_west" + number, "pat_south" + number
+                }.Concat(GardenLoop).Concat(new[]
+                {
+                    "pat_south" + number, "pat_west" + number,
+                    "pat_market", "pat_square", "pat_avenue", "pat_home" + number
+                }).Select(Resolve).ToArray()).ToArray();
+            if (routes.SelectMany(route => route).Any(point => !GetIsObjectValid(point)))
+                return;
+
+            var patrols = new[]
+            {
+                Resident("es_gc_patrol1", "pat_home1"), Resident("es_gc_patrol2", "pat_home2")
+            };
+            var ivara = Resident("es_gc_ivara", "iv_home");
+            var kesh = Resident("es_gc_kesh", "ks_home");
+            var mera = Resident("es_gc_mera", "me_home");
+            var venn = Resident("es_gc_venn", "ve_home");
+            var tali = Resident("es_mg_tali", "ta_home");
+            var watch = FindUnique("es_gc_captain", ObjectType.Creature);
+            var sentry = FindUnique("es_gc_sentry", ObjectType.Creature);
+            if (patrols.Append(ivara).Append(kesh).Append(mera).Append(venn).Append(tali)
+                    .Any(resident => !GetIsObjectValid(resident.Creature)) ||
+                !GetIsObjectValid(watch) || !GetIsObjectValid(sentry))
+                return;
+
+            EshanCitadelResident Resident(string tag, string origin) =>
+                new(FindUnique(tag, ObjectType.Creature), Resolve(origin));
+
+            var dispatched = new int[patrols.Length];
+            Array.Fill(dispatched, -1);
+            var date = (0, 0, 0);
+            var browse = 0;
+            var beat = 0;
+            var lastBow = -1;
+            _schedule = Scheduler.ScheduleRepeating(() =>
+            {
+                var minute = GetTimeHour() * 60 + GetTimeMinute();
+                var today = (GetCalendarYear(), GetCalendarMonth(), GetCalendarDay());
+                if (date != today)
+                {
+                    date = today;
+                    Array.Fill(dispatched, -1);
+                    browse = Random(3) + 1;
+                    lastBow = -1;
+                }
+
+                var crossed = false;
+                for (var index = 0; index < patrols.Length; index++)
+                {
+                    var patrol = patrols[index];
+                    var due = GetPatrolSlot(minute, index);
+                    if (due >= 0 && dispatched[index] != due && !patrol.HasRoute && patrol.IsAvailable())
+                    {
+                        patrol.SetRoute(routes[index]);
+                        dispatched[index] = due;
+                    }
+                    patrol.Track(ref crossed);
+                }
+
+                var ivaraDestination = GetIvaraStop(minute, browse);
+                var keshDestination = GetKeshStop(minute);
+                var ivaraReady = Go(ivara, ivaraDestination);
+                var keshReady = Go(kesh, keshDestination);
+                var merasShift = IsOpen(minute, 8, 17);
+                var vennsShift = IsOpen(minute, 10, 18);
+                Go(mera, merasShift ? "me_stall" : "me_home");
+                Go(venn, vennsShift ? "ve_stall" : "ve_home");
+
+                if (GetIsObjectValid(mera.Creature))
+                    SetLocalInt(mera.Creature, ShopOpen, merasShift && mera.IsAt(points["me_stall"]) ? 1 : 0);
+                if (GetIsObjectValid(venn.Creature))
+                    SetLocalInt(venn.Creature, ShopOpen, vennsShift && venn.IsAt(points["ve_stall"]) ? 1 : 0);
+
+                var taliDestination = GetKeeperStop(minute);
+                var taliReady = Go(tali, taliDestination);
+                if (++beat % 8 == 0)
+                {
+                    if (ivaraReady && ivaraDestination == "iv_dummy")
+                        NamedAnimation.Play(ivara.Creature, AuthoredAnimation.Jab);
+                    if (ivaraReady && keshReady && ivaraDestination == "iv_mat" && keshDestination == "ks_mat")
+                    {
+                        var attacker = beat % 16 == 0 ? ivara.Creature : kesh.Creature;
+                        var partner = attacker == ivara.Creature ? kesh.Creature : ivara.Creature;
+                        SetFacingPoint(GetPosition(partner), attacker);
+                        SetFacingPoint(GetPosition(attacker), partner);
+                        NamedAnimation.Play(attacker, AuthoredAnimation.Jab);
+                        AssignCommand(partner, () => ActionPlayAnimation(Animation.FireForgetDodgeSide));
+                    }
+                    if (taliReady && taliDestination != "ta_home")
+                    {
+                        var pose = taliDestination == "ta_lamp" ? Animation.LoopingGetMid : Animation.LoopingGetLow;
+                        AssignCommand(tali.Creature, () => ActionPlayAnimation(pose, 1f, 2f));
+                    }
+                }
+
+                var watchHour = minute / 60;
+                if ((watchHour == 6 || watchHour == 18) && lastBow != watchHour &&
+                    minute % 60 < 5 && EshanCitadelResident.CanAct(watch) && EshanCitadelResident.CanAct(sentry))
+                {
+                    lastBow = watchHour;
+                    AssignCommand(watch, () => ActionPlayAnimation(Animation.FireForgetBow));
+                    AssignCommand(sentry, () => ActionPlayAnimation(Animation.FireForgetBow));
+                }
+
+                bool Go(EshanCitadelResident resident, string key)
+                {
+                    var target = points[key];
+                    if (!resident.HasRoute && resident.LastStop != target)
+                        resident.SetRoute(FindRoute(links, resident.LastStop, target));
+                    resident.Track(ref crossed);
+                    return resident.IsAt(target) && resident.IsAvailable() && GetCurrentAction(resident.Creature) == ActionType.Invalid;
+                }
+            }, TimeSpan.FromSeconds(1));
+        }
+
+        internal static int GetPatrolSlot(int minute, int patrol)
+        {
+            for (var slot = 0; slot < PatrolTimes.Length; slot++)
+            {
+                var start = PatrolTimes[slot] + patrol * SecondPatrolDelay;
+                if (minute >= start && minute < start + PatrolWindow)
+                    return slot;
+            }
+
+            return -1;
+        }
+
+        internal static string GetIvaraStop(int minute, int browse) => minute switch
+        {
+            >= 450 and < 480 => "iv_dummy",
+            >= 480 and < 570 => "iv_mat",
+            >= 720 and < 780 => "browse" + browse,
+            _ => "iv_home"
+        };
+
+        internal static string GetKeshStop(int minute) => minute switch
+        {
+            >= 480 and < 570 => "ks_mat",
+            >= 960 and < 1140 => "ks_pav",
+            _ => "ks_home"
+        };
+
+        internal static string GetKeeperStop(int minute) => minute switch
+        {
+            >= 420 and < 780 => "ta_west",
+            >= 780 and < 1110 => "ta_east",
+            >= 1110 and < 1170 => "ta_lamp",
+            _ => "ta_home"
+        };
+
+        internal static bool IsOpen(int minute, int fromHour, int toHour) =>
+            minute >= fromHour * 60 && minute < Math.Min(toHour * 60, MinutesPerDay);
+
+        internal static uint[] FindRoute(Dictionary<uint, List<uint>> links, uint start, uint end)
+        {
+            var waiting = new Queue<uint>();
+            var previous = new Dictionary<uint, uint> { [start] = start };
+            waiting.Enqueue(start);
+            while (waiting.TryDequeue(out var point))
+            {
+                if (point == end)
+                {
+                    var route = new List<uint> { end };
+                    while (route[^1] != start)
+                        route.Add(previous[route[^1]]);
+
+                    route.Reverse();
+                    return route.ToArray();
+                }
+
+                foreach (var next in links[point])
+                    if (previous.TryAdd(next, point))
+                        waiting.Enqueue(next);
+            }
+
+            return Array.Empty<uint>();
+        }
+
+        private static uint FindUnique(string tag, ObjectType expected)
+        {
+            var item = GetObjectByTag(tag);
+            if (GetIsObjectValid(item) && GetObjectType(item) == expected && !GetIsObjectValid(GetObjectByTag(tag, 1)))
+                return item;
+
+            Log.Write(LogGroup.Error, $"Citadel schedule requires one {expected} tagged '{tag}'.");
+            return OBJECT_INVALID;
+        }
+    }
+}
