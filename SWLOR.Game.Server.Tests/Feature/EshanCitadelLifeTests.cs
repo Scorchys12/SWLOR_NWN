@@ -12,6 +12,8 @@ public class EshanCitadelLifeTests
     private static T Schedule<T>(string method) where T : Delegate =>
         typeof(EshanCitadelLife).GetMethod(method, BindingFlags.Static | BindingFlags.NonPublic)!.CreateDelegate<T>();
 
+    private static readonly Func<int, int, int, int, int> GetScheduleMinute =
+        Schedule<Func<int, int, int, int, int>>("GetScheduleMinute");
     private static readonly Func<int, int, int> GetPatrolSlot = Schedule<Func<int, int, int>>("GetPatrolSlot");
     private static readonly Func<int, int, string> GetIvaraStop = Schedule<Func<int, int, string>>("GetIvaraStop");
     private static readonly Func<int, string> GetKeshStop = Schedule<Func<int, string>>("GetKeshStop");
@@ -19,6 +21,18 @@ public class EshanCitadelLifeTests
     private static readonly Func<int, int, int, bool> IsOpen = Schedule<Func<int, int, int, bool>>("IsOpen");
     private static readonly Func<Dictionary<uint, List<uint>>, uint, uint, uint[]> FindRoute =
         Schedule<Func<Dictionary<uint, List<uint>>, uint, uint, uint[]>>("FindRoute");
+
+    [TestCase(7, 2, 59, 6, 449)]
+    [TestCase(7, 3, 0, 6, 450)]
+    [TestCase(7, 0, 23, 6, 423)]
+    [TestCase(7, 0, 24, 6, 424)]
+    [TestCase(18, 3, 0, 6, 1110)]
+    [TestCase(23, 5, 59, 6, 1439)]
+    [TestCase(12, 30, 0, 60, 750)]
+    [TestCase(7, 6, 0, 6, 479)]
+    public void ScheduleNormalizesTheModuleClock(
+        int hour, int elapsedMinute, int elapsedSecond, int minutesPerHour, int expected) =>
+        GetScheduleMinute(hour, elapsedMinute, elapsedSecond, minutesPerHour).Should().Be(expected);
 
     [TestCase(419, 0, -1)]
     [TestCase(420, 0, 0)]

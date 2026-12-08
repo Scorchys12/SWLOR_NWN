@@ -5,6 +5,7 @@ using SWLOR.Game.Server.Core;
 using SWLOR.Game.Server.Service;
 using SWLOR.Game.Server.Service.AnimationService;
 using SWLOR.Game.Server.Service.LogService;
+using SWLOR.NWN.API.NWNX;
 using SWLOR.NWN.API.NWScript.Enum;
 
 namespace SWLOR.Game.Server.Feature
@@ -63,6 +64,13 @@ namespace SWLOR.Game.Server.Feature
         private static void StartResidents()
         {
             _startup = null;
+            var minutesPerHour = UtilPlugin.GetMinutesPerHour();
+            if (minutesPerHour <= 0)
+            {
+                Log.Write(LogGroup.Error, "Citadel schedule needs a valid module clock.");
+                return;
+            }
+
             var points = new Dictionary<string, uint>();
             var links = new Dictionary<uint, List<uint>>();
             uint Resolve(string key)
@@ -138,7 +146,7 @@ namespace SWLOR.Game.Server.Feature
             var lastBow = -1;
             _schedule = Scheduler.ScheduleRepeating(() =>
             {
-                var minute = GetTimeHour() * 60 + GetTimeMinute();
+                var minute = GetScheduleMinute(GetTimeHour(), GetTimeMinute(), GetTimeSecond(), minutesPerHour);
                 var today = (GetCalendarYear(), GetCalendarMonth(), GetCalendarDay());
                 if (date != today)
                 {
@@ -216,6 +224,10 @@ namespace SWLOR.Game.Server.Feature
                 }
             }, TimeSpan.FromSeconds(1));
         }
+
+        // The NWN minute and second are elapsed time inside a compressed game hour.
+        internal static int GetScheduleMinute(int hour, int elapsedMinute, int elapsedSecond, int minutesPerHour) =>
+            hour * 60 + Math.Clamp((elapsedMinute * 60 + elapsedSecond) / minutesPerHour, 0, 59);
 
         internal static int GetPatrolSlot(int minute, int patrol)
         {
