@@ -41,11 +41,14 @@ namespace SWLOR.Game.Server.Feature
             "pat_n2", "pat_ne", "pat_e1", "pat_e2", "pat_se"
         };
 
+        private static IDisposable _startup;
         private static IDisposable _schedule;
 
         [NWNEventHandler(ScriptName.OnModuleLoad)]
         public static void Start()
         {
+            _startup?.Dispose();
+            _startup = null;
             _schedule?.Dispose();
             _schedule = null;
 
@@ -53,6 +56,13 @@ namespace SWLOR.Game.Server.Feature
                 !GetIsObjectValid(Area.GetAreaByResref("pw_sc_es_moongdn")))
                 return;
 
+            // Start after Spawn.StoreSpawns has registered the editor-placed population.
+            _startup = Scheduler.Schedule(StartResidents, TimeSpan.FromSeconds(1));
+        }
+
+        private static void StartResidents()
+        {
+            _startup = null;
             var points = new Dictionary<string, uint>();
             var links = new Dictionary<uint, List<uint>>();
             uint Resolve(string key)
@@ -93,6 +103,11 @@ namespace SWLOR.Game.Server.Feature
             if (routes.SelectMany(route => route).Any(point => !GetIsObjectValid(point)))
                 return;
 
+            var hallCaptain = Resolve("hall_captain");
+            var hallSentry = Resolve("hall_sentry");
+            if (!GetIsObjectValid(hallCaptain) || !GetIsObjectValid(hallSentry))
+                return;
+
             var patrols = new[]
             {
                 Resident("es_gc_patrol1", "pat_home1"), Resident("es_gc_patrol2", "pat_home2")
@@ -102,15 +117,18 @@ namespace SWLOR.Game.Server.Feature
             var mera = Resident("es_gc_mera", "me_home");
             var venn = Resident("es_gc_venn", "ve_home");
             var tali = Resident("es_mg_tali", "ta_home");
-            var watch = FindUnique("es_gc_captain", ObjectType.Creature);
-            var sentry = FindUnique("es_gc_sentry", ObjectType.Creature);
+            var watch = SpawnAt("es_gc_captain", hallCaptain);
+            var sentry = SpawnAt("es_gc_sentry", hallSentry);
             if (patrols.Append(ivara).Append(kesh).Append(mera).Append(venn).Append(tali)
                     .Any(resident => !GetIsObjectValid(resident.Creature)) ||
                 !GetIsObjectValid(watch) || !GetIsObjectValid(sentry))
                 return;
 
-            EshanCitadelResident Resident(string tag, string origin) =>
-                new(FindUnique(tag, ObjectType.Creature), Resolve(origin));
+            EshanCitadelResident Resident(string tag, string origin)
+            {
+                var anchor = Resolve(origin);
+                return new EshanCitadelResident(SpawnAt(tag, anchor), anchor);
+            }
 
             var dispatched = new int[patrols.Length];
             Array.Fill(dispatched, -1);
@@ -260,6 +278,20 @@ namespace SWLOR.Game.Server.Feature
             }
 
             return Array.Empty<uint>();
+        }
+
+        private static uint SpawnAt(string resref, uint anchor)
+        {
+            var creature = GetObjectByTag(resref);
+            if (!GetIsObjectValid(creature))
+                creature = CreateObject(ObjectType.Creature, resref, GetLocation(anchor));
+
+            if (GetIsObjectValid(creature) && GetObjectType(creature) == ObjectType.Creature &&
+                !GetIsObjectValid(GetObjectByTag(resref, 1)))
+                return creature;
+
+            Log.Write(LogGroup.Error, $"Citadel schedule could not create one creature from '{resref}'.");
+            return OBJECT_INVALID;
         }
 
         private static uint FindUnique(string tag, ObjectType expected)

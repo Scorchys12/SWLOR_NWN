@@ -78,7 +78,7 @@ public class EshanCitadelLifeTests
     }
 
     [Test]
-    public void AuthoredActorsAndStoresAreUniqueAndWired()
+    public void ScheduledActorsHaveBlueprintsButAreNotOwnedByAreaSpawns()
     {
         using var city = Read("Module/git/pw_sc_es_grandct.git.json");
         using var garden = Read("Module/git/pw_sc_es_moongdn.git.json");
@@ -87,7 +87,10 @@ public class EshanCitadelLifeTests
             "es_gc_kesh", "es_gc_mera", "es_gc_venn", "es_mg_tali" };
         foreach (var tag in tags)
         {
-            var actor = actors.Single(node => Text(node, "Tag") == tag);
+            actors.Should().NotContain(node => Text(node, "Tag") == tag);
+            using var blueprint = Read($"Module/utc/{tag}.utc.json");
+            var actor = blueprint.RootElement;
+            Text(actor, "Tag").Should().Be(tag);
             Text(actor, "Subrace").Should().Be("Echani");
             Text(actor, "Conversation").Should().Be(tag);
             Text(actor, "ScriptDialogue").Should().Be("dialog_start");
@@ -96,6 +99,9 @@ public class EshanCitadelLifeTests
             using var graph = Read($"SWLOR.Game.Server/ConversationData/{tag}.conversation.json");
             graph.RootElement.GetProperty("Id").GetString().Should().Be(tag);
         }
+
+        foreach (var post in new[] { "es_wp_hall_captain", "es_wp_hall_sentry" })
+            List(city.RootElement, "WaypointList").Count(node => Text(node, "Tag") == post).Should().Be(1);
 
         var shops = List(city.RootElement, "StoreList").ToArray();
         foreach (var (graphId, storeId) in new[] { ("es_gc_mera", "es_gc_provisions"), ("es_gc_venn", "es_gc_outfitter") })
