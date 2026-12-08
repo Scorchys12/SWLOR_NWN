@@ -75,45 +75,72 @@ public class TeleportPlaceableConfigurationTests
         mapDistance.Should().BeLessThan(3, "the map pin marks the teleporter itself");
     }
 
-    [TestCase("esh_sluicemkt", "eu_d_sluicea", "esh_underdrain", "eu_w_sluiceb", 31908)]
-    [TestCase("pw_sc_es_undcrft", "eu_d_drainb", "esh_underdrain", "eu_w_draina", 31885)]
-    public void UnderdrainPassages_HaveInvisibleClickTargetsSeparateFromDoorwayScenery(
-        string source, string deviceTag, string destination, string landingTag, int sceneryAppearance)
+    [Test]
+    public void CinderheartUnderground_OnlyConnectsToShatterveinAndScraplands()
     {
-        using var departure = ReadArea(source);
-        using var editor = ReadArea(source, "gic");
-        using var arrival = ReadArea(destination);
-        foreach (var field in new[] { "Placeable List", "TriggerList" })
-            Objects(editor, field).Count().Should().Be(Objects(departure, field).Count(),
-                $"{source} needs an editor entry for each object in {field}");
-        var device = AssertPersonalPassage(departure, deviceTag, arrival, landingTag);
-        GetLocalString(device, "TELEPORT_WARNING").Should().BeEmpty();
-        AssertInvisibleTargetBesideScenery(departure, device, sceneryAppearance);
+        var root = FindRepositoryRoot();
+        var underground = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
+        {
+            "esh_ruindescent", "esh_prismgrotto", "esh_sluicemkt", "esh_cindernexus"
+        };
+        var destinationTags = new Dictionary<string, HashSet<string>>(StringComparer.OrdinalIgnoreCase);
+        var links = new List<(string Source, string Destination)>();
+        using var module = JsonDocument.Parse(File.ReadAllText(
+            Path.Combine(root.FullName, "Module", "ifo", "module.ifo.json"), System.Text.Encoding.Latin1));
+
+        foreach (var entry in Objects(module, "Mod_Area_list"))
+        {
+            var area = GetString(entry, "Area_Name");
+            var path = Path.Combine(root.FullName, "Module", "git", $"{area}.git.json");
+            using var git = JsonDocument.Parse(File.ReadAllText(path));
+            foreach (var field in new[] { "Door List", "TriggerList", "WaypointList", "Placeable List" })
+            {
+                foreach (var obj in Objects(git, field))
+                {
+                    var tag = GetString(obj, "Tag");
+                    if (!string.IsNullOrEmpty(tag))
+                    {
+                        if (!destinationTags.TryGetValue(tag, out var areas))
+                            destinationTags[tag] = areas = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+                        areas.Add(area);
+                    }
+
+                    var destination = field == "Placeable List" && GetString(obj, "OnUsed") == ScriptName.OnPlaceableTeleport
+                        ? GetLocalString(obj, "DESTINATION")
+                        : GetString(obj, "LinkedTo");
+                    if (!string.IsNullOrEmpty(destination))
+                        links.Add((area, destination));
+                }
+            }
+        }
+
+        var boundary = links
+            .Where(link => destinationTags.ContainsKey(link.Destination))
+            .SelectMany(link => destinationTags[link.Destination].Select(target => (link.Source, Target: target)))
+            .Where(link => underground.Contains(link.Source) != underground.Contains(link.Target))
+            .Distinct()
+            .ToArray();
+        boundary.Should().BeEquivalentTo(new[]
+        {
+            ("pw_sc_esvein", "esh_ruindescent"),
+            ("esh_ruindescent", "pw_sc_esvein"),
+            ("sc_esscraplands", "esh_sluicemkt"),
+            ("esh_sluicemkt", "sc_esscraplands")
+        });
     }
 
-    [Test]
-    public void Underdrain_ContainsOnlyTwoInvisiblePersonalTeleporters()
+    [TestCase("sc_esscraplands", "eu_d_scrapa", "esh_sluicemkt", "eu_w_scrapb")]
+    [TestCase("esh_sluicemkt", "eu_d_scrapb", "sc_esscraplands", "eu_w_scrapa")]
+    [TestCase("esh_sluicemkt", "eu_d_ferryb", "esh_prismgrotto", "eu_w_ferrya")]
+    [TestCase("esh_prismgrotto", "eu_d_ferrya", "esh_sluicemkt", "eu_w_ferryb")]
+    [TestCase("esh_ruindescent", "eu_d_prisma", "esh_prismgrotto", "eu_w_prismb")]
+    [TestCase("esh_prismgrotto", "eu_d_prismb", "esh_ruindescent", "eu_w_prisma")]
+    public void CinderheartApproach_PreservesBothTravelPaths(
+        string source, string deviceTag, string destination, string landingTag)
     {
-        using var underdrain = ReadArea("esh_underdrain");
-        using var editor = ReadArea("esh_underdrain", "gic");
-        using var sluice = ReadArea("esh_sluicemkt");
-        using var undercroft = ReadArea("pw_sc_es_undcrft");
-
-        var placeables = Objects(underdrain, "Placeable List").ToArray();
-        placeables.Select(obj => GetString(obj, "Tag"))
-            .Should().Equal("eu_d_sluiceb", "eu_d_draina");
-        Objects(editor, "Placeable List").Count().Should().Be(placeables.Length);
-        Objects(underdrain, "Door List").Should().BeEmpty();
-        Objects(underdrain, "TriggerList").Should().BeEmpty();
-
-        var west = AssertPersonalPassage(underdrain, "eu_d_sluiceb", sluice, "eu_w_sluicea");
-        var east = AssertPersonalPassage(underdrain, "eu_d_draina", undercroft, "eu_w_drainb");
-        foreach (var teleporter in new[] { west, east })
-        {
-            GetString(teleporter, "TemplateResRef").Should().Be("tele_obj");
-            GetLocalString(teleporter, "TELEPORT_WARNING").Should().BeEmpty();
-            Number(teleporter, "Appearance").Should().Be(479, "use the stock invisible click target");
-        }
+        using var departure = ReadArea(source);
+        using var arrival = ReadArea(destination);
+        AssertPersonalPassage(departure, deviceTag, arrival, landingTag);
     }
 
     [Test]
@@ -134,12 +161,9 @@ public class TeleportPlaceableConfigurationTests
     [TestCase("esh_cindernexus", 1)]
     [TestCase("esh_prismgrotto", 3)]
     [TestCase("esh_ruindescent", 3)]
-    [TestCase("esh_sluicemkt", 4)]
-    [TestCase("esh_underdrain", 2)]
+    [TestCase("esh_sluicemkt", 3)]
     [TestCase("pw_sc_es_grandct", 0)]
     [TestCase("pw_sc_es_moongdn", 0)]
-    [TestCase("pw_sc_es_storvlt", 0)]
-    [TestCase("pw_sc_es_undcrft", 1)]
     [TestCase("pw_sc_hclibrary", 0)]
     [TestCase("pw_sc_sg_medbay", 2)]
     public void NewEshanAreas_UseStockInvisibleTeleporters(string area, int expectedCount)

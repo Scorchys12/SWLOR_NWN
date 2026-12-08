@@ -3462,20 +3462,6 @@
         "__struct_id": 6,
         "Area_Name": {
           "type": "resref",
-          "value": "pw_sc_es_undcrft"
-        }
-      },
-      {
-        "__struct_id": 6,
-        "Area_Name": {
-          "type": "resref",
-          "value": "pw_sc_es_storvlt"
-        }
-      },
-      {
-        "__struct_id": 6,
-        "Area_Name": {
-          "type": "resref",
           "value": "pw_sc_hclibrary"
         }
       },
@@ -3526,13 +3512,6 @@
         "Area_Name": {
           "type": "resref",
           "value": "esh_sluicemkt"
-        }
-      },
-      {
-        "__struct_id": 6,
-        "Area_Name": {
-          "type": "resref",
-          "value": "esh_underdrain"
         }
       },
       {
