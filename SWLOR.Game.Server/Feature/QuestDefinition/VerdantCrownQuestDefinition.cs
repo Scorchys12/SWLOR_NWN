@@ -22,7 +22,7 @@ namespace SWLOR.Game.Server.Feature.QuestDefinition
                 .AddState()
                 .SetStateJournalText("Lethra Sorn at the Verdant Gardens gave you the healthy reading for the orchard's heated stone channels. Inspect the Frosted Bed Plate on the public path just east of the orchard fence.")
                 .AddState()
-                .SetStateJournalText("The bed plate shows that heat has stopped reaching the orchard branch. Take the shuttle to the Shuttle Yard and inspect the Heat Service Readout on the public apron north of the generator enclosure.")
+                .SetStateJournalText("The bed plate shows that heat has stopped reaching the orchard branch. Take the shuttle to the Shuttle Yard and inspect the Heat Service Readout beside the public shuttle approach.")
                 .AddState()
                 .SetStateJournalText("The main supply is steady. The fault is isolated to the orchard branch. Return to Lethra Sorn at the Verdant Gardens and report your diagnosis; the orchard fund will pay you for the inspection.")
                 .AddXPReward(700)

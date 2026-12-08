@@ -83230,7 +83230,7 @@
         },
         "Appearance": {
           "type": "dword",
-          "value": 31615
+          "value": 31713
         },
         "AutoRemoveKey": {
           "type": "byte",
@@ -83398,7 +83398,7 @@
         },
         "TemplateResRef": {
           "type": "resref",
-          "value": "swd_compu001"
+          "value": "swd2_comp004"
         },
         "TrapDetectable": {
           "type": "byte",
@@ -83507,7 +83507,7 @@
         },
         "Appearance": {
           "type": "dword",
-          "value": 31616
+          "value": 31859
         },
         "AutoRemoveKey": {
           "type": "byte",
@@ -83675,7 +83675,7 @@
         },
         "TemplateResRef": {
           "type": "resref",
-          "value": "swd_compu002"
+          "value": "daf_sw316"
         },
         "TrapDetectable": {
           "type": "byte",
@@ -83765,11 +83765,11 @@
         },
         "X": {
           "type": "float",
-          "value": 43.0
+          "value": 25.4
         },
         "Y": {
           "type": "float",
-          "value": 25.45
+          "value": 40.2
         },
         "Z": {
           "type": "float",
@@ -83784,7 +83784,7 @@
         },
         "Appearance": {
           "type": "dword",
-          "value": 31640
+          "value": 31832
         },
         "AutoRemoveKey": {
           "type": "byte",
@@ -83792,7 +83792,7 @@
         },
         "Bearing": {
           "type": "float",
-          "value": 0.0
+          "value": 1.5707963267948966
         },
         "BodyBag": {
           "type": "byte",
@@ -83952,7 +83952,7 @@
         },
         "TemplateResRef": {
           "type": "resref",
-          "value": "swd_vsign03"
+          "value": "swd3_comp009"
         },
         "TrapDetectable": {
           "type": "byte",
@@ -84061,7 +84061,7 @@
         },
         "Appearance": {
           "type": "dword",
-          "value": 31640
+          "value": 31752
         },
         "AutoRemoveKey": {
           "type": "byte",
@@ -84069,7 +84069,7 @@
         },
         "Bearing": {
           "type": "float",
-          "value": 0.0
+          "value": 1.5707963267948966
         },
         "BodyBag": {
           "type": "byte",
@@ -84229,7 +84229,7 @@
         },
         "TemplateResRef": {
           "type": "resref",
-          "value": "swd_vsign03"
+          "value": "swd2_comp005"
         },
         "TrapDetectable": {
           "type": "byte",

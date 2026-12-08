@@ -32,15 +32,25 @@ public class VerdantCrownQuestTests
         quest.Rewards.OfType<GoldReward>().Should().ContainSingle().Which.Amount.Should().Be(credits);
     }
 
-    [TestCase("vc_heat_bed", Warmth, 1)]
-    [TestCase("vc_heat_panel", Warmth, 2)]
-    [TestCase("vc_ledger_depart", Ledger, 1)]
-    [TestCase("vc_ledger_arrive", Ledger, 2)]
-    public void ReadoutUsesNativeExactStateAndDoesNotOfferFinalPayment(string tag, string questId, int state)
+    [TestCase("vc_heat_bed", Warmth, 1, "swd2_comp004", 31713)]
+    [TestCase("vc_heat_panel", Warmth, 2, "daf_sw316", 31859)]
+    [TestCase("vc_ledger_depart", Ledger, 1, "swd3_comp009", 31832)]
+    [TestCase("vc_ledger_arrive", Ledger, 2, "swd2_comp005", 31752)]
+    public void ReadoutUsesGroundedStockAssetsAndDoesNotOfferFinalPayment(
+        string tag, string questId, int state, string template, int appearance)
     {
         using var live = Read($"Module/git/{Crown}.git.json");
         var prop = ReadList(live.RootElement, "Placeable List").EnumerateArray().Single(node => Text(node, "Tag") == tag);
 
+        Text(prop, "TemplateResRef").Should().Be(template);
+        Value(prop, "Appearance").GetInt32().Should().Be(appearance);
+        Value(prop, "Z").GetDouble().Should().Be(2.2);
+        if (tag == "vc_heat_panel")
+        {
+            Value(prop, "X").GetDouble().Should().Be(25.4);
+            Value(prop, "Y").GetDouble().Should().Be(40.2);
+            Value(prop, "Bearing").GetDouble().Should().BeApproximately(Math.PI / 2, 0.000001);
+        }
         Text(prop, "OnUsed").Should().Be("quest_placeable");
         Value(prop, "Useable").GetInt32().Should().Be(1);
         Value(prop, "Static").GetInt32().Should().Be(0);
