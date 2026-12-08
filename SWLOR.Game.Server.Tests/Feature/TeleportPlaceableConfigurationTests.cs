@@ -116,6 +116,21 @@ public class TeleportPlaceableConfigurationTests
         }
     }
 
+    [Test]
+    public void Shattervein_ReturnPassageUsesInvisibleTargetInFrontOfSwtorGate()
+    {
+        using var cavern = ReadArea("pw_sc_esvein");
+        using var descent = ReadArea("esh_ruindescent");
+        using var metadata = ReadArea("pw_sc_esvein", "gic");
+        var target = AssertPersonalPassage(cavern, "eu_d_spirea", descent, "eu_w_spireb");
+        AssertPersonalPassage(descent, "eu_d_spireb", cavern, "eu_w_spirea");
+        AssertInvisibleTargetBesideScenery(cavern, target, 32077);
+        var gate = Objects(cavern, "Placeable List").Single(obj => GetString(obj, "Tag") == "esh_spire_sealed_gate");
+        Number(gate, "X").Should().Be(Number(target, "X"));
+        Number(target, "Y").Should().BeLessThan(Number(gate, "Y"));
+        Objects(metadata, "Placeable List").Count().Should().Be(Objects(cavern, "Placeable List").Count());
+    }
+
     [TestCase("esh_cindernexus", 1)]
     [TestCase("esh_prismgrotto", 3)]
     [TestCase("esh_ruindescent", 3)]

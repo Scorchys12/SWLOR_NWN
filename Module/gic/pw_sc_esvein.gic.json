@@ -3643,6 +3643,20 @@
         "__struct_id": 9,
         "Comment": {
           "type": "cexostring",
+          "value": "Invisible passage target to the Veiled Descent."
+        }
+      },
+      {
+        "__struct_id": 9,
+        "Comment": {
+          "type": "cexostring",
+          "value": "SWTOR sealed gate scenery behind the invisible passage target."
+        }
+      },
+      {
+        "__struct_id": 9,
+        "Comment": {
+          "type": "cexostring",
           "value": "Passage marker light"
         }
       },
