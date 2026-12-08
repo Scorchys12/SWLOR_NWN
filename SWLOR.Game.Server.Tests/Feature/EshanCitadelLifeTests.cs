@@ -4,6 +4,7 @@ using System.Text.Json;
 using FluentAssertions;
 using NUnit.Framework;
 using SWLOR.Game.Server.Feature;
+using SWLOR.NWN.API.NWScript.Enum;
 
 namespace SWLOR.Game.Server.Tests.Feature;
 
@@ -130,6 +131,36 @@ public class EshanCitadelLifeTests
 
         List(city.RootElement, "WaypointList").Concat(List(garden.RootElement, "WaypointList"))
             .Select(node => Text(node, "Tag")).Where(tag => tag.StartsWith("es_wp_")).Should().OnlyHaveUniqueItems();
+    }
+
+
+    [TestCase(true, true, ActionType.MoveToPoint, true)]
+    [TestCase(true, false, ActionType.MoveToPoint, false)]
+    [TestCase(true, true, ActionType.DialogObject, false)]
+    [TestCase(true, true, ActionType.Invalid, false)]
+    [TestCase(false, true, ActionType.MoveToPoint, false)]
+    public void InteractionsOnlyInterruptScheduledMovement(
+        bool canDrive, bool ownsWalk, ActionType action, bool canStop)
+    {
+        var resident = typeof(EshanCitadelLife).Assembly.GetType(
+            "SWLOR.Game.Server.Feature.EshanCitadelResident")!;
+        var stop = resident.GetMethod("CanStopWalk", BindingFlags.Static | BindingFlags.NonPublic)!
+            .CreateDelegate<Func<bool, bool, ActionType, bool>>();
+        stop(canDrive, ownsWalk, action).Should().Be(canStop);
+    }
+
+    [Test]
+    public void CitadelAndGardenResidentsHaveUniqueEntriesInTheEshanCreaturePalette()
+    {
+        using var palette = Read("Module/itp/creaturepalcus.itp.json");
+        var list = Value(Value(Value(palette.RootElement, "MAIN")[2], "LIST")[9], "LIST");
+        foreach (var tag in new[] { "es_gc_captain", "es_gc_sentry", "es_gc_patrol1", "es_gc_patrol2",
+                     "es_gc_ivara", "es_gc_kesh", "es_gc_mera", "es_gc_venn", "es_mg_tali" })
+        {
+            using var blueprint = Read($"Module/utc/{tag}.utc.json");
+            var entry = list.EnumerateArray().Single(node => Text(node, "RESREF") == tag);
+            Text(entry, "NAME").Should().Be(Value(blueprint.RootElement, "FirstName").GetProperty("0").GetString());
+        }
     }
 
     private static string Text(JsonElement node, string name) => Value(node, name).GetString()!;

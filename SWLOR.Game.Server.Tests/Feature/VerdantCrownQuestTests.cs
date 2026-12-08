@@ -80,6 +80,12 @@ public class VerdantCrownQuestTests
             Value(actor, "Phenotype").GetInt32().Should().Be(0);
         }
 
+
+        using var palette = Read("Module/itp/creaturepalcus.itp.json");
+        var cityPalette = Value(Value(Value(palette.RootElement, "MAIN")[2], "LIST")[9], "LIST");
+        var cookEntry = cityPalette.EnumerateArray().Single(node => Text(node, "RESREF") == "vc_cook_nali");
+        Text(cookEntry, "NAME").Should().Be("Nali Rehn");
+
         ReadList(live.RootElement, "Placeable List").EnumerateArray().Take(2).Select(node => Text(node, "Tag"))
             .Should().Equal("vc_access_exit_0", "vc_access_exit_1");
     }

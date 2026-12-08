@@ -33,11 +33,17 @@ namespace SWLOR.Game.Server.Feature
             _next = 0;
         }
 
-        public static bool CanAct(uint creature) =>
+        public static bool CanAct(uint creature) => CanDrive(creature) && !HasInteraction(creature);
+
+        private static bool CanDrive(uint creature) =>
             GetIsObjectValid(creature) && !GetIsDMPossessed(creature) && !GetIsDead(creature) &&
-            !GetIsInCombat(creature) && GetCommandable(creature) && !IsInConversation(creature) &&
-            !Activity.IsBusy(creature) &&
-            !Area.GetPlayersInArea(GetArea(creature)).Any(player => Gui.HasOpenWindowTetheredTo(player, creature));
+            !GetIsInCombat(creature) && GetCommandable(creature) &&
+            !GetIsObjectValid(Enmity.GetHighestEnmityTarget(creature));
+
+        private static bool HasInteraction(uint creature) =>
+            IsInConversation(creature) || GetCurrentAction(creature) == ActionType.DialogObject ||
+            Activity.IsBusy(creature) ||
+            Area.GetPlayersInArea(GetArea(creature)).Any(player => Gui.HasOpenWindowTetheredTo(player, creature));
 
         public bool IsAvailable() => CanAct(Creature);
 
@@ -47,8 +53,13 @@ namespace SWLOR.Game.Server.Feature
 
         public void Track(ref bool crossed)
         {
-            if (!IsAvailable())
+            var canDrive = CanDrive(Creature);
+            if (!canDrive || HasInteraction(Creature))
+            {
+                // Pause the owned walk without changing the schedule's route cursor.
+                StopWalking(canDrive);
                 return;
+            }
 
             if (!HasRoute)
             {
@@ -116,9 +127,12 @@ namespace SWLOR.Game.Server.Feature
             AssignCommand(Creature, () => ActionMoveToLocation(GetLocation(target)));
         }
 
-        private void StopWalking()
+        internal static bool CanStopWalk(bool canDrive, bool ownsWalk, ActionType action) =>
+            canDrive && ownsWalk && action == ActionType.MoveToPoint;
+
+        private void StopWalking(bool canDrive = true)
         {
-            if (GetIsObjectValid(_walkTarget) && GetCurrentAction(Creature) == ActionType.MoveToPoint)
+            if (canDrive && CanStopWalk(canDrive, GetIsObjectValid(_walkTarget), GetCurrentAction(Creature)))
                 ClearAllActions(false, Creature);
 
             _walkTarget = OBJECT_INVALID;
