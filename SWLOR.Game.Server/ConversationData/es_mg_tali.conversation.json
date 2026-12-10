@@ -21,7 +21,7 @@
       "JournalQuest": "",
       "Text": [
         {
-          "Text": "Tali Vesh. Please stay to the paths while the beds thaw. The winter blooms are smaller than they look from the pavilion.",
+          "Text": "Oh, hello. Mind sticking to the path? The beds are still thawing, and those little winter blooms are easy to miss.",
           "Style": 0,
           "Color": null
         }
@@ -51,7 +51,7 @@
       "JournalQuest": "",
       "Text": [
         {
-          "Text": "I check the west beds in the morning and the east beds after midday. At half past dusk I check the pavilion lamps. I leave the maze quiet.",
+          "Text": "I tend the west beds in the morning and the east beds after lunch. Come by around dusk if you like. That's when I check the pavilion lamps. I leave the maze quiet for anyone who needs a little peace.",
           "Style": 0,
           "Color": null
         }
@@ -73,7 +73,7 @@
     "topic": {
       "Id": "topic",
       "Text": {
-        "Text": "What do you do around the garden?",
+        "Text": "Do you look after the whole garden?",
         "Style": 4,
         "Color": null
       },
@@ -96,7 +96,7 @@
     "farewell": {
       "Id": "farewell",
       "Text": {
-        "Text": "Goodbye.",
+        "Text": "I'll stick to the path. See you around.",
         "Style": 4,
         "Color": null
       },
@@ -114,7 +114,7 @@
     "return": {
       "Id": "return",
       "Text": {
-        "Text": "Can I ask something else?",
+        "Text": "[Back]",
         "Style": 4,
         "Color": null
       },
