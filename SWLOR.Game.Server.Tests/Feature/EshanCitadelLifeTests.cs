@@ -66,8 +66,29 @@ public class EshanCitadelLifeTests
         GetKeeperStop(420).Should().Be("ta_west");
         GetKeeperStop(780).Should().Be("ta_east");
         GetKeeperStop(1109).Should().Be("ta_east");
-        GetKeeperStop(1110).Should().Be("ta_lamp");
+        GetKeeperStop(1110).Should().Be("ta_lamp_e");
+        GetKeeperStop(1139).Should().Be("ta_lamp_e");
+        GetKeeperStop(1140).Should().Be("ta_lamp_w");
+        GetKeeperStop(1169).Should().Be("ta_lamp_w");
         GetKeeperStop(1170).Should().Be("ta_home");
+    }
+
+    [TestCase("e", 1f)]
+    [TestCase("w", -1f)]
+    public void GardenKeeperStopsWithinReachAndFacesEachActualLamp(string side, float direction)
+    {
+        using var garden = Read("Module/git/pw_sc_es_moongdn.git.json");
+        var stop = List(garden.RootElement, "WaypointList").Single(
+            node => Text(node, "Tag") == $"es_wp_ta_lamp_{side}");
+        var lamp = List(garden.RootElement, "Placeable List").Single(
+            node => Text(node, "Tag") == $"es_mg_lamp_{side}");
+        Value(lamp, "Appearance").GetInt32().Should().Be(32031);
+        Value(lamp, "X").GetSingle().Should().BeApproximately(
+            Value(stop, "XPosition").GetSingle() + direction * 1.25f, 0.01f);
+        Value(lamp, "Y").GetSingle().Should().Be(Value(stop, "YPosition").GetSingle());
+        Value(lamp, "Z").GetSingle().Should().Be(Value(stop, "ZPosition").GetSingle());
+        Value(stop, "XOrientation").GetSingle().Should().Be(direction);
+        Value(stop, "YOrientation").GetSingle().Should().Be(0f);
     }
 
     [TestCase(479, 8, 17, false)]

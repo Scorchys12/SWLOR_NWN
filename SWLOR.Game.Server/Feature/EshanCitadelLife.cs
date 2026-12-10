@@ -49,7 +49,8 @@ namespace SWLOR.Game.Server.Feature
         {
             "pat_south1,pat_sw,pat_w1,pat_w2,pat_nw,pat_n1,pat_pav",
             "pat_south2,pat_se,pat_e2,pat_e1,pat_ne,pat_n2,pat_pav",
-            "pat_nw,ta_home", "pat_w1,ta_west", "pat_e1,ta_east", "pat_pav,ta_lamp", "pat_pav,ks_pav",
+            "pat_nw,ta_home", "pat_w1,ta_west", "pat_e1,ta_east", "pat_pav,ks_pav",
+            "pat_n1,ta_lamp_w", "pat_n2,ta_lamp_e",
             "pat_west1,pat_south1", "pat_west2,pat_south2"
         };
 
@@ -163,6 +164,8 @@ namespace SWLOR.Game.Server.Feature
             var mera = Resident("es_gc_mera", "me_home");
             var venn = Resident("es_gc_venn", "ve_home");
             var tali = Resident("es_mg_tali", "ta_home");
+            var westLamp = FindUnique("es_mg_lamp_w", ObjectType.Placeable);
+            var eastLamp = FindUnique("es_mg_lamp_e", ObjectType.Placeable);
             var watch = SpawnAt("es_gc_captain", hallCaptain);
             var sentry = SpawnAt("es_gc_sentry", hallSentry);
             if (patrols.Append(ivara).Append(kesh).Append(mera).Append(venn).Append(tali)
@@ -242,8 +245,21 @@ namespace SWLOR.Game.Server.Feature
                         NamedAnimation.Play(ivara.Creature, AuthoredAnimation.Jab);
                     if (taliReady && taliDestination != "ta_home")
                     {
-                        var pose = taliDestination == "ta_lamp" ? Animation.LoopingGetMid : Animation.LoopingGetLow;
-                        AssignCommand(tali.Creature, () => ActionPlayAnimation(pose, 1f, 2f));
+                        var lamp = taliDestination switch
+                        {
+                            "ta_lamp_w" => westLamp,
+                            "ta_lamp_e" => eastLamp,
+                            _ => OBJECT_INVALID
+                        };
+                        if (GetIsObjectValid(lamp) && GetDistanceBetween(tali.Creature, lamp) <= 2.3f)
+                        {
+                            SetFacingPoint(GetPosition(lamp), tali.Creature);
+                            AssignCommand(tali.Creature, () => ActionPlayAnimation(Animation.LoopingGetMid, 1f, 2f));
+                        }
+                        else if (taliDestination is "ta_west" or "ta_east")
+                        {
+                            AssignCommand(tali.Creature, () => ActionPlayAnimation(Animation.LoopingGetLow, 1f, 2f));
+                        }
                     }
                 }
 
@@ -314,7 +330,8 @@ namespace SWLOR.Game.Server.Feature
         {
             >= 420 and < 780 => "ta_west",
             >= 780 and < 1110 => "ta_east",
-            >= 1110 and < 1170 => "ta_lamp",
+            >= 1110 and < 1140 => "ta_lamp_e",
+            >= 1140 and < 1170 => "ta_lamp_w",
             _ => "ta_home"
         };
 
