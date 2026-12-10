@@ -3,6 +3,21 @@
   "Title": "Kesh Oran",
   "EntryPoints": [
     {
+      "TargetNodeId": "garden_greeting",
+      "Conditions": [
+        {
+          "Key": "condition-local-number",
+          "Arguments": [
+            "area",
+            "es_gc_moon_garden",
+            "=",
+            "1"
+          ],
+          "IsNegated": false
+        }
+      ]
+    },
+    {
       "TargetNodeId": "greeting",
       "Conditions": []
     }
@@ -21,7 +36,7 @@
       "JournalQuest": "",
       "Text": [
         {
-          "Text": "Need a dummy? The one on the east side's free. Ivara and I use the mats when we work together.",
+          "Text": "I spar with Ivara at the Citadel practice court from eight to half past nine. The east dummy is yours if you want to warm up.",
           "Style": 0,
           "Color": null
         }
@@ -60,6 +75,36 @@
       "Choices": [
         {
           "ChoiceId": "return",
+          "Conditions": []
+        },
+        {
+          "ChoiceId": "farewell",
+          "Conditions": []
+        }
+      ]
+    },
+    "garden_greeting": {
+      "Id": "garden_greeting",
+      "SpeakerName": "",
+      "SpeakerTag": "",
+      "PortraitResref": "",
+      "SoundResref": "",
+      "Animation": 0,
+      "AnimationLoops": true,
+      "Delay": 4294967295,
+      "Comment": "",
+      "JournalQuest": "",
+      "Text": [
+        {
+          "Text": "I come to the pavilion after the afternoon crowds thin out. You can actually hear the water from here.",
+          "Style": 0,
+          "Color": null
+        }
+      ],
+      "OnEnterActions": [],
+      "Choices": [
+        {
+          "ChoiceId": "topic",
           "Conditions": []
         },
         {
@@ -126,6 +171,21 @@
       "JournalQuest": "",
       "Actions": [],
       "Next": [
+        {
+          "TargetNodeId": "garden_greeting",
+          "Conditions": [
+            {
+              "Key": "condition-local-number",
+              "Arguments": [
+                "area",
+                "es_gc_moon_garden",
+                "=",
+                "1"
+              ],
+              "IsNegated": false
+            }
+          ]
+        },
         {
           "TargetNodeId": "greeting",
           "Conditions": []

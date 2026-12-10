@@ -13,6 +13,8 @@ namespace SWLOR.Game.Server.Feature
     public static class EshanCitadelLife
     {
         private const string ShopOpen = "es_gc_shop_open";
+        private const string MoonGardenConversation = "es_gc_moon_garden";
+        private const int SparringTurnSeconds = 3;
         private const int MinutesPerDay = 24 * 60;
         private const int SecondPatrolDelay = 4;
         private const int PatrolWindow = 40;
@@ -68,9 +70,11 @@ namespace SWLOR.Game.Server.Feature
             _schedule?.Dispose();
             _schedule = null;
 
-            if (!GetIsObjectValid(Area.GetAreaByResref("pw_sc_es_grandct")) ||
-                !GetIsObjectValid(Area.GetAreaByResref("pw_sc_es_moongdn")))
+            var garden = Area.GetAreaByResref("pw_sc_es_moongdn");
+            if (!GetIsObjectValid(Area.GetAreaByResref("pw_sc_es_grandct")) || !GetIsObjectValid(garden))
                 return;
+
+            SetLocalInt(garden, MoonGardenConversation, 1);
 
             // Start after Spawn.StoreSpawns has registered the editor-placed population.
             _startup = Scheduler.Schedule(StartResidents, TimeSpan.FromSeconds(1));
@@ -177,6 +181,7 @@ namespace SWLOR.Game.Server.Feature
             var date = (0, 0, 0);
             var browse = 0;
             var beat = 0;
+            var sparringTick = 0;
             var lastBow = -1;
             _schedule = Scheduler.ScheduleRepeating(() =>
             {
@@ -207,6 +212,18 @@ namespace SWLOR.Game.Server.Feature
                 var keshDestination = GetKeshStop(minute);
                 var ivaraReady = Go(ivara, ivaraDestination);
                 var keshReady = Go(kesh, keshDestination);
+                var atPracticeMats = ivaraDestination == "iv_mat" && keshDestination == "ks_mat" &&
+                    ivara.IsAt(points["iv_mat"]) && kesh.IsAt(points["ks_mat"]);
+                var sparringTurn = AdvanceSparring(ref sparringTick, atPracticeMats, ivaraReady && keshReady);
+                if (sparringTurn >= 0)
+                {
+                    var attacker = sparringTurn == 0 ? ivara.Creature : kesh.Creature;
+                    var partner = sparringTurn == 0 ? kesh.Creature : ivara.Creature;
+                    SetFacingPoint(GetPosition(partner), attacker);
+                    SetFacingPoint(GetPosition(attacker), partner);
+                    NamedAnimation.Play(attacker, AuthoredAnimation.Jab);
+                    AssignCommand(partner, () => ActionPlayAnimation(Animation.FireForgetDodgeSide));
+                }
                 var merasShift = IsOpen(minute, 8, 17);
                 var vennsShift = IsOpen(minute, 10, 18);
                 Go(mera, merasShift ? "me_stall" : "me_home");
@@ -223,15 +240,6 @@ namespace SWLOR.Game.Server.Feature
                 {
                     if (ivaraReady && ivaraDestination == "iv_dummy")
                         NamedAnimation.Play(ivara.Creature, AuthoredAnimation.Jab);
-                    if (ivaraReady && keshReady && ivaraDestination == "iv_mat" && keshDestination == "ks_mat")
-                    {
-                        var attacker = beat % 16 == 0 ? ivara.Creature : kesh.Creature;
-                        var partner = attacker == ivara.Creature ? kesh.Creature : ivara.Creature;
-                        SetFacingPoint(GetPosition(partner), attacker);
-                        SetFacingPoint(GetPosition(attacker), partner);
-                        NamedAnimation.Play(attacker, AuthoredAnimation.Jab);
-                        AssignCommand(partner, () => ActionPlayAnimation(Animation.FireForgetDodgeSide));
-                    }
                     if (taliReady && taliDestination != "ta_home")
                     {
                         var pose = taliDestination == "ta_lamp" ? Animation.LoopingGetMid : Animation.LoopingGetLow;
@@ -282,6 +290,18 @@ namespace SWLOR.Game.Server.Feature
             >= 720 and < 780 => "browse" + browse,
             _ => "iv_home"
         };
+
+        internal static int AdvanceSparring(ref int tick, bool atPracticeMats, bool bothReady)
+        {
+            if (!atPracticeMats)
+                tick = 0;
+            if (!atPracticeMats || !bothReady)
+                return -1;
+
+            var turn = tick % SparringTurnSeconds == 0 ? tick / SparringTurnSeconds : -1;
+            tick = (tick + 1) % (2 * SparringTurnSeconds);
+            return turn;
+        }
 
         internal static string GetKeshStop(int minute) => minute switch
         {

@@ -18,6 +18,8 @@ public class EshanCitadelLifeTests
     private static readonly Func<int, int, int> GetPatrolSlot = Schedule<Func<int, int, int>>("GetPatrolSlot");
     private static readonly Func<int, int, string> GetIvaraStop = Schedule<Func<int, int, string>>("GetIvaraStop");
     private static readonly Func<int, string> GetKeshStop = Schedule<Func<int, string>>("GetKeshStop");
+    private delegate int SparringTurn(ref int tick, bool atPracticeMats, bool bothReady);
+    private static readonly SparringTurn AdvanceSparring = Schedule<SparringTurn>("AdvanceSparring");
     private static readonly Func<int, string> GetKeeperStop = Schedule<Func<int, string>>("GetKeeperStop");
     private static readonly Func<int, int, int, bool> IsOpen = Schedule<Func<int, int, int, bool>>("IsOpen");
     private static readonly Func<Dictionary<uint, List<uint>>, uint, uint, uint[]> FindRoute =
@@ -77,6 +79,43 @@ public class EshanCitadelLifeTests
     [TestCase(1080, 10, 18, false)]
     public void ShopsOpenAndCloseAtTheirPostedHours(int minute, int opening, int closing, bool open) =>
         IsOpen(minute, opening, closing).Should().Be(open);
+
+    [Test]
+    public void SparringStartsOnArrivalAlternatesAndPausesWithoutLosingTheTurn()
+    {
+        var tick = 0;
+        AdvanceSparring(ref tick, false, true).Should().Be(-1);
+        AdvanceSparring(ref tick, true, true).Should().Be(0);
+        AdvanceSparring(ref tick, true, true).Should().Be(-1);
+        AdvanceSparring(ref tick, true, true).Should().Be(-1);
+        AdvanceSparring(ref tick, true, false).Should().Be(-1);
+        AdvanceSparring(ref tick, true, true).Should().Be(1);
+        AdvanceSparring(ref tick, true, true).Should().Be(-1);
+        AdvanceSparring(ref tick, true, true).Should().Be(-1);
+        AdvanceSparring(ref tick, true, true).Should().Be(0);
+        AdvanceSparring(ref tick, false, false).Should().Be(-1);
+        AdvanceSparring(ref tick, true, true).Should().Be(0);
+    }
+
+    [Test]
+    public void KeshOffersTheGardenGreetingBeforeTheCitadelFallback()
+    {
+        using var graph = Read("SWLOR.Game.Server/ConversationData/es_gc_kesh.conversation.json");
+        AssertRoutes(graph.RootElement.GetProperty("EntryPoints"));
+        AssertRoutes(graph.RootElement.GetProperty("Choices").GetProperty("return").GetProperty("Next"));
+
+        static void AssertRoutes(JsonElement routes)
+        {
+            routes[0].GetProperty("TargetNodeId").GetString().Should().Be("garden_greeting");
+            var gate = routes[0].GetProperty("Conditions")[0];
+            gate.GetProperty("Key").GetString().Should().Be("condition-local-number");
+            gate.GetProperty("Arguments").EnumerateArray().Select(arg => arg.GetString())
+                .Should().Equal("area", "es_gc_moon_garden", "=", "1");
+            gate.GetProperty("IsNegated").GetBoolean().Should().BeFalse();
+            routes[1].GetProperty("TargetNodeId").GetString().Should().Be("greeting");
+            routes[1].GetProperty("Conditions").GetArrayLength().Should().Be(0);
+        }
+    }
 
     [Test]
     public void ShortestRouteKeepsBothPassageWaypointsInOrder()
