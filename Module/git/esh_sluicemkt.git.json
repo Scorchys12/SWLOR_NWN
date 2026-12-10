@@ -9179,7 +9179,7 @@
         "Description": {
           "type": "cexolocstring",
           "value": {
-            "0": ""
+            "0": "The freight tally has been amended. A batch of Farmlands crates is marked as empty packaging."
           }
         },
         "DisarmDC": {
@@ -9229,7 +9229,7 @@
         "LocName": {
           "type": "cexolocstring",
           "value": {
-            "0": "Sluice manifest terminal"
+            "0": "Sluice Manifest Terminal"
           }
         },
         "OnClick": {
@@ -9286,7 +9286,7 @@
         },
         "OnUsed": {
           "type": "resref",
-          "value": ""
+          "value": "quest_placeable"
         },
         "OnUserDefined": {
           "type": "resref",
@@ -9298,7 +9298,7 @@
         },
         "Plot": {
           "type": "byte",
-          "value": 0
+          "value": 1
         },
         "PortraitId": {
           "type": "word",
@@ -9310,11 +9310,11 @@
         },
         "Static": {
           "type": "byte",
-          "value": 1
+          "value": 0
         },
         "Tag": {
           "type": "cexostring",
-          "value": ""
+          "value": "eu_sn_false_tally"
         },
         "TemplateResRef": {
           "type": "resref",
@@ -9350,7 +9350,7 @@
         },
         "Useable": {
           "type": "byte",
-          "value": 0
+          "value": 1
         },
         "Will": {
           "type": "byte",
@@ -9367,6 +9367,56 @@
         "Z": {
           "type": "float",
           "value": 0.0
+        },
+        "VarTable": {
+          "type": "list",
+          "value": [
+            {
+              "__struct_id": 0,
+              "Name": {
+                "type": "cexostring",
+                "value": "QUEST_ID"
+              },
+              "Type": {
+                "type": "dword",
+                "value": 3
+              },
+              "Value": {
+                "type": "cexostring",
+                "value": "eshan_false_freight_tally"
+              }
+            },
+            {
+              "__struct_id": 0,
+              "Name": {
+                "type": "cexostring",
+                "value": "QUEST_STATE"
+              },
+              "Type": {
+                "type": "dword",
+                "value": 1
+              },
+              "Value": {
+                "type": "int",
+                "value": 1
+              }
+            },
+            {
+              "__struct_id": 0,
+              "Name": {
+                "type": "cexostring",
+                "value": "QUEST_MESSAGE"
+              },
+              "Type": {
+                "type": "dword",
+                "value": 3
+              },
+              "Value": {
+                "type": "cexostring",
+                "value": "The erased line calls the shipment empty packaging. Under it, the lot number matches Corven's flour sacks and padded egg trays."
+              }
+            }
+          ]
         }
       },
       {
@@ -33837,6 +33887,67 @@
   "WaypointList": {
     "type": "list",
     "value": [
+      {
+        "__struct_id": 5,
+        "Appearance": {
+          "type": "byte",
+          "value": 1
+        },
+        "Description": {
+          "type": "cexolocstring",
+          "value": {}
+        },
+        "HasMapNote": {
+          "type": "byte",
+          "value": 0
+        },
+        "LinkedTo": {
+          "type": "cexostring",
+          "value": ""
+        },
+        "LocalizedName": {
+          "type": "cexolocstring",
+          "value": {
+            "0": "Bonded warehouse Freight Sentry"
+          }
+        },
+        "MapNote": {
+          "type": "cexolocstring",
+          "value": {}
+        },
+        "MapNoteEnabled": {
+          "type": "byte",
+          "value": 0
+        },
+        "Tag": {
+          "type": "cexostring",
+          "value": "eu_sn_sentry"
+        },
+        "TemplateResRef": {
+          "type": "resref",
+          "value": ""
+        },
+        "XOrientation": {
+          "type": "float",
+          "value": 0.0
+        },
+        "XPosition": {
+          "type": "float",
+          "value": 47.8
+        },
+        "YOrientation": {
+          "type": "float",
+          "value": -1.0
+        },
+        "YPosition": {
+          "type": "float",
+          "value": 54.8
+        },
+        "ZPosition": {
+          "type": "float",
+          "value": 0.0
+        }
+      },
       {
         "__struct_id": 5,
         "Appearance": {

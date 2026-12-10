@@ -12,7 +12,7 @@ namespace SWLOR.Game.Server.Tests.Feature;
 
 public sealed class EshanUnderwaysEncounterTests
 {
-    [TestCase("esh_sluicemkt", "eu_sn_smuggler:1,eu_sn_hauler:1,eu_sn_cache:1")]
+    [TestCase("esh_sluicemkt", "eu_sn_smuggler:1,eu_sn_hauler:1,eu_sn_cache:1,eu_sn_sentry:1")]
     [TestCase("esh_ruindescent", "eu_vd_wolf:2,eu_vd_cache:1")]
     [TestCase("esh_prismgrotto", "eu_dp_echaolm:2,eu_dp_cache:1")]
     public void EncounterUsesOnlyFixedRoomMarkers(string area, string expected)
@@ -47,6 +47,7 @@ public sealed class EshanUnderwaysEncounterTests
 
     [TestCase("eu_sn_smuggler", "esh_scrap_smug", ObjectType.Creature)]
     [TestCase("eu_sn_hauler", "fdy_hauler", ObjectType.Creature)]
+    [TestCase("eu_sn_sentry", "fdy_sentry", ObjectType.Creature)]
     [TestCase("eu_vd_wolf", "esh_veinwolf", ObjectType.Creature)]
     [TestCase("eu_dp_echaolm", "esh_echaolm", ObjectType.Creature)]
     [TestCase("eu_sn_cache", "cz220_cache", ObjectType.Placeable)]
@@ -62,6 +63,7 @@ public sealed class EshanUnderwaysEncounterTests
     }
 
     [TestCase("ESHAN_SLUICE_HAULER", "elec_flawed")]
+    [TestCase("ESHAN_SLUICE_SENTRY", "elec_flawed")]
     [TestCase("ESHAN_VEILED_SALVAGE", "emerald")]
     [TestCase("ESHAN_PRISM_SURVEY", "ref_keromber")]
     public void NewLootUsesOnlyItsIntendedMaterial(string table, string resref)

@@ -167,6 +167,19 @@ namespace SWLOR.Game.Server.Feature.SpawnDefinition
                     SetDescription(spawn, "A heavy-lift droid reprogrammed to protect freight waiting for inspection.");
                 });
 
+            _builder.Create("eu_sn_sentry", "Eshan - Freight Sentry")
+                .AddSpawn(ObjectType.Creature, "fdy_sentry")
+                .ReturnsHome()
+                .SpawnAction(spawn =>
+                {
+                    SetName(spawn, "Freight Sentry");
+                    SetDescription(spawn, "A surplus intake droid posted between bonded freight stacks. Its crate scanner has been wired to the trigger circuit.");
+                    DeleteLocalInt(spawn, "QUEST_NPC_GROUP_ID");
+                    SetLocalString(spawn, "LOOT_TABLE_1", "ESHAN_SLUICE_SENTRY,100,1");
+                    for (var slot = 2; slot <= 5; slot++)
+                        DeleteLocalString(spawn, $"LOOT_TABLE_{slot}");
+                });
+
             _builder.Create("eu_vd_wolf", "Eshan - Veiled Descent Wolves")
                 .AddSpawn(ObjectType.Creature, "esh_veinwolf")
                 .ReturnsHome();

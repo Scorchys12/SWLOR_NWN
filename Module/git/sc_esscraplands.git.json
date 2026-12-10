@@ -19601,7 +19601,7 @@
         },
         "Appearance": {
           "type": "dword",
-          "value": 31885
+          "value": 479
         },
         "AutoRemoveKey": {
           "type": "byte",
@@ -19848,30 +19848,11 @@
         },
         "Y": {
           "type": "float",
-          "value": 89.485
+          "value": 88.57
         },
         "Z": {
           "type": "float",
           "value": 10.019
-        },
-        "VisualTransform": {
-          "__struct_id": 6,
-          "type": "struct",
-          "value": {
-            "__struct_id": 6,
-            "ScaleX": {
-              "type": "float",
-              "value": 0.51
-            },
-            "ScaleY": {
-              "type": "float",
-              "value": 1.0
-            },
-            "ScaleZ": {
-              "type": "float",
-              "value": 1.126
-            }
-          }
         }
       }
     ]

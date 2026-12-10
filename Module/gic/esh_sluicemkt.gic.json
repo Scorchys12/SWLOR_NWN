@@ -1093,6 +1093,13 @@
         "__struct_id": 5,
         "Comment": {
           "type": "cexostring",
+          "value": "Fixed Freight Sentry post between the bonded rack and sealed freight stacks."
+        }
+      },
+      {
+        "__struct_id": 5,
+        "Comment": {
+          "type": "cexostring",
           "value": "To The Veiled Descent"
         }
       },
