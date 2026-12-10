@@ -63,6 +63,13 @@ namespace SWLOR.Game.Server.Feature.LootTableDefinition
                 .AddItem("elec_good", 5, 1)
                 .AddGold(100, 5);
 
+            _builder.Create("ESHAN_SLUICE_HAULER")
+                .AddItem("elec_flawed", 5);
+            _builder.Create("ESHAN_VEILED_SALVAGE")
+                .AddItem("emerald", 100);
+            _builder.Create("ESHAN_PRISM_SURVEY")
+                .AddItem("ref_keromber", 60);
+
             _builder.Create("ESHAN_GORAK_VESH_RARES")
                 .IsRare()
                 .AddItem("bp_silverpelt", 1, 1, true)
