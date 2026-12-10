@@ -37,13 +37,6 @@
           "type": "cexostring",
           "value": ""
         }
-      },
-      {
-        "__struct_id": 4,
-        "Comment": {
-          "type": "cexostring",
-          "value": ""
-        }
       }
     ]
   },
@@ -62,6 +55,13 @@
   "Placeable List": {
     "type": "list",
     "value": [
+      {
+        "__struct_id": 9,
+        "Comment": {
+          "type": "cexostring",
+          "value": "Clickable target for existing Old Quarter storefront door."
+        }
+      },
       {
         "__struct_id": 9,
         "Comment": {
@@ -8579,6 +8579,13 @@
   "WaypointList": {
     "type": "list",
     "value": [
+      {
+        "__struct_id": 5,
+        "Comment": {
+          "type": "cexostring",
+          "value": "Street return and shop automap pin."
+        }
+      },
       {
         "__struct_id": 5,
         "Comment": {

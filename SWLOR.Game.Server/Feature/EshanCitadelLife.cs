@@ -28,6 +28,21 @@ namespace SWLOR.Game.Server.Feature
             "pat_market,pat_west1", "pat_market,pat_west2"
         };
 
+        // Use the player landings and existing Old Quarter street nodes. Only the
+        // private customer stop is new; none of these are additional player routes.
+        private static readonly (string Key, string Tag)[] ClothworkStops =
+        {
+            ("ve_citadel_gate", "wp_esh_grand_in"),
+            ("ve_old_gate", "wp_esh_oq_return"),
+            ("ve_old_grove", "es_monk_path_old_grove"),
+            ("ve_old_square", "es_monk_path_008"),
+            ("ve_old_south", "es_monk_path_old_01"),
+            ("ve_old_cerin", "eoq_cerin_1"),
+            ("ve_old_shop", "cer_shop_out"),
+            ("ve_shop_entry", "cer_shop_in"),
+            ("ve_shop_counter", "cer_venn_stop")
+        };
+
         private static readonly string[] GardenLinks =
         {
             "pat_south1,pat_sw,pat_w1,pat_w2,pat_nw,pat_n1,pat_pav",
@@ -96,6 +111,25 @@ namespace SWLOR.Game.Server.Feature
                 {
                     links[route[index - 1]].Add(route[index]);
                     links[route[index]].Add(route[index - 1]);
+                }
+            }
+
+            var hasClothworkVisit = GetIsObjectValid(Area.GetAreaByResref("pw_sc_es_cerin"));
+            if (hasClothworkVisit)
+            {
+                var clothworkPoints = ClothworkStops.Select(stop => FindUnique(stop.Tag, ObjectType.Waypoint)).ToArray();
+                hasClothworkVisit = clothworkPoints.All(GetIsObjectValid);
+                if (hasClothworkVisit)
+                {
+                    var previous = points["south"];
+                    for (var index = 0; index < clothworkPoints.Length; index++)
+                    {
+                        var point = clothworkPoints[index];
+                        points.Add(ClothworkStops[index].Key, point);
+                        links.Add(point, new List<uint> { previous });
+                        links[previous].Add(point);
+                        previous = point;
+                    }
                 }
             }
 
@@ -176,7 +210,7 @@ namespace SWLOR.Game.Server.Feature
                 var merasShift = IsOpen(minute, 8, 17);
                 var vennsShift = IsOpen(minute, 10, 18);
                 Go(mera, merasShift ? "me_stall" : "me_home");
-                Go(venn, vennsShift ? "ve_stall" : "ve_home");
+                Go(venn, GetVennStop(minute, hasClothworkVisit));
 
                 if (GetIsObjectValid(mera.Creature))
                     SetLocalInt(mera.Creature, ShopOpen, merasShift && mera.IsAt(points["me_stall"]) ? 1 : 0);
@@ -263,6 +297,10 @@ namespace SWLOR.Game.Server.Feature
             >= 1110 and < 1170 => "ta_lamp",
             _ => "ta_home"
         };
+
+        internal static string GetVennStop(int minute, bool hasClothworkVisit) =>
+            IsOpen(minute, 10, 18) ? "ve_stall" :
+            hasClothworkVisit && IsOpen(minute, 7, 9) ? "ve_shop_counter" : "ve_home";
 
         internal static bool IsOpen(int minute, int fromHour, int toHour) =>
             minute >= fromHour * 60 && minute < Math.Min(toHour * 60, MinutesPerDay);
