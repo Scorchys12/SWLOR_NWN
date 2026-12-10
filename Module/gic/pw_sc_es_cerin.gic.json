@@ -201,6 +201,27 @@
           "type": "cexostring",
           "value": "Non-colliding floor insert with a 6 mm seam."
         }
+      },
+      {
+        "__struct_id": 9,
+        "Comment": {
+          "type": "cexostring",
+          "value": "Red SWTOR workroom divider, west"
+        }
+      },
+      {
+        "__struct_id": 9,
+        "Comment": {
+          "type": "cexostring",
+          "value": "Red SWTOR workroom divider, east"
+        }
+      },
+      {
+        "__struct_id": 9,
+        "Comment": {
+          "type": "cexostring",
+          "value": "Open workroom doorway with a native gap. This is not a transition."
+        }
       }
     ]
   },
