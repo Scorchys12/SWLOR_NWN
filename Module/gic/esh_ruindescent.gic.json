@@ -23,6 +23,27 @@
         "__struct_id": 9,
         "Comment": {
           "type": "cexostring",
+          "value": "Readable Listening Vault field survey and response key."
+        }
+      },
+      {
+        "__struct_id": 9,
+        "Comment": {
+          "type": "cexostring",
+          "value": "Optional resonance test: stock gong, equivalent text cue, and lore only."
+        }
+      },
+      {
+        "__struct_id": 9,
+        "Comment": {
+          "type": "cexostring",
+          "value": "Reused stone rest seats the datapad on its inset surface."
+        }
+      },
+      {
+        "__struct_id": 9,
+        "Comment": {
+          "type": "cexostring",
           "value": "Spire seam"
         }
       },
