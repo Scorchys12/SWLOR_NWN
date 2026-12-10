@@ -84,7 +84,7 @@ public class EshanCitadelLifeTests
             node => Text(node, "Tag") == $"es_mg_lamp_{side}");
         Value(lamp, "Appearance").GetInt32().Should().Be(32031);
         Value(lamp, "X").GetSingle().Should().BeApproximately(
-            Value(stop, "XPosition").GetSingle() + direction * 1.25f, 0.01f);
+            Value(stop, "XPosition").GetSingle() + direction * 0.8f, 0.01f);
         Value(lamp, "Y").GetSingle().Should().Be(Value(stop, "YPosition").GetSingle());
         Value(lamp, "Z").GetSingle().Should().Be(Value(stop, "ZPosition").GetSingle());
         Value(stop, "XOrientation").GetSingle().Should().Be(direction);
