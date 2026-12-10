@@ -21,7 +21,7 @@
       "JournalQuest": "",
       "Text": [
         {
-          "Text": "Captain Ala Vaal, Citadel Watch. You're welcome in the forecourt. Please keep the center clear; the hall uses it for processions.",
+          "Text": "You're welcome in the forecourt. Just keep to the sides, please. We need the middle clear for processions.",
           "Style": 0,
           "Color": null
         }
@@ -51,7 +51,7 @@
       "JournalQuest": "",
       "Text": [
         {
-          "Text": "The Echani Command posts us here to watch the hall and the road to Moon Garden. My watch serves the people using both.",
+          "Text": "It is. I'm Captain Ala Vaal. The Echani Command has my watch looking after the hall and the road to Moon Garden.",
           "Style": 0,
           "Color": null
         }
@@ -73,7 +73,7 @@
     "topic": {
       "Id": "topic",
       "Text": {
-        "Text": "Who do you serve?",
+        "Text": "Is this your usual post?",
         "Style": 4,
         "Color": null
       },
@@ -96,7 +96,7 @@
     "farewell": {
       "Id": "farewell",
       "Text": {
-        "Text": "Goodbye.",
+        "Text": "I'll keep to the side.",
         "Style": 4,
         "Color": null
       },
@@ -114,7 +114,7 @@
     "return": {
       "Id": "return",
       "Text": {
-        "Text": "Can I ask something else?",
+        "Text": "[Back]",
         "Style": 4,
         "Color": null
       },

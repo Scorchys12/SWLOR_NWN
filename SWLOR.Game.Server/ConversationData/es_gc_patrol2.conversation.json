@@ -21,7 +21,7 @@
       "JournalQuest": "",
       "Text": [
         {
-          "Text": "Mind your footing where the snow meets the stone.",
+          "Text": "Watch that stretch where the snow meets the stone. It gets slick there.",
           "Style": 0,
           "Color": null
         }
@@ -51,7 +51,7 @@
       "JournalQuest": "",
       "Text": [
         {
-          "Text": "Early morning, noon, late afternoon, and after most of the market has gone home. The late walk is my favorite. The pavilion lamps are already lit.",
+          "Text": "Early morning, noon, late afternoon, and once more after the market quiets down. That last round's my favorite. The lamps are on by the time I reach the pavilion.",
           "Style": 0,
           "Color": null
         }
@@ -73,7 +73,7 @@
     "topic": {
       "Id": "topic",
       "Text": {
-        "Text": "When do you make your rounds?",
+        "Text": "When do you come through here?",
         "Style": 4,
         "Color": null
       },
@@ -96,7 +96,7 @@
     "farewell": {
       "Id": "farewell",
       "Text": {
-        "Text": "Goodbye.",
+        "Text": "Thanks for the warning.",
         "Style": 4,
         "Color": null
       },
@@ -114,7 +114,7 @@
     "return": {
       "Id": "return",
       "Text": {
-        "Text": "Can I ask something else?",
+        "Text": "[Back]",
         "Style": 4,
         "Color": null
       },

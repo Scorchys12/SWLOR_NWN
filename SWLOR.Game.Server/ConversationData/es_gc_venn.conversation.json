@@ -21,7 +21,7 @@
       "JournalQuest": "",
       "Text": [
         {
-          "Text": "Venn Aral. If you train at the mats, tell me what's wearing out first: your cuffs or your patience.",
+          "Text": "Been putting in hours on the mats? Tell me what wore out first, your cuffs or your patience.",
           "Style": 0,
           "Color": null
         }
@@ -66,7 +66,7 @@
       "JournalQuest": "",
       "Text": [
         {
-          "Text": "Cerin Tal of Old Quarter helps with my repairs and wraps. Ask him to fit a sleeve and he'll make you prove you can reach past your own shoulder.",
+          "Text": "Cerin Tal in Old Quarter helps me with repairs and wraps. If he fits you for a sleeve, he'll have you reach past your shoulder before he lets you walk out in it.",
           "Style": 0,
           "Color": null
         }
@@ -88,7 +88,7 @@
     "topic": {
       "Id": "topic",
       "Text": {
-        "Text": "Who does the stitching?",
+        "Text": "Who does your repairs?",
         "Style": 4,
         "Color": null
       },
@@ -111,7 +111,7 @@
     "farewell": {
       "Id": "farewell",
       "Text": {
-        "Text": "Goodbye.",
+        "Text": "I'll keep that in mind.",
         "Style": 4,
         "Color": null
       },
@@ -129,7 +129,7 @@
     "return": {
       "Id": "return",
       "Text": {
-        "Text": "Can I ask something else?",
+        "Text": "[Back]",
         "Style": 4,
         "Color": null
       },
@@ -152,7 +152,7 @@
     "shop": {
       "Id": "shop",
       "Text": {
-        "Text": "Let me see what you have.",
+        "Text": "What have you got in stock?",
         "Style": 4,
         "Color": null
       },

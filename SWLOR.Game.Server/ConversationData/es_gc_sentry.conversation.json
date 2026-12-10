@@ -21,7 +21,7 @@
       "JournalQuest": "",
       "Text": [
         {
-          "Text": "The Grand Hall is ahead. For practice, take the road east from the civic square.",
+          "Text": "Looking for the Grand Hall? Straight ahead. If you're here to train, take the east road from the square.",
           "Style": 0,
           "Color": null
         }
@@ -51,7 +51,7 @@
       "JournalQuest": "",
       "Text": [
         {
-          "Text": "Some do when their watch is over. The mats are for the whole district, not just for those of us on duty.",
+          "Text": "Some of us do, once we're off watch. You don't have to wear a uniform to use the mats. They're for the whole district.",
           "Style": 0,
           "Color": null
         }
@@ -73,7 +73,7 @@
     "topic": {
       "Id": "topic",
       "Text": {
-        "Text": "Do the guards train there?",
+        "Text": "Do the guards train there too?",
         "Style": 4,
         "Color": null
       },
@@ -96,7 +96,7 @@
     "farewell": {
       "Id": "farewell",
       "Text": {
-        "Text": "Goodbye.",
+        "Text": "Thanks for the directions.",
         "Style": 4,
         "Color": null
       },
@@ -114,7 +114,7 @@
     "return": {
       "Id": "return",
       "Text": {
-        "Text": "Can I ask something else?",
+        "Text": "[Back]",
         "Style": 4,
         "Color": null
       },

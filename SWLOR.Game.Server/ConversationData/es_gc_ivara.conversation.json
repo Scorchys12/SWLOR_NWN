@@ -21,7 +21,7 @@
       "JournalQuest": "",
       "Text": [
         {
-          "Text": "Sorry, I was counting my steps. I always rush the turn when someone is watching.",
+          "Text": "Oh, sorry. I was counting my steps. I always rush that turn when someone's watching.",
           "Style": 0,
           "Color": null
         }
@@ -51,7 +51,7 @@
       "JournalQuest": "",
       "Text": [
         {
-          "Text": "Toren Senn taught us to pause at the turn and see what our partner does with the silence. It's harder than the strike.",
+          "Text": "Toren Senn taught me to pause on the turn. Watch your partner for a beat and see what they do. Sounds easy until you're the one standing still.",
           "Style": 0,
           "Color": null
         }
@@ -73,7 +73,7 @@
     "topic": {
       "Id": "topic",
       "Text": {
-        "Text": "What are you practicing?",
+        "Text": "What's tricky about the turn?",
         "Style": 4,
         "Color": null
       },
@@ -96,7 +96,7 @@
     "farewell": {
       "Id": "farewell",
       "Text": {
-        "Text": "Goodbye.",
+        "Text": "I'll let you get back to it.",
         "Style": 4,
         "Color": null
       },
@@ -114,7 +114,7 @@
     "return": {
       "Id": "return",
       "Text": {
-        "Text": "Can I ask something else?",
+        "Text": "[Back]",
         "Style": 4,
         "Color": null
       },

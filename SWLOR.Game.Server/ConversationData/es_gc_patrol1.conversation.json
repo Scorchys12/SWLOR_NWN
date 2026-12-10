@@ -21,7 +21,7 @@
       "JournalQuest": "",
       "Text": [
         {
-          "Text": "I check the path from the market to the garden. If you find ice on an open path, let our watch know.",
+          "Text": "Just checking the path between the market and the garden. If you hit an icy patch, would you let the watch know?",
           "Style": 0,
           "Color": null
         }
@@ -51,7 +51,7 @@
       "JournalQuest": "",
       "Text": [
         {
-          "Text": "No. We keep to the promenades unless someone calls for help. You should get a little peace inside those hedges.",
+          "Text": "Only if someone calls for help. We keep to the promenades otherwise. People go into the maze for a bit of quiet.",
           "Style": 0,
           "Color": null
         }
@@ -73,7 +73,7 @@
     "topic": {
       "Id": "topic",
       "Text": {
-        "Text": "Do you patrol the maze?",
+        "Text": "Do you go through the maze too?",
         "Style": 4,
         "Color": null
       },
@@ -96,7 +96,7 @@
     "farewell": {
       "Id": "farewell",
       "Text": {
-        "Text": "Goodbye.",
+        "Text": "I'll keep an eye out for ice.",
         "Style": 4,
         "Color": null
       },
@@ -114,7 +114,7 @@
     "return": {
       "Id": "return",
       "Text": {
-        "Text": "Can I ask something else?",
+        "Text": "[Back]",
         "Style": 4,
         "Color": null
       },

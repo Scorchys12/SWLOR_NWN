@@ -21,7 +21,7 @@
       "JournalQuest": "",
       "Text": [
         {
-          "Text": "Mera Sol. A hot bowl can make the walk back through Old Quarter feel a little shorter.",
+          "Text": "Something hot for the road? It gets cold on the walk back through Old Quarter.",
           "Style": 0,
           "Color": null
         }
@@ -66,7 +66,7 @@
       "JournalQuest": "",
       "Text": [
         {
-          "Text": "I'm under the covered stalls from eight until five. Come early if you like the sound of a market waking up.",
+          "Text": "You'll find me under the covered stalls from eight till five. I like the first hour best, before it gets too loud to hear the other stallholders setting up.",
           "Style": 0,
           "Color": null
         }
@@ -88,7 +88,7 @@
     "topic": {
       "Id": "topic",
       "Text": {
-        "Text": "When are you at the market?",
+        "Text": "When can I catch you at the stalls?",
         "Style": 4,
         "Color": null
       },
@@ -111,7 +111,7 @@
     "farewell": {
       "Id": "farewell",
       "Text": {
-        "Text": "Goodbye.",
+        "Text": "Maybe next time.",
         "Style": 4,
         "Color": null
       },
@@ -129,7 +129,7 @@
     "return": {
       "Id": "return",
       "Text": {
-        "Text": "Can I ask something else?",
+        "Text": "[Back]",
         "Style": 4,
         "Color": null
       },
@@ -152,7 +152,7 @@
     "shop": {
       "Id": "shop",
       "Text": {
-        "Text": "Let me see what you have.",
+        "Text": "What have you got today?",
         "Style": 4,
         "Color": null
       },

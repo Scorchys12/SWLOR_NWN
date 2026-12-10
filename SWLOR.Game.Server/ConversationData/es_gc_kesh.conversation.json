@@ -21,7 +21,7 @@
       "JournalQuest": "",
       "Text": [
         {
-          "Text": "You can have the east dummy if you want. Ivara and I use the mats when we practice together.",
+          "Text": "Need a dummy? The one on the east side's free. Ivara and I use the mats when we work together.",
           "Style": 0,
           "Color": null
         }
@@ -51,7 +51,7 @@
       "JournalQuest": "",
       "Text": [
         {
-          "Text": "We bow, then decide who goes first. If you can't tell when your partner is ready, the lesson has already started.",
+          "Text": "We bow first. Then one of us leads. I used to watch her hands, but I get a better read from the way she shifts her weight.",
           "Style": 0,
           "Color": null
         }
@@ -73,7 +73,7 @@
     "topic": {
       "Id": "topic",
       "Text": {
-        "Text": "How do you start a bout?",
+        "Text": "How do you two start a bout?",
         "Style": 4,
         "Color": null
       },
@@ -96,7 +96,7 @@
     "farewell": {
       "Id": "farewell",
       "Text": {
-        "Text": "Goodbye.",
+        "Text": "Thanks. I'll leave you to it.",
         "Style": 4,
         "Color": null
       },
@@ -114,7 +114,7 @@
     "return": {
       "Id": "return",
       "Text": {
-        "Text": "Can I ask something else?",
+        "Text": "[Back]",
         "Style": 4,
         "Color": null
       },
