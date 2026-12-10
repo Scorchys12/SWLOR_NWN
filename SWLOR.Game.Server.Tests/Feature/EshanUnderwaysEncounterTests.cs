@@ -4,13 +4,15 @@ using Newtonsoft.Json.Linq;
 using NUnit.Framework;
 using SWLOR.Game.Server.Feature.LootTableDefinition;
 using SWLOR.Game.Server.Feature.SpawnDefinition;
+using SWLOR.Game.Server.Service.ScavengeService;
+using SWLOR.Game.Server.Tests.Service;
 using SWLOR.NWN.API.NWScript.Enum;
 
 namespace SWLOR.Game.Server.Tests.Feature;
 
 public sealed class EshanUnderwaysEncounterTests
 {
-    [TestCase("esh_sluicemkt", "eu_sn_smuggler:1,eu_sn_hauler:1")]
+    [TestCase("esh_sluicemkt", "eu_sn_smuggler:1,eu_sn_hauler:1,eu_sn_cache:1")]
     [TestCase("esh_ruindescent", "eu_vd_wolf:2,eu_vd_cache:1")]
     [TestCase("esh_prismgrotto", "eu_dp_echaolm:2,eu_dp_cache:1")]
     public void EncounterUsesOnlyFixedRoomMarkers(string area, string expected)
@@ -47,6 +49,7 @@ public sealed class EshanUnderwaysEncounterTests
     [TestCase("eu_sn_hauler", "fdy_hauler", ObjectType.Creature)]
     [TestCase("eu_vd_wolf", "esh_veinwolf", ObjectType.Creature)]
     [TestCase("eu_dp_echaolm", "esh_echaolm", ObjectType.Creature)]
+    [TestCase("eu_sn_cache", "cz220_cache", ObjectType.Placeable)]
     [TestCase("eu_vd_cache", "cz220_cache", ObjectType.Placeable)]
     [TestCase("eu_dp_cache", "cz220_cache", ObjectType.Placeable)]
     public void EachMarkerHasOneStockBlueprint(string table, string resref, ObjectType type)
@@ -67,6 +70,23 @@ public sealed class EshanUnderwaysEncounterTests
         item.Resref.Should().Be(resref);
         item.MaxQuantity.Should().Be(1);
         item.IsRare.Should().BeFalse();
+    }
+
+    [Test]
+    public void SluiceRationCache_UsesStockCookingIngredients()
+    {
+        var table = new EshanLootTableDefinition().BuildLootTables()["ESHAN_SLUICE_FARMLANDS"];
+        table.Select(item => (item.Resref, item.MaxQuantity, item.IsRare))
+            .Should().BeEquivalentTo(new[] { ("bread_flour", 1, false), ("esh_egg", 3, false) });
+        ScavengeLoot.Roll(table, 0, 0, false, new ScriptedMinigameRandom(0, 1))
+            .Should().Be(new ScavengeFind("bread_flour", 1, false));
+        ScavengeLoot.Roll(table, 0, 0, false, new ScriptedMinigameRandom(99, 3))
+            .Should().Be(new ScavengeFind("esh_egg", 3, false));
+        foreach (var item in table)
+            File.Exists(Path.Combine(Root(), $"Module/uti/{item.Resref}.uti.json")).Should().BeTrue();
+
+        var eggs = Read("Module/uti/esh_egg.uti.json");
+        eggs["DescIdentified"]!["value"]!["0"]!.Value<string>()!.Should().Contain("Farmlands");
     }
 
     private static string Root()

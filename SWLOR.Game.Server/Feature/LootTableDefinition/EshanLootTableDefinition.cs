@@ -65,6 +65,9 @@ namespace SWLOR.Game.Server.Feature.LootTableDefinition
 
             _builder.Create("ESHAN_SLUICE_HAULER")
                 .AddItem("elec_flawed", 5);
+            _builder.Create("ESHAN_SLUICE_FARMLANDS")
+                .AddItem("bread_flour", 50)
+                .AddItem("esh_egg", 50, 3);
             _builder.Create("ESHAN_VEILED_SALVAGE")
                 .AddItem("emerald", 100);
             _builder.Create("ESHAN_PRISM_SURVEY")

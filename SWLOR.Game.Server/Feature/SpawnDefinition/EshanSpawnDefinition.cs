@@ -175,11 +175,14 @@ namespace SWLOR.Game.Server.Feature.SpawnDefinition
                 .AddSpawn(ObjectType.Creature, "esh_echaolm")
                 .ReturnsHome();
 
+            AddUnderwayCache("eu_sn_cache", "eu_sn_rations", "Stolen Farmlands Supplies", "ESHAN_SLUICE_FARMLANDS",
+                "A broken seal bears the Eshan Farmlands freight mark. Flour sacks and padded egg trays are hidden beneath a false cargo tally.");
             AddUnderwayCache("eu_vd_cache", "eu_vd_salvage", "Veiled Descent Salvage Cache", "ESHAN_VEILED_SALVAGE");
             AddUnderwayCache("eu_dp_cache", "eu_dp_survey", "Drowned Prism Survey Cache", "ESHAN_PRISM_SURVEY");
         }
 
-        private void AddUnderwayCache(string waypointTag, string tag, string name, string lootTable)
+        private void AddUnderwayCache(string waypointTag, string tag, string name, string lootTable,
+            string description = "An old salvage case. Its contents can be recovered by searching it.")
         {
             _builder.Create(waypointTag, name)
                 .ResourceDespawnDelay(120)
@@ -188,7 +191,7 @@ namespace SWLOR.Game.Server.Feature.SpawnDefinition
                 {
                     SetName(spawn, name);
                     SetTag(spawn, tag);
-                    SetDescription(spawn, "An old salvage case. Its contents can be recovered by searching it.");
+                    SetDescription(spawn, description);
                     SetLocalString(spawn, "SCAVENGE_POINT_LOOT_TABLE_NAME", lootTable);
                 });
         }
