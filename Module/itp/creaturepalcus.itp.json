@@ -11517,6 +11517,82 @@
                       "type": "resref",
                       "value": "sgm_clinic_droid"
                     }
+                  },
+                  {
+                    "__struct_id": 0,
+                    "CR": {
+                      "type": "float",
+                      "value": 0.5
+                    },
+                    "FACTION": {
+                      "type": "cexostring",
+                      "value": "Commoner"
+                    },
+                    "NAME": {
+                      "type": "cexostring",
+                      "value": "Rellan Voss"
+                    },
+                    "RESREF": {
+                      "type": "resref",
+                      "value": "es_eb_rellan"
+                    }
+                  },
+                  {
+                    "__struct_id": 0,
+                    "CR": {
+                      "type": "float",
+                      "value": 0.5
+                    },
+                    "FACTION": {
+                      "type": "cexostring",
+                      "value": "Commoner"
+                    },
+                    "NAME": {
+                      "type": "cexostring",
+                      "value": "Sena Veyr"
+                    },
+                    "RESREF": {
+                      "type": "resref",
+                      "value": "es_eb_sena"
+                    }
+                  },
+                  {
+                    "__struct_id": 0,
+                    "CR": {
+                      "type": "float",
+                      "value": 0.5
+                    },
+                    "FACTION": {
+                      "type": "cexostring",
+                      "value": "Commoner"
+                    },
+                    "NAME": {
+                      "type": "cexostring",
+                      "value": "Tovin Veyr"
+                    },
+                    "RESREF": {
+                      "type": "resref",
+                      "value": "es_eb_tovin"
+                    }
+                  },
+                  {
+                    "__struct_id": 0,
+                    "CR": {
+                      "type": "float",
+                      "value": 0.5
+                    },
+                    "FACTION": {
+                      "type": "cexostring",
+                      "value": "Commoner"
+                    },
+                    "NAME": {
+                      "type": "cexostring",
+                      "value": "Tessa Rial"
+                    },
+                    "RESREF": {
+                      "type": "resref",
+                      "value": "es_frost_tessa"
+                    }
                   }
                 ]
               },

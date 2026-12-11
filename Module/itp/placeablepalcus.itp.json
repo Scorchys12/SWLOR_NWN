@@ -9582,6 +9582,28 @@
                       "type": "resref",
                       "value": "_mdrn_pl_signw16"
                     }
+                  },
+                  {
+                    "__struct_id": 0,
+                    "NAME": {
+                      "type": "cexostring",
+                      "value": "Old North Road Waystone"
+                    },
+                    "RESREF": {
+                      "type": "resref",
+                      "value": "es_eb_waystone"
+                    }
+                  },
+                  {
+                    "__struct_id": 0,
+                    "NAME": {
+                      "type": "cexostring",
+                      "value": "The Frostroot Kettle"
+                    },
+                    "RESREF": {
+                      "type": "resref",
+                      "value": "es_frost_sign"
+                    }
                   }
                 ]
               },

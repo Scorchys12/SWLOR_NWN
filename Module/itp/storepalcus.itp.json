@@ -418,6 +418,17 @@
                 "type": "resref",
                 "value": "hc_vesa_shop"
               }
+            },
+            {
+              "__struct_id": 0,
+              "NAME": {
+                "type": "cexostring",
+                "value": "The Frostroot Kettle"
+              },
+              "RESREF": {
+                "type": "resref",
+                "value": "es_frost_shop"
+              }
             }
           ]
         },

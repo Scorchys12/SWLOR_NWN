@@ -77896,6 +77896,17 @@
                       "type": "resref",
                       "value": "night_zunathonth"
                     }
+                  },
+                  {
+                    "__struct_id": 0,
+                    "NAME": {
+                      "type": "cexostring",
+                      "value": "Frostroot Tea"
+                    },
+                    "RESREF": {
+                      "type": "resref",
+                      "value": "es_frost_tea"
+                    }
                   }
                 ]
               },
