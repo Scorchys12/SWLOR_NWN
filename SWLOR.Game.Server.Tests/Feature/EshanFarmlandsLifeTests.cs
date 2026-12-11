@@ -1,4 +1,5 @@
 using System.Reflection;
+using NpcAI = SWLOR.Game.Server.Service.AI;
 using System.Text;
 using System.Text.Json;
 using FluentAssertions;
@@ -34,6 +35,16 @@ public class EshanFarmlandsLifeTests
         var runtime = Value(git.RootElement, "WaypointList").EnumerateArray().ToArray();
         var editor = Value(gic.RootElement, "WaypointList").EnumerateArray().ToArray();
         editor.Length.Should().Be(runtime.Length);
+        foreach (var stop in runtime.Where(p => Text(p, "Tag").StartsWith("es_if_") &&
+                                                !Text(p, "Tag").EndsWith("_home")))
+        {
+            var tag = Text(stop, "Tag");
+            var homeTag = tag[..tag.IndexOf('_', "es_if_".Length)] + "_home";
+            var home = runtime.Single(p => Text(p, "Tag") == homeTag);
+            var dx = Number(stop, "XPosition") - Number(home, "XPosition");
+            var dy = Number(stop, "YPosition") - Number(home, "YPosition");
+            Math.Sqrt(dx * dx + dy * dy).Should().BeLessThan(NpcAI.ReturnHomeRadius);
+        }
 
         var marie = creatures.Single(c => Value(c, "FirstName").GetProperty("0").GetString() == "Marie");
         Text(marie, "Tag").Should().Be("Nerf");
@@ -58,8 +69,8 @@ public class EshanFarmlandsLifeTests
                 }
                 else
                 {
-                    Number(point, "XPosition").Should().BeInRange(91, 94);
-                    Number(point, "YPosition").Should().BeInRange(130, 134);
+                    Number(point, "XPosition").Should().BeInRange(90, 94);
+                    Number(point, "YPosition").Should().BeInRange(128, 134);
                 }
             }
         }

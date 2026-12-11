@@ -267050,19 +267050,19 @@
         },
         "XOrientation": {
           "type": "float",
-          "value": 0.0
+          "value": 0.7071068
         },
         "XPosition": {
           "type": "float",
-          "value": 91.55
+          "value": 90.2
         },
         "YOrientation": {
           "type": "float",
-          "value": 1.0
+          "value": 0.7071068
         },
         "YPosition": {
           "type": "float",
-          "value": 133.35
+          "value": 128.2
         },
         "ZPosition": {
           "type": "float",
@@ -267355,19 +267355,19 @@
         },
         "XOrientation": {
           "type": "float",
-          "value": 0.0
+          "value": -1.0
         },
         "XPosition": {
           "type": "float",
-          "value": 101.2
+          "value": 96.48
         },
         "YOrientation": {
           "type": "float",
-          "value": 1.0
+          "value": 0.0
         },
         "YPosition": {
           "type": "float",
-          "value": 125.78
+          "value": 125.7
         },
         "ZPosition": {
           "type": "float",
@@ -267416,19 +267416,19 @@
         },
         "XOrientation": {
           "type": "float",
-          "value": 0.0
+          "value": -1.0
         },
         "XPosition": {
           "type": "float",
-          "value": 104.5
+          "value": 95.7
         },
         "YOrientation": {
           "type": "float",
-          "value": 1.0
+          "value": 0.0
         },
         "YPosition": {
           "type": "float",
-          "value": 134.72
+          "value": 128.1
         },
         "ZPosition": {
           "type": "float",

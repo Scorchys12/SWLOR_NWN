@@ -113,7 +113,7 @@ namespace SWLOR.Game.Server.Feature
                     if (!GetIsObjectValid(nerf))
                         break;
                     if (GetArea(nerf) != area || GetName(nerf) != "Marie" ||
-                        GetDistanceBetween(npc, nerf) > 7f || GetIsDead(nerf))
+                        GetDistanceBetween(npc, nerf) > 9f || GetIsDead(nerf))
                         continue;
                     SetFacingPoint(GetPosition(nerf), npc);
                     break;
