@@ -150,4 +150,3 @@ namespace SWLOR.Game.Server.Feature
             AssignCommand(actor, () => ActionPlayAnimation(animation, 1f, 2f));
     }
 }
-
