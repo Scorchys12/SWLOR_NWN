@@ -17,9 +17,9 @@ namespace SWLOR.Game.Server.Feature.QuestDefinition
         {
             _builder.Create("eshan_false_freight_tally", "A False Freight Tally")
                 .AddState()
-                .SetStateJournalText("Corven in the Eshan Farmlands lost a shipment of flour and farm eggs. Enter Sluice Nine from the Scraplands and compare his lot number with the Sluice Manifest Terminal north of the bonded warehouse. The droid in the warehouse is not your objective.")
+                .SetStateJournalText("Corven Tal's shipment of flour and farm eggs went missing. Take the door in the Scraplands to Sluice Nine Exchange. Check his lot number against the Sluice Manifest Terminal north of the bonded warehouse. You don't have to fight the sentry.")
                 .AddState()
-                .SetStateJournalText("The manifest calls Corven's shipment empty packaging, but its erased lot number matches the flour sacks and padded egg trays. Return to Corven in the Eshan Farmlands with what you found.")
+                .SetStateJournalText("The manifest lists Corven's shipment as empty packaging, but the erased lot number matches his flour sacks and padded egg trays. Take that finding back to Corven Tal in the Farmlands.")
                 .AddXPReward(600)
                 .AddGoldReward(400);
         }
