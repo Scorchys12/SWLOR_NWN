@@ -1707,6 +1707,27 @@
         "__struct_id": 5,
         "Comment": {
           "type": "cexostring",
+          "value": "Side Chamber Wolf"
+        }
+      },
+      {
+        "__struct_id": 5,
+        "Comment": {
+          "type": "cexostring",
+          "value": "Side Chamber Wolf"
+        }
+      },
+      {
+        "__struct_id": 5,
+        "Comment": {
+          "type": "cexostring",
+          "value": "Side Chamber Salvage Cache"
+        }
+      },
+      {
+        "__struct_id": 5,
+        "Comment": {
+          "type": "cexostring",
           "value": "To The Shattervein"
         }
       },

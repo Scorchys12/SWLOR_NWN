@@ -1601,6 +1601,27 @@
         "__struct_id": 5,
         "Comment": {
           "type": "cexostring",
+          "value": "Dry Shelf Echaolm"
+        }
+      },
+      {
+        "__struct_id": 5,
+        "Comment": {
+          "type": "cexostring",
+          "value": "Dry Shelf Echaolm"
+        }
+      },
+      {
+        "__struct_id": 5,
+        "Comment": {
+          "type": "cexostring",
+          "value": "Dry Shelf Survey Cache"
+        }
+      },
+      {
+        "__struct_id": 5,
+        "Comment": {
+          "type": "cexostring",
           "value": "To The Veiled Descent"
         }
       },

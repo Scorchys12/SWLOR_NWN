@@ -4297,7 +4297,14 @@
         "__struct_id": 5,
         "Comment": {
           "type": "cexostring",
-          "value": "Citadel schedule waypoint: ta lamp."
+          "value": "Citadel schedule waypoint: ta lamp east."
+        }
+      },
+      {
+        "__struct_id": 5,
+        "Comment": {
+          "type": "cexostring",
+          "value": "Citadel schedule waypoint: ta lamp west."
         }
       },
       {

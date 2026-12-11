@@ -1100,6 +1100,27 @@
         "__struct_id": 5,
         "Comment": {
           "type": "cexostring",
+          "value": "Stolen Farmlands Supplies Cache"
+        }
+      },
+      {
+        "__struct_id": 5,
+        "Comment": {
+          "type": "cexostring",
+          "value": "Inspection Hold Smuggler"
+        }
+      },
+      {
+        "__struct_id": 5,
+        "Comment": {
+          "type": "cexostring",
+          "value": "Inspection Hold Hauler"
+        }
+      },
+      {
+        "__struct_id": 5,
+        "Comment": {
+          "type": "cexostring",
           "value": "To The Veiled Descent"
         }
       },
