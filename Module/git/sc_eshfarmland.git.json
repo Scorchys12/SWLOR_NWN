@@ -76597,7 +76597,7 @@
         },
         "Bearing": {
           "type": "float",
-          "value": -1.668970942497253
+          "value": 0.0
         },
         "BodyBag": {
           "type": "byte",
@@ -76797,11 +76797,11 @@
         },
         "X": {
           "type": "float",
-          "value": 86.10176086425781
+          "value": 84.16
         },
         "Y": {
           "type": "float",
-          "value": 126.4303817749023
+          "value": 124.95
         },
         "Z": {
           "type": "float",
@@ -266993,7 +266993,7 @@
         },
         "XPosition": {
           "type": "float",
-          "value": 87.75
+          "value": 84.35
         },
         "YOrientation": {
           "type": "float",
@@ -267001,7 +267001,7 @@
         },
         "YPosition": {
           "type": "float",
-          "value": 129.95
+          "value": 127.05
         },
         "ZPosition": {
           "type": "float",
@@ -267176,7 +267176,7 @@
         },
         "XPosition": {
           "type": "float",
-          "value": 87.65
+          "value": 84.65
         },
         "YOrientation": {
           "type": "float",
@@ -267184,7 +267184,7 @@
         },
         "YPosition": {
           "type": "float",
-          "value": 126.7
+          "value": 127.75
         },
         "ZPosition": {
           "type": "float",

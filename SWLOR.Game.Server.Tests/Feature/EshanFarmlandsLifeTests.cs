@@ -64,8 +64,8 @@ public class EshanFarmlandsLifeTests
                 }
                 else if (stop == "pen")
                 {
-                    Number(point, "XPosition").Should().BeInRange(87.5, 88);
-                    Number(point, "YPosition").Should().BeInRange(125.5, 130);
+                    Number(point, "XPosition").Should().BeInRange(84, 85);
+                    Number(point, "YPosition").Should().BeInRange(126.5, 128);
                 }
                 else
                 {
@@ -94,6 +94,33 @@ public class EshanFarmlandsLifeTests
                 Text(editor[Array.IndexOf(runtime, point)], "Comment").Should().EndWith(" - " + row);
             }
         }
+    }
+
+    [Test]
+    public void NerfPenHasAnOpenAisleBetweenTheEastFenceEnds()
+    {
+        using var git = Read("git");
+        const double panelHalfLength = 2.25; // ASWTOR_034 stock collision mesh.
+        var fences = Value(git.RootElement, "Placeable List").EnumerateArray()
+            .Where(p => Number(p, "Appearance") == 31934 && Number(p, "X") is > 83 and < 87 &&
+                        Number(p, "Y") is > 122 and < 132)
+            .ToArray();
+        var eastEdge = fences.Where(p => Math.Abs(Number(p, "Bearing")) > 1.5)
+            .OrderBy(p => Number(p, "Y"))
+            .ToArray();
+        eastEdge.Should().HaveCount(2);
+        var southEnd = Number(eastEdge[0], "Y") + panelHalfLength;
+        var northEnd = Number(eastEdge[1], "Y") - panelHalfLength;
+        (northEnd - southEnd).Should().BeGreaterThan(3);
+
+        var returnPanel = fences.Single(p => Math.Abs(Number(p, "Bearing")) < 0.01);
+        (Number(returnPanel, "X") + panelHalfLength).Should().BeApproximately(Number(eastEdge[0], "X"), 0.05);
+        Number(returnPanel, "Y").Should().BeLessThan(southEnd);
+        var stops = Value(git.RootElement, "WaypointList").EnumerateArray()
+            .Where(p => Text(p, "Tag") is "es_if_mara_pen" or "es_if_lumi_pen").ToArray();
+        stops.Should().HaveCount(2);
+        foreach (var stop in stops)
+            Number(stop, "YPosition").Should().BeInRange(southEnd + 0.4, northEnd - 0.4);
     }
 
     private static JsonElement Value(JsonElement e, string key) => e.GetProperty(key).GetProperty("value");
