@@ -1514,14 +1514,49 @@
         "__struct_id": 9,
         "Comment": {
           "type": "cexostring",
-          "value": "Ferry shelter rear abutment"
+          "value": "Ferry shelter side housing"
         }
       },
       {
         "__struct_id": 9,
         "Comment": {
           "type": "cexostring",
-          "value": "Ferry shelter rear abutment"
+          "value": "Ferry shelter side housing"
+        }
+      },
+      {
+        "__struct_id": 9,
+        "Comment": {
+          "type": "cexostring",
+          "value": "Ferry shelter rear housing"
+        }
+      },
+      {
+        "__struct_id": 9,
+        "Comment": {
+          "type": "cexostring",
+          "value": "Ferry landing durasteel apron"
+        }
+      },
+      {
+        "__struct_id": 9,
+        "Comment": {
+          "type": "cexostring",
+          "value": "Ferry landing edge rail"
+        }
+      },
+      {
+        "__struct_id": 9,
+        "Comment": {
+          "type": "cexostring",
+          "value": "Ferry landing edge rail"
+        }
+      },
+      {
+        "__struct_id": 9,
+        "Comment": {
+          "type": "cexostring",
+          "value": "Offloaded ferry freight pallet"
         }
       }
     ]
