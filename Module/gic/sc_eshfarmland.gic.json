@@ -7923,6 +7923,27 @@
           "type": "cexostring",
           "value": "Eastbank stockyard lamp"
         }
+      },
+      {
+        "__struct_id": 9,
+        "Comment": {
+          "type": "cexostring",
+          "value": "Stock SWTOR door below the existing blue awning"
+        }
+      },
+      {
+        "__struct_id": 9,
+        "Comment": {
+          "type": "cexostring",
+          "value": "Invisible use point on the Veyr House front door"
+        }
+      },
+      {
+        "__struct_id": 9,
+        "Comment": {
+          "type": "cexostring",
+          "value": "The Old North Road quest waystone, beside the eastern vines"
+        }
       }
     ]
   },
@@ -8262,6 +8283,55 @@
         "Comment": {
           "type": "cexostring",
           "value": "Eastbank Stockyard - stockyard lamp"
+        }
+      },
+      {
+        "__struct_id": 5,
+        "Comment": {
+          "type": "cexostring",
+          "value": "Veyr House street landing"
+        }
+      },
+      {
+        "__struct_id": 5,
+        "Comment": {
+          "type": "cexostring",
+          "value": "Sena outside the front door"
+        }
+      },
+      {
+        "__struct_id": 5,
+        "Comment": {
+          "type": "cexostring",
+          "value": "Tovin outside the front door"
+        }
+      },
+      {
+        "__struct_id": 5,
+        "Comment": {
+          "type": "cexostring",
+          "value": "Sena at the south dummy"
+        }
+      },
+      {
+        "__struct_id": 5,
+        "Comment": {
+          "type": "cexostring",
+          "value": "Tovin at the north dummy"
+        }
+      },
+      {
+        "__struct_id": 5,
+        "Comment": {
+          "type": "cexostring",
+          "value": "Sena straightens the hanging laundry"
+        }
+      },
+      {
+        "__struct_id": 5,
+        "Comment": {
+          "type": "cexostring",
+          "value": "Tovin sorts the laundry at the line"
         }
       }
     ]
