@@ -21,7 +21,7 @@
       "JournalQuest": "",
       "Text": [
         {
-          "Text": "Good footing. Please keep to the stone edge so the young vines are not crushed.",
+          "Text": "Keep to the stone edge, please. It's easy to miss the young vines underfoot.",
           "Style": 0,
           "Color": null
         }
@@ -164,7 +164,7 @@
       "JournalQuest": "",
       "Text": [
         {
-          "Text": "The cart came back light. Flour sacks and padded egg trays, all stamped with the same lot number. Someone in the Scraplands said the freight went below to Sluice Nine. Find that number on the manifest terminal north of the bonded warehouse. I need the entry, not a fight.",
+          "Text": "Our cart came back light: whole sacks of flour and padded trays of eggs, all under one lot number. Someone in the Scraplands said the freight went down to Sluice Nine. Find our lot on the Sluice Manifest Terminal north of the bonded warehouse. The warehouse droid isn't what I'm asking you to find.",
           "Style": 0,
           "Color": null
         }
@@ -209,7 +209,7 @@
       "JournalQuest": "",
       "Text": [
         {
-          "Text": "Take the Scraplands door into Sluice Nine. The manifest terminal is north of the bonded warehouse. If the sentry spots you between the racks, pull back. The lot number is all I need.",
+          "Text": "Take the Scraplands entrance to Sluice Nine. Look for the Sluice Manifest Terminal north of the bonded warehouse. If the sentry spots you between the racks, pull back. I only need the manifest entry.",
           "Style": 0,
           "Color": null
         }
@@ -315,7 +315,7 @@
     "reply-00100": {
       "Id": "reply-00100",
       "Text": {
-        "Text": "Thank you. Safe travels.",
+        "Text": "Thanks, that helps.",
         "Style": 4,
         "Color": null
       },
@@ -356,7 +356,7 @@
     "reply-00101": {
       "Id": "reply-00101",
       "Text": {
-        "Text": "Thank you. Safe travels.",
+        "Text": "Thanks, that helps.",
         "Style": 4,
         "Color": null
       },
@@ -468,7 +468,7 @@
     "tally-report": {
       "Id": "tally-report",
       "Text": {
-        "Text": "The lot number was erased and marked as empty packaging.",
+        "Text": "They marked the freight as empty packaging, but I could still make out your lot number underneath.",
         "Style": 4,
         "Color": null
       },
@@ -491,7 +491,7 @@
     "tally-payment": {
       "Id": "tally-payment",
       "Text": {
-        "Text": "Take the freight investigation fee.",
+        "Text": "Thanks. I hope the hauler has an answer for you.",
         "Style": 4,
         "Color": null
       },

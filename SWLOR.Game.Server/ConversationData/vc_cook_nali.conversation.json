@@ -104,7 +104,7 @@
       "JournalQuest": "",
       "Text": [
         {
-          "Text": "These will do. They are better for pressing than for showing off on a stall. I can get one good pot from them. Who should have the first batch?",
+          "Text": "These will do nicely. Nobody at a stall wants a bruised apple, but the press doesn't mind. There's enough here for a good pot. Who should get it first?",
           "Style": 0,
           "Color": null
         }
@@ -160,7 +160,7 @@
       "JournalQuest": "",
       "Text": [
         {
-          "Text": "I will set cups out by the queue before the next departure. Anyone who has waited in that wind has earned one. The delivery is paid either way.",
+          "Text": "I'll set cups out by the queue before the next shuttle leaves. Anyone who's waited in that wind has earned one. Here's what I owe you for bringing the apples.",
           "Style": 0,
           "Color": null
         }
@@ -203,7 +203,7 @@
       "JournalQuest": "",
       "Text": [
         {
-          "Text": "I will send a covered pot to the orchard volunteers when their work ends. You do not have to tell them how much work it took to keep it hot.",
+          "Text": "I'll send a covered pot to the orchard volunteers when their work ends. Don't tell them what a fuss I made keeping it hot. Here, for bringing the basket.",
           "Style": 0,
           "Color": null
         }
@@ -276,7 +276,7 @@
       "JournalQuest": "",
       "Text": [
         {
-          "Text": "It pressed clean. The pot came back empty, and nobody asked whether the apples had looked pretty on the tree.",
+          "Text": "I'll put these through the press and send the first batch where we agreed. Nobody's going to ask how pretty the apples were on the tree.",
           "Style": 0,
           "Color": null
         }
@@ -298,7 +298,7 @@
     "vc-return": {
       "Id": "vc-return",
       "Text": {
-        "Text": "Let me ask you something else.",
+        "Text": "One more question.",
         "Style": 4,
         "Color": null
       },
@@ -369,7 +369,7 @@
     "press-choose": {
       "Id": "press-choose",
       "Text": {
-        "Text": "Let us decide who gets the first batch.",
+        "Text": "Who could use the first pot?",
         "Style": 4,
         "Color": null
       },
@@ -392,7 +392,7 @@
     "press-check": {
       "Id": "press-check",
       "Text": {
-        "Text": "How did the first press turn out?",
+        "Text": "What will you do with the apples?",
         "Style": 4,
         "Color": null
       },
@@ -484,7 +484,7 @@
     "press-payment": {
       "Id": "press-payment",
       "Text": {
-        "Text": "Accept the delivery payment.",
+        "Text": "Thanks, Nali.",
         "Style": 4,
         "Color": null
       },

@@ -21,7 +21,7 @@
       "JournalQuest": "",
       "Text": [
         {
-          "Text": "The Verdant Crown earns its name one careful branch at a time.",
+          "Text": "Watch for fallen apples along the path. The children try to pick them up, but I always find one more with my boot.",
           "Style": 0,
           "Color": null
         }
@@ -222,7 +222,7 @@
       "JournalQuest": "",
       "Text": [
         {
-          "Text": "Frost is forming under the youngest apple tree, not on its branches. I have a healthy reading from the next bed: warm return flow, steady supply. Compare it with the cold bed, then check the main line in the shuttle yard. The orchard fund pays for a sound diagnosis.",
+          "Text": "The soil under my youngest apple tree is frosting over. The next bed reads warm return flow and steady supply, which is what we want. Could you check the cold bed against that reading, then take the shuttle to check the main line at the yard? The orchard fund can pay for the work.",
           "Style": 0,
           "Color": null
         }
@@ -551,7 +551,7 @@
       "JournalQuest": "",
       "Text": [
         {
-          "Text": "Look for the Noodle Menu north of the orchard. Nali will be behind the counter. If you already put the basket down, leave the fruit with her and help her choose who gets the first pot.",
+          "Text": "Look for the Noodle Menu north of the orchard. Nali's behind that counter. Tell her I sent you. She'll want to know who should get the first pot.",
           "Style": 0,
           "Color": null
         }
@@ -626,7 +626,7 @@
     "reply-00100": {
       "Id": "reply-00100",
       "Text": {
-        "Text": "Thank you. Safe travels.",
+        "Text": "Thanks, that helps.",
         "Style": 4,
         "Color": null
       },
@@ -667,7 +667,7 @@
     "reply-00101": {
       "Id": "reply-00101",
       "Text": {
-        "Text": "Thank you. Safe travels.",
+        "Text": "Thanks, that helps.",
         "Style": 4,
         "Color": null
       },
@@ -703,7 +703,7 @@
     "vc-return": {
       "Id": "vc-return",
       "Text": {
-        "Text": "Let me ask you something else.",
+        "Text": "One more question.",
         "Style": 4,
         "Color": null
       },
@@ -1004,7 +1004,7 @@
     "warm-payment": {
       "Id": "warm-payment",
       "Text": {
-        "Text": "Accept the orchard inspection payment.",
+        "Text": "Thank you. I hope the tree pulls through.",
         "Style": 4,
         "Color": null
       },

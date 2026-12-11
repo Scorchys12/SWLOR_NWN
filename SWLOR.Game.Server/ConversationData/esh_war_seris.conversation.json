@@ -21,7 +21,7 @@
       "JournalQuest": "",
       "Text": [
         {
-          "Text": "Enjoy the Crown, traveler, but prepare before you descend beyond Eshan City.",
+          "Text": "Enjoy the Crown. If you're headed past the city lamps, check your supplies before you go.",
           "Style": 0,
           "Color": null
         }
@@ -177,7 +177,7 @@
       "JournalQuest": "",
       "Text": [
         {
-          "Text": "We posted a road advisory after the evening inspection. A passenger just told me the garden board still says all clear. Read the yard ledger and compare it with the board at the other end before I put the wrong notice up myself.",
+          "Text": "We posted a road advisory after the evening inspection. A passenger says the garden board still says the road's clear. Would you check the Shuttle Departure Ledger here, then compare it with the Garden Arrival Board at the other end? I'd rather know both notices before I change either one.",
           "Style": 0,
           "Color": null
         }
@@ -511,7 +511,7 @@
     "reply-00100": {
       "Id": "reply-00100",
       "Text": {
-        "Text": "Thank you. Safe travels.",
+        "Text": "Thanks, that helps.",
         "Style": 4,
         "Color": null
       },
@@ -552,7 +552,7 @@
     "reply-00101": {
       "Id": "reply-00101",
       "Text": {
-        "Text": "Thank you. Safe travels.",
+        "Text": "Thanks, that helps.",
         "Style": 4,
         "Color": null
       },
@@ -588,7 +588,7 @@
     "vc-return": {
       "Id": "vc-return",
       "Text": {
-        "Text": "Let me ask you something else.",
+        "Text": "One more question.",
         "Style": 4,
         "Color": null
       },
@@ -797,7 +797,7 @@
     "ledger-back": {
       "Id": "ledger-back",
       "Text": {
-        "Text": "Show me the job.",
+        "Text": "What's the first stop?",
         "Style": 4,
         "Color": null
       },
@@ -866,7 +866,7 @@
     "ledger-payment": {
       "Id": "ledger-payment",
       "Text": {
-        "Text": "Accept the watch payment.",
+        "Text": "Thanks. Glad the notices agree now.",
         "Style": 4,
         "Color": null
       },
