@@ -1388,20 +1388,6 @@
         "__struct_id": 9,
         "Comment": {
           "type": "cexostring",
-          "value": "Drowned Prism approach paving"
-        }
-      },
-      {
-        "__struct_id": 9,
-        "Comment": {
-          "type": "cexostring",
-          "value": "Drowned Prism threshold paving"
-        }
-      },
-      {
-        "__struct_id": 9,
-        "Comment": {
-          "type": "cexostring",
           "value": "Basalt stair cheek."
         }
       },
@@ -1451,13 +1437,6 @@
         "__struct_id": 9,
         "Comment": {
           "type": "cexostring",
-          "value": "Basalt arch over the descent. Mirrors the Nexus return arch."
-        }
-      },
-      {
-        "__struct_id": 9,
-        "Comment": {
-          "type": "cexostring",
           "value": "Sample tray by the survey marks"
         }
       },
@@ -1486,27 +1465,6 @@
         "__struct_id": 9,
         "Comment": {
           "type": "cexostring",
-          "value": "Cut-stone passage arch"
-        }
-      },
-      {
-        "__struct_id": 9,
-        "Comment": {
-          "type": "cexostring",
-          "value": "Passage lightpost"
-        }
-      },
-      {
-        "__struct_id": 9,
-        "Comment": {
-          "type": "cexostring",
-          "value": "Passage lightpost"
-        }
-      },
-      {
-        "__struct_id": 9,
-        "Comment": {
-          "type": "cexostring",
           "value": "Ferry Hatch to Sluice Nine"
         }
       },
@@ -1514,14 +1472,56 @@
         "__struct_id": 9,
         "Comment": {
           "type": "cexostring",
-          "value": "Ferry hatch jamb and lintel"
+          "value": "Veiled Descent cave mouth"
         }
       },
       {
         "__struct_id": 9,
         "Comment": {
           "type": "cexostring",
-          "value": "Stone door to the Cinderheart Nexus"
+          "value": "Veiled stair threshold lantern"
+        }
+      },
+      {
+        "__struct_id": 9,
+        "Comment": {
+          "type": "cexostring",
+          "value": "Veiled stair threshold lantern"
+        }
+      },
+      {
+        "__struct_id": 9,
+        "Comment": {
+          "type": "cexostring",
+          "value": "Cinderheart basalt tunnel mouth"
+        }
+      },
+      {
+        "__struct_id": 9,
+        "Comment": {
+          "type": "cexostring",
+          "value": "Cinderheart recessed stone door"
+        }
+      },
+      {
+        "__struct_id": 9,
+        "Comment": {
+          "type": "cexostring",
+          "value": "Sluice Nine covered ferry shelter"
+        }
+      },
+      {
+        "__struct_id": 9,
+        "Comment": {
+          "type": "cexostring",
+          "value": "Ferry shelter rear abutment"
+        }
+      },
+      {
+        "__struct_id": 9,
+        "Comment": {
+          "type": "cexostring",
+          "value": "Ferry shelter rear abutment"
         }
       }
     ]
