@@ -843,7 +843,7 @@
     "ledger-patrol": {
       "Id": "ledger-patrol",
       "Text": {
-        "Text": "Tell passengers to check with the watch before leaving the last lamp.",
+        "Text": "Check with the watch before leaving the last lamp.",
         "Style": 4,
         "Color": null
       },

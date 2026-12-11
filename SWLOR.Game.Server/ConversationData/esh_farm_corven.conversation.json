@@ -468,7 +468,7 @@
     "tally-report": {
       "Id": "tally-report",
       "Text": {
-        "Text": "They marked the freight as empty packaging, but I could still make out your lot number underneath.",
+        "Text": "I found your lot number under 'empty packaging.'",
         "Style": 4,
         "Color": null
       },
