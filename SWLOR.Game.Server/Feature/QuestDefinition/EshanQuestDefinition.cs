@@ -218,7 +218,7 @@ namespace SWLOR.Game.Server.Feature.QuestDefinition
             _builder.Create("eshan_scrapyard_smugglers", "Scrap Without Questions")
 
                 .AddState()
-                .SetStateJournalText("Raalo Kes wants a rival crew driven out. Enter the Scrapland Caves and defeat eight Scrapyard Smugglers, then meet Raalo back at the smuggler landing point.")
+                .SetStateJournalText("Raalo Kes wants a rival crew driven out. Enter the Scraplands Caves and defeat eight Scrapyard Smugglers, then meet Raalo back at the smuggler landing point.")
                 .AddKillObjective(NPCGroupType.Eshan_ScrapyardSmuggler, 8)
 
                 .AddState()
