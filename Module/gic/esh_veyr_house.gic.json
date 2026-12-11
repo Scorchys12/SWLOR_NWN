@@ -170,7 +170,7 @@
         "__struct_id": 9,
         "Comment": {
           "type": "cexostring",
-          "value": "Silverleaf salon planter"
+          "value": "Potted silverleaf"
         }
       },
       {
@@ -198,34 +198,6 @@
         "__struct_id": 9,
         "Comment": {
           "type": "cexostring",
-          "value": "Dining chair"
-        }
-      },
-      {
-        "__struct_id": 9,
-        "Comment": {
-          "type": "cexostring",
-          "value": "Dining chair"
-        }
-      },
-      {
-        "__struct_id": 9,
-        "Comment": {
-          "type": "cexostring",
-          "value": "Dining chair"
-        }
-      },
-      {
-        "__struct_id": 9,
-        "Comment": {
-          "type": "cexostring",
-          "value": "Dining chair"
-        }
-      },
-      {
-        "__struct_id": 9,
-        "Comment": {
-          "type": "cexostring",
           "value": "Dining sideboard"
         }
       },
@@ -234,13 +206,6 @@
         "Comment": {
           "type": "cexostring",
           "value": "Amber dining lamp"
-        }
-      },
-      {
-        "__struct_id": 9,
-        "Comment": {
-          "type": "cexostring",
-          "value": "Silverleaf dining planter"
         }
       },
       {
