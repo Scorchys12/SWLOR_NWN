@@ -1472,27 +1472,6 @@
         "__struct_id": 9,
         "Comment": {
           "type": "cexostring",
-          "value": "Veiled Descent cave mouth"
-        }
-      },
-      {
-        "__struct_id": 9,
-        "Comment": {
-          "type": "cexostring",
-          "value": "Veiled stair threshold lantern"
-        }
-      },
-      {
-        "__struct_id": 9,
-        "Comment": {
-          "type": "cexostring",
-          "value": "Veiled stair threshold lantern"
-        }
-      },
-      {
-        "__struct_id": 9,
-        "Comment": {
-          "type": "cexostring",
           "value": "Cinderheart basalt tunnel mouth"
         }
       },
@@ -1558,6 +1537,48 @@
           "type": "cexostring",
           "value": "Offloaded ferry freight pallet"
         }
+      },
+      {
+        "__struct_id": 9,
+        "Comment": {
+          "type": "cexostring",
+          "value": "Veiled Descent monumental ruin gate"
+        }
+      },
+      {
+        "__struct_id": 9,
+        "Comment": {
+          "type": "cexostring",
+          "value": "Veiled Descent recessed stone threshold"
+        }
+      },
+      {
+        "__struct_id": 9,
+        "Comment": {
+          "type": "cexostring",
+          "value": "Veiled Descent guardian monument"
+        }
+      },
+      {
+        "__struct_id": 9,
+        "Comment": {
+          "type": "cexostring",
+          "value": "Veiled Descent approach brazier"
+        }
+      },
+      {
+        "__struct_id": 9,
+        "Comment": {
+          "type": "cexostring",
+          "value": "Veiled Descent guardian monument"
+        }
+      },
+      {
+        "__struct_id": 9,
+        "Comment": {
+          "type": "cexostring",
+          "value": "Veiled Descent approach brazier"
+        }
       }
     ]
   },
@@ -1617,6 +1638,17 @@
         "PlayInToolset": {
           "type": "byte",
           "value": 1
+        }
+      },
+      {
+        "__struct_id": 6,
+        "Comment": {
+          "type": "cexostring",
+          "value": "Veiled stair | distant dragon roar"
+        },
+        "PlayInToolset": {
+          "type": "byte",
+          "value": 0
         }
       }
     ]
