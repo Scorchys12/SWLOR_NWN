@@ -1556,7 +1556,7 @@
         "__struct_id": 9,
         "Comment": {
           "type": "cexostring",
-          "value": "Veiled Descent guardian monument"
+          "value": "Veiled Descent approach brazier"
         }
       },
       {
@@ -1570,14 +1570,49 @@
         "__struct_id": 9,
         "Comment": {
           "type": "cexostring",
-          "value": "Veiled Descent guardian monument"
+          "value": "Veiled Descent outer flagstones"
         }
       },
       {
         "__struct_id": 9,
         "Comment": {
           "type": "cexostring",
-          "value": "Veiled Descent approach brazier"
+          "value": "Veiled Descent inner flagstones"
+        }
+      },
+      {
+        "__struct_id": 9,
+        "Comment": {
+          "type": "cexostring",
+          "value": "Veiled Descent carved threshold"
+        }
+      },
+      {
+        "__struct_id": 9,
+        "Comment": {
+          "type": "cexostring",
+          "value": "Veiled Descent carved stone pillar"
+        }
+      },
+      {
+        "__struct_id": 9,
+        "Comment": {
+          "type": "cexostring",
+          "value": "Veiled Descent seated stone dragon"
+        }
+      },
+      {
+        "__struct_id": 9,
+        "Comment": {
+          "type": "cexostring",
+          "value": "Veiled Descent carved stone pillar"
+        }
+      },
+      {
+        "__struct_id": 9,
+        "Comment": {
+          "type": "cexostring",
+          "value": "Veiled Descent seated stone dragon"
         }
       }
     ]
