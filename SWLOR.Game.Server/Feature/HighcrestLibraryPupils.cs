@@ -32,8 +32,8 @@ namespace SWLOR.Game.Server.Feature
 
         private static readonly (int Speaker, int Listener, string Line)[] ArrivalExchange =
         {
-            (Neris, Marek, "Good to see you, Tutor Venn. I think I've worked out how Davin keeps catching me."),
-            (Davin, Marek, "Good to see you, Tutor. She made me promise to let her show you."),
+            (Neris, Marek, "Morning, Tutor. I think I know how Davin keeps catching me."),
+            (Davin, Marek, "She made me promise not to tell you. She's been waiting to show you herself."),
             (Marek, Neris, "Then I'll keep my guesses to myself. Show me when you're both ready."),
             (Neris, Davin, "Ready when you are, Davin.")
         };
@@ -240,7 +240,7 @@ namespace SWLOR.Game.Server.Feature
             {
                 var tutor = GetAvailableTutor(pupils);
                 if (tutor != OBJECT_INVALID)
-                    TutorRemark(tutor, pupils[Neris].Creature, "Goodbye, Neris. Goodbye, Davin. I'll see you both on this mat tomorrow.");
+                    TutorRemark(tutor, pupils[Neris].Creature, "That's enough for today. Same mat tomorrow, both of you.");
                 return true;
             }
             if (cue != FarewellFirstLineSecond && cue != FarewellReplySecond && cue != FarewellBowSecond)
@@ -260,7 +260,7 @@ namespace SWLOR.Game.Server.Feature
                     Talk(neris, davin, "Good spar, Davin.");
                     break;
                 case FarewellReplySecond:
-                    Talk(davin, neris, "Good spar, Neris. I hope to see you again tomorrow.");
+                    Talk(davin, neris, "Good bout, Neris. I'll try that turn again tomorrow.");
                     break;
                 case FarewellBowSecond:
                     FaceEachOther(neris, davin);

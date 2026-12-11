@@ -9767,7 +9767,7 @@
         "Description": {
           "type": "cexolocstring",
           "value": {
-            "0": "A brown civic volume with witness notes tucked alongside the household accounts. Open it to read the register."
+            "0": "Witness notes are tucked between the household entries in this brown civic register."
           }
         },
         "DisarmDC": {
@@ -12704,7 +12704,7 @@
         "Description": {
           "type": "cexolocstring",
           "value": {
-            "0": "A blue-bound practice text with worn corners. Open it to read about the Echani forms and the customs of a bout."
+            "0": "The corners of this blue practice book are worn where students have thumbed through its forms and bout customs."
           }
         },
         "DisarmDC": {
@@ -15410,7 +15410,7 @@
         "Description": {
           "type": "cexolocstring",
           "value": {
-            "0": "A green-bound Highcrest volume of remembrance, kept near the library lamps. Open it to read the account."
+            "0": "This green volume records Highcrest's remembrance vigil. It has a place of its own by the lamps."
           }
         },
         "DisarmDC": {

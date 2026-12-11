@@ -6007,7 +6007,7 @@
         "Description": {
           "type": "cexolocstring",
           "value": {
-            "0": "The marked doorway leads to Old Quarter."
+            "0": "The marked doorway leads back to the Old Quarter."
           }
         },
         "DisarmDC": {

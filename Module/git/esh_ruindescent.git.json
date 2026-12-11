@@ -572,7 +572,7 @@
         "Description": {
           "type": "cexolocstring",
           "value": {
-            "0": "Shallow grooves in the black stone run toward the vein. Heat has split the face of the altar around a row of old anchor holes."
+            "0": "This stone rest holds the survey datapad. Its front edge is worn smooth where someone used to lean over the display."
           }
         },
         "DisarmDC": {
@@ -53380,7 +53380,7 @@
         "Description": {
           "type": "cexolocstring",
           "value": {
-            "0": "A worn stone door seals the steps down to the flooded cavern."
+            "0": "Behind this worn stone door, steps descend to the Drowned Prism."
           }
         },
         "DisarmDC": {

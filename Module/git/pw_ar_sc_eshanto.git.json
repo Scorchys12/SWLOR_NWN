@@ -83536,7 +83536,7 @@
         "Description": {
           "type": "cexolocstring",
           "value": {
-            "0": "The public readout for the heated channels. The live equipment is behind the generator wall."
+            "0": "This display shows how much heat reaches the orchard through the stone channels. The generator itself is behind the wall."
           }
         },
         "DisarmDC": {
@@ -83813,7 +83813,7 @@
         "Description": {
           "type": "cexolocstring",
           "value": {
-            "0": "The departure-side notice maintained by the Shuttle Yard watch."
+            "0": "The Shuttle Yard watch posts times and comments about departures on this board."
           }
         },
         "DisarmDC": {
@@ -84090,7 +84090,7 @@
         "Description": {
           "type": "cexolocstring",
           "value": {
-            "0": "The posted arrival notice for passengers on the garden side of the shuttle."
+            "0": "On the garden side of the shuttle route, this board records arrivals."
           }
         },
         "DisarmDC": {
