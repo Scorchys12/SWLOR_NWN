@@ -10,6 +10,7 @@ namespace SWLOR.Game.Server.Feature.QuestDefinition
         public Dictionary<string, QuestDetail> BuildQuests()
         {
             FalseFreightTally();
+            OldNorthRoad();
             return _builder.Build();
         }
 
@@ -21,6 +22,16 @@ namespace SWLOR.Game.Server.Feature.QuestDefinition
                 .AddState()
                 .SetStateJournalText("Someone changed the manifest to read 'empty packaging.' The original lot number is still legible underneath and matches Corven's flour sacks and padded egg trays. Take what you found back to Corven Tal in the Farmlands.")
                 .AddXPReward(600)
+                .AddGoldReward(400);
+        }
+
+        private void OldNorthRoad()
+        {
+            _builder.Create("eshan_old_north_road", "The Old North Road")
+                .AddState()
+                .SetStateJournalText("Mara Ilyan asked you to copy the old waystone before the new trellis covers it. Cross the bridge in the Farmlands, follow the vine rows on the far side, and take a charcoal rubbing from the Old North Road Waystone.")
+                .AddState()
+                .SetStateJournalText("The rubbing shows a lamp above two waves and the words 'Leave a lamp for whoever's still coming.' Take it to Rellan Voss at Eastbank Stockyard on the same side of the bridge.")
                 .AddGoldReward(400);
         }
     }
