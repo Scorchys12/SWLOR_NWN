@@ -8851,6 +8851,20 @@
           "type": "cexostring",
           "value": "Area transition arrival"
         }
+      },
+      {
+        "__struct_id": 5,
+        "Comment": {
+          "type": "cexostring",
+          "value": "Echani monk waypoint: es_monk_path_cerin_entry"
+        }
+      },
+      {
+        "__struct_id": 5,
+        "Comment": {
+          "type": "cexostring",
+          "value": "Echani monk waypoint: es_monk_path_cerin_street"
+        }
       }
     ]
   }

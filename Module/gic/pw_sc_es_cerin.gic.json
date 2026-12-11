@@ -274,6 +274,20 @@
           "type": "cexostring",
           "value": "Venn Aral visits before his Grand Citadel shop opens."
         }
+      },
+      {
+        "__struct_id": 5,
+        "Comment": {
+          "type": "cexostring",
+          "value": "Echani monk waypoint: es_monk_path_cerin_visit"
+        }
+      },
+      {
+        "__struct_id": 5,
+        "Comment": {
+          "type": "cexostring",
+          "value": "Echani monk waypoint: es_monk_path_cerin_exit"
+        }
       }
     ]
   }
