@@ -1,0 +1,100 @@
+using System.Reflection;
+using System.Text;
+using System.Text.Json;
+using FluentAssertions;
+using NUnit.Framework;
+using SWLOR.Game.Server.Feature;
+
+namespace SWLOR.Game.Server.Tests.Feature;
+
+public class EshanFarmlandsLifeTests
+{
+    [TestCase(0, 0, 0)]
+    [TestCase(6, 0, 0)]
+    [TestCase(7, 1, 2)]
+    [TestCase(11, 1, 2)]
+    [TestCase(12, 2, 1)]
+    [TestCase(17, 2, 1)]
+    [TestCase(18, 0, 0)]
+    [TestCase(23, 0, 0)]
+    public void FarmResidentsSwapChoresAtMidday(int hour, int mara, int lumi)
+    {
+        var stop = typeof(EshanFarmlandsLife).GetMethod("GetStop", BindingFlags.NonPublic | BindingFlags.Static)!
+            .CreateDelegate<Func<int, bool, int>>();
+        stop(hour, true).Should().Be(mara);
+        stop(hour, false).Should().Be(lumi);
+    }
+
+    [Test]
+    public void FarmStopsAndResidentsMatchTheExistingPlot()
+    {
+        using var git = Read("git");
+        using var gic = Read("gic");
+        var creatures = Value(git.RootElement, "Creature List").EnumerateArray().ToArray();
+        var runtime = Value(git.RootElement, "WaypointList").EnumerateArray().ToArray();
+        var editor = Value(gic.RootElement, "WaypointList").EnumerateArray().ToArray();
+        editor.Length.Should().Be(runtime.Length);
+
+        var marie = creatures.Single(c => Value(c, "FirstName").GetProperty("0").GetString() == "Marie");
+        Text(marie, "Tag").Should().Be("Nerf");
+        foreach (var name in new[] { "mara", "lumi" })
+        {
+            var actor = creatures.Single(c => Text(c, "Tag") == "esh_fam_" + name);
+            foreach (var stop in new[] { "home", "pen", "field" })
+            {
+                var point = runtime.Single(p => Text(p, "Tag") == $"es_if_{name}_{stop}");
+                Value(point, "HasMapNote").GetInt32().Should().Be(0);
+                Number(point, "ZPosition").Should().Be(10);
+                Text(editor[Array.IndexOf(runtime, point)], "Comment").Should().EndWith(" - " + stop);
+                if (stop == "home")
+                {
+                    Number(point, "XPosition").Should().BeApproximately(Number(actor, "XPosition"), 0.000001);
+                    Number(point, "YPosition").Should().BeApproximately(Number(actor, "YPosition"), 0.000001);
+                }
+                else if (stop == "pen")
+                {
+                    Number(point, "XPosition").Should().BeInRange(87.5, 88);
+                    Number(point, "YPosition").Should().BeInRange(125.5, 130);
+                }
+                else
+                {
+                    Number(point, "XPosition").Should().BeInRange(91, 94);
+                    Number(point, "YPosition").Should().BeInRange(130, 134);
+                }
+            }
+        }
+
+        foreach (var (name, tag, z) in new[]
+                 {
+                     ("dalen", "esh_fam_dalen", 10d),
+                     ("sela", "esh_farm_sela", 5d),
+                     ("corven", "esh_farm_corven", 5d)
+                 })
+        {
+            var actor = creatures.Single(c => Text(c, "Tag") == tag);
+            var home = runtime.Single(p => Text(p, "Tag") == $"es_if_{name}_home");
+            Number(home, "XPosition").Should().BeApproximately(Number(actor, "XPosition"), 0.000001);
+            Number(home, "YPosition").Should().BeApproximately(Number(actor, "YPosition"), 0.000001);
+            foreach (var row in new[] { "row_a", "row_b" })
+            {
+                var point = runtime.Single(p => Text(p, "Tag") == $"es_if_{name}_{row}");
+                Value(point, "HasMapNote").GetInt32().Should().Be(0);
+                Number(point, "ZPosition").Should().Be(z);
+                Text(editor[Array.IndexOf(runtime, point)], "Comment").Should().EndWith(" - " + row);
+            }
+        }
+    }
+
+    private static JsonElement Value(JsonElement e, string key) => e.GetProperty(key).GetProperty("value");
+    private static string Text(JsonElement e, string key) => Value(e, key).GetString()!;
+    private static double Number(JsonElement e, string key) => Value(e, key).GetDouble();
+
+    private static JsonDocument Read(string kind)
+    {
+        var root = new DirectoryInfo(TestContext.CurrentContext.TestDirectory);
+        while (root != null && !File.Exists(Path.Combine(root.FullName, "SWLOR.Game.Server.sln")))
+            root = root.Parent;
+        return JsonDocument.Parse(File.ReadAllText(
+            Path.Combine(root!.FullName, $"Module/{kind}/sc_eshfarmland.{kind}.json"), Encoding.Latin1));
+    }
+}
