@@ -10,6 +10,51 @@ namespace SWLOR.Game.Server.Tests.Feature;
 public sealed class EshanAuthoringReviewTests
 {
     [Test]
+    public void SilverGateMedbay_UsesNativeWallModulesAndKeepsExamOpenings()
+    {
+        var fixtures = Read("Module/git/pw_sc_sg_medbay.git.json")["Placeable List"]!["value"]!;
+        var walls = fixtures.Where(fixture => fixture["Appearance"]!["value"]!.Value<int>()
+            is 31962 or 31963 or 31964 or 31965).ToDictionary(wall => Value(wall, "Tag"));
+
+        foreach (var (tag, wall) in walls)
+        {
+            wall["VisualTransform"].Should().BeNull("{0} must use the unscaled SWTOR model", tag);
+            var appearance = wall["Appearance"]!["value"]!.Value<int>();
+            Value(wall, "TemplateResRef").Should().Be($"aswtor_{appearance - 31900:000}");
+        }
+
+        double Coordinate(JToken wall, string axis) => wall[axis]!["value"]!.Value<double>();
+        var front = new[] { "sgm_exam_arch_a", "sgm_exam_south_front", "sgm_exam_arch_b" }
+            .Select(tag => walls[tag]).ToArray();
+
+        foreach (var panel in front)
+        {
+            Coordinate(panel, "X").Should().BeApproximately(Coordinate(front[0], "X"), 0.01);
+            Coordinate(panel, "Bearing").Should().BeApproximately(Math.PI / 2, 0.01);
+            Coordinate(panel, "Z").Should().Be(0);
+        }
+
+        for (var i = 1; i < front.Length; i++)
+        {
+            // These modules each span 8m at stock scale.
+            (Coordinate(front[i], "Y") - Coordinate(front[i - 1], "Y")).Should().BeApproximately(8, 0.01);
+        }
+
+        foreach (var doorway in new[] { front[0], front[2] })
+        {
+            doorway["Appearance"]!["value"]!.Value<int>().Should().Be(31965, "the native wide walk-through arch");
+            doorway["Useable"]!["value"]!.Value<int>().Should().Be(0, "the exam opening is not a click target");
+        }
+
+        Coordinate(walls["sgm_exam_divider"], "Y").Should().BeApproximately(Coordinate(front[1], "Y"), 0.01);
+        foreach (var partition in new[] { walls["sgm_exam_divider"], walls["sgm_triage_south"] })
+        {
+            // The 16m returns end where their 2.2m-deep front panels begin.
+            (Coordinate(partition, "X") + 8).Should().BeApproximately(Coordinate(front[0], "X") - 1.1, 0.01);
+        }
+    }
+
+    [Test]
     public void GorakVesh_UsesOneStandardWeightedGemRoll()
     {
         var tables = new EshanLootTableDefinition().BuildLootTables();
@@ -56,7 +101,8 @@ public sealed class EshanAuthoringReviewTests
         var expected = Directory.EnumerateFiles(Path.Combine(Root(), "Module", extension), $"*.{extension}.json")
             .Select(Path.GetFileName).Select(name => name![..^($".{extension}.json".Length)])
             .Where(name => name.StartsWith("esh_", StringComparison.Ordinal) ||
-                           name.StartsWith("es_", StringComparison.Ordinal) || name.StartsWith("hc_", StringComparison.Ordinal))
+                           name.StartsWith("es_", StringComparison.Ordinal) || name.StartsWith("hc_", StringComparison.Ordinal) ||
+                           name.StartsWith("nx_", StringComparison.Ordinal) || name.StartsWith("sgm_", StringComparison.Ordinal))
             .ToArray();
         expected.Should().NotBeEmpty();
         expected.Should().OnlyContain(name => name.Length <= 16, "NWN archives omit resources with longer resrefs");
