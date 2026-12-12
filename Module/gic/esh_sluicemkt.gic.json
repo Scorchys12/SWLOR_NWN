@@ -884,7 +884,7 @@
         "__struct_id": 9,
         "Comment": {
           "type": "cexostring",
-          "value": "Ferry Hatch to the Drowned Prism"
+          "value": "Freight Lift to the Drowned Prism"
         }
       },
       {
@@ -898,7 +898,7 @@
         "__struct_id": 9,
         "Comment": {
           "type": "cexostring",
-          "value": "Ferry hatch jamb and lintel"
+          "value": "Freight lift jamb and lintel"
         }
       },
       {
@@ -989,7 +989,7 @@
         "__struct_id": 9,
         "Comment": {
           "type": "cexostring",
-          "value": ""
+          "value": "Drowned Prism freight lift"
         }
       },
       {

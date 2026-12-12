@@ -1374,42 +1374,42 @@
         "__struct_id": 9,
         "Comment": {
           "type": "cexostring",
-          "value": "Passage marker light"
+          "value": "Veiled stair threshold lantern"
         }
       },
       {
         "__struct_id": 9,
         "Comment": {
           "type": "cexostring",
-          "value": "Passage marker light"
+          "value": "Veiled stair threshold lantern"
         }
       },
       {
         "__struct_id": 9,
         "Comment": {
           "type": "cexostring",
-          "value": "Basalt stair cheek."
+          "value": "Basalt stair cheek"
         }
       },
       {
         "__struct_id": 9,
         "Comment": {
           "type": "cexostring",
-          "value": "Basalt stair cheek."
+          "value": "Basalt stair cheek"
         }
       },
       {
         "__struct_id": 9,
         "Comment": {
           "type": "cexostring",
-          "value": "Basalt stair cheek."
+          "value": "Basalt stair cheek"
         }
       },
       {
         "__struct_id": 9,
         "Comment": {
           "type": "cexostring",
-          "value": "Basalt stair cheek."
+          "value": "Basalt stair cheek"
         }
       },
       {
@@ -1465,70 +1465,49 @@
         "__struct_id": 9,
         "Comment": {
           "type": "cexostring",
-          "value": "Ferry Hatch to Sluice Nine"
+          "value": "Freight Lift to Sluice Nine"
         }
       },
       {
         "__struct_id": 9,
         "Comment": {
           "type": "cexostring",
-          "value": "Cinderheart basalt tunnel mouth"
+          "value": "Veiled Descent rock-cut opening"
         }
       },
       {
         "__struct_id": 9,
         "Comment": {
           "type": "cexostring",
-          "value": "Cinderheart recessed stone door"
+          "value": "Veiled Descent stone sill"
         }
       },
       {
         "__struct_id": 9,
         "Comment": {
           "type": "cexostring",
-          "value": "Sluice Nine covered ferry shelter"
+          "value": "Sluice Nine freight lift"
         }
       },
       {
         "__struct_id": 9,
         "Comment": {
           "type": "cexostring",
-          "value": "Ferry shelter side housing"
+          "value": "Freight lift durasteel apron"
         }
       },
       {
         "__struct_id": 9,
         "Comment": {
           "type": "cexostring",
-          "value": "Ferry shelter side housing"
+          "value": "Freight lift edge rail"
         }
       },
       {
         "__struct_id": 9,
         "Comment": {
           "type": "cexostring",
-          "value": "Ferry shelter rear housing"
-        }
-      },
-      {
-        "__struct_id": 9,
-        "Comment": {
-          "type": "cexostring",
-          "value": "Ferry landing durasteel apron"
-        }
-      },
-      {
-        "__struct_id": 9,
-        "Comment": {
-          "type": "cexostring",
-          "value": "Ferry landing edge rail"
-        }
-      },
-      {
-        "__struct_id": 9,
-        "Comment": {
-          "type": "cexostring",
-          "value": "Ferry landing edge rail"
+          "value": "Freight lift edge rail"
         }
       },
       {
@@ -1542,77 +1521,91 @@
         "__struct_id": 9,
         "Comment": {
           "type": "cexostring",
-          "value": "Veiled Descent monumental ruin gate"
+          "value": "Cinderheart monumental ruin gate"
         }
       },
       {
         "__struct_id": 9,
         "Comment": {
           "type": "cexostring",
-          "value": "Veiled Descent recessed stone threshold"
+          "value": "Cinderheart recessed stone threshold"
         }
       },
       {
         "__struct_id": 9,
         "Comment": {
           "type": "cexostring",
-          "value": "Veiled Descent approach brazier"
+          "value": "Cinderheart approach brazier"
         }
       },
       {
         "__struct_id": 9,
         "Comment": {
           "type": "cexostring",
-          "value": "Veiled Descent approach brazier"
+          "value": "Cinderheart approach brazier"
         }
       },
       {
         "__struct_id": 9,
         "Comment": {
           "type": "cexostring",
-          "value": "Veiled Descent outer flagstones"
+          "value": "Cinderheart outer flagstones"
         }
       },
       {
         "__struct_id": 9,
         "Comment": {
           "type": "cexostring",
-          "value": "Veiled Descent inner flagstones"
+          "value": "Cinderheart inner flagstones"
         }
       },
       {
         "__struct_id": 9,
         "Comment": {
           "type": "cexostring",
-          "value": "Veiled Descent carved threshold"
+          "value": "Cinderheart carved threshold"
         }
       },
       {
         "__struct_id": 9,
         "Comment": {
           "type": "cexostring",
-          "value": "Veiled Descent carved stone pillar"
+          "value": "Cinderheart carved stone pillar"
         }
       },
       {
         "__struct_id": 9,
         "Comment": {
           "type": "cexostring",
-          "value": "Veiled Descent marble dragon statue"
+          "value": "Cinderheart marble dragon statue"
         }
       },
       {
         "__struct_id": 9,
         "Comment": {
           "type": "cexostring",
-          "value": "Veiled Descent carved stone pillar"
+          "value": "Cinderheart carved stone pillar"
         }
       },
       {
         "__struct_id": 9,
         "Comment": {
           "type": "cexostring",
-          "value": "Veiled Descent marble dragon statue"
+          "value": "Cinderheart marble dragon statue"
+        }
+      },
+      {
+        "__struct_id": 9,
+        "Comment": {
+          "type": "cexostring",
+          "value": "Cinderheart gate glow"
+        }
+      },
+      {
+        "__struct_id": 9,
+        "Comment": {
+          "type": "cexostring",
+          "value": "Cinderheart gate glow"
         }
       }
     ]
@@ -1679,7 +1672,7 @@
         "__struct_id": 6,
         "Comment": {
           "type": "cexostring",
-          "value": "Veiled stair | distant dragon roar"
+          "value": "Cinder stair | distant dragon roar"
         },
         "PlayInToolset": {
           "type": "byte",

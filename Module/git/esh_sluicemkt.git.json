@@ -28499,7 +28499,7 @@
         "Description": {
           "type": "cexolocstring",
           "value": {
-            "0": "The covered landing shelters the ferry through to the Drowned Prism."
+            "0": "Use the freight lift to reach the Drowned Prism."
           }
         },
         "DisarmDC": {
@@ -28549,7 +28549,7 @@
         "LocName": {
           "type": "cexolocstring",
           "value": {
-            "0": "Ferry Hatch to the Drowned Prism"
+            "0": "Freight Lift to the Drowned Prism"
           }
         },
         "OnClick": {
@@ -29071,7 +29071,7 @@
         "LocName": {
           "type": "cexolocstring",
           "value": {
-            "0": "Ferry hatch jamb and lintel"
+            "0": "Freight lift jamb and lintel"
           }
         },
         "OnClick": {
@@ -32020,7 +32020,7 @@
         "LocName": {
           "type": "cexolocstring",
           "value": {
-            "0": "[SWTOR] Elevator"
+            "0": "Drowned Prism freight lift"
           }
         },
         "OnClick": {
