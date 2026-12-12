@@ -754,36 +754,6 @@
           "type": "int",
           "value": 0
         }
-      },
-      {
-        "__struct_id": 0,
-        "Name": {
-          "type": "cexostring",
-          "value": "ESHAN_PATROL_ROUTE"
-        },
-        "Type": {
-          "type": "dword",
-          "value": 3
-        },
-        "Value": {
-          "type": "cexostring",
-          "value": "eoq_ilya_1,eoq_ilya_2,eoq_ilya_3,eoq_ilya_4"
-        }
-      },
-      {
-        "__struct_id": 0,
-        "Name": {
-          "type": "cexostring",
-          "value": "ESHAN_PATROL_PAUSE_SECONDS"
-        },
-        "Type": {
-          "type": "dword",
-          "value": 1
-        },
-        "Value": {
-          "type": "int",
-          "value": 6
-        }
       }
     ]
   },

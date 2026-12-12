@@ -275,13 +275,17 @@ namespace SWLOR.Game.Server.Feature
                 bool Go(EshanCitadelResident resident, string key)
                 {
                     var target = points[key];
-                    if (!resident.HasRoute && resident.LastStop != target)
+                    if (ShouldRedirect(resident.RouteDestination, target, GetArea(resident.Creature) == GetArea(resident.LastStop)))
                         resident.SetRoute(FindRoute(links, resident.LastStop, target));
                     resident.Track(ref crossed);
                     return resident.IsAt(target) && resident.IsAvailable() && GetCurrentAction(resident.Creature) == ActionType.Invalid;
                 }
             }, TimeSpan.FromSeconds(1));
         }
+
+        // Wait a tick after crossing until Track records the first stop in the new area.
+        internal static bool ShouldRedirect(uint currentTarget, uint scheduledTarget, bool anchorIsInCurrentArea) =>
+            currentTarget != scheduledTarget && anchorIsInCurrentArea;
 
         // The NWN minute and second are elapsed time inside a compressed game hour.
         internal static int GetScheduleMinute(int hour, int elapsedMinute, int elapsedSecond, int minutesPerHour) =>

@@ -88,6 +88,12 @@ public class VerdantCrownQuestTests
             Text(actor, "ScriptDialogue").Should().Be("dialog_start");
             Text(actor, "Subrace").Should().Be("Echani");
             Value(actor, "Phenotype").GetInt32().Should().Be(0);
+            Text(actor, "ScriptHeartbeat").Should().BeEmpty("Nali stays at the noodle counter");
+            ReadList(actor, "VarTable").EnumerateArray()
+                .Select(local => Text(local, "Name")).Should().NotContain(new[]
+                {
+                    "ESHAN_PATROL_ROUTE", "ESHAN_PATROL_PAUSE_SECONDS"
+                }, "a fixed quest contact has no civilian patrol configuration");
         }
 
 

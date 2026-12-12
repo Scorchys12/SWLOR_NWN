@@ -26,9 +26,15 @@ namespace SWLOR.Game.Server.Feature
         public uint Creature { get; }
         public uint LastStop { get; private set; }
         public bool HasRoute => _next < _route.Length;
+        public uint RouteDestination => HasRoute ? _route[^1] : LastStop;
 
         public void SetRoute(uint[] route)
         {
+            // A shift change supersedes the walk we issued for the old route.
+            // Never clear an action owned by combat, dialogue, or possession.
+            if (CanAct(Creature))
+                StopWalking();
+
             _route = route;
             _next = 0;
         }
