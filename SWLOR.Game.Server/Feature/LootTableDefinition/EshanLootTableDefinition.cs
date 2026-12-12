@@ -117,6 +117,16 @@ namespace SWLOR.Game.Server.Feature.LootTableDefinition
                 .AddItem("lockbox_t4", 75, 1, true)
                 .AddItem("lockbox_t5", 25, 1, true);
 
+            _builder.Create("ESHAN_CINDERHEART_WYRM_ARKOXIT")
+                .AddItem("raw_arkoxit", 1, 2);
+
+            _builder.Create("ESHAN_CINDERHEART_WYRM_BASALT")
+                .AddItem("nx_basalt_ore", 1);
+
+            _builder.Create("ESHAN_CINDERHEART_WYRM_BLUEPRINT")
+                .IsRare()
+                .AddItem("bp_basalt_gs", 1, 1, true);
+
             _builder.Create("ESHAN_CINDERHEART_ASHVEIL")
                 .IsRare()
                 .AddItem("nx_ashstep_boot", 1, 1, true);
