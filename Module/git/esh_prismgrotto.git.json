@@ -50881,11 +50881,11 @@
         },
         "X": {
           "type": "float",
-          "value": 21.0353
+          "value": 21.43659
         },
         "Y": {
           "type": "float",
-          "value": 29.05301
+          "value": 29.35129
         },
         "Z": {
           "type": "float",
@@ -50898,15 +50898,15 @@
             "__struct_id": 6,
             "ScaleX": {
               "type": "float",
-              "value": 1.05
+              "value": 1.43
             },
             "ScaleY": {
               "type": "float",
-              "value": 1.13
+              "value": 1.43
             },
             "ScaleZ": {
               "type": "float",
-              "value": 1.2
+              "value": 1.43
             }
           }
         }
@@ -52345,7 +52345,7 @@
         },
         "Appearance": {
           "type": "dword",
-          "value": 476
+          "value": 2935
         },
         "AutoRemoveKey": {
           "type": "byte",
@@ -52353,7 +52353,7 @@
         },
         "Bearing": {
           "type": "float",
-          "value": 2.37
+          "value": -1.001592654
         },
         "BodyBag": {
           "type": "byte",
@@ -52422,7 +52422,7 @@
         "LocName": {
           "type": "cexolocstring",
           "value": {
-            "0": "Veiled Descent seated stone dragon"
+            "0": "Veiled Descent marble dragon statue"
           }
         },
         "OnClick": {
@@ -52551,15 +52551,15 @@
         },
         "X": {
           "type": "float",
-          "value": 23.64997
+          "value": 30.21646
         },
         "Y": {
           "type": "float",
-          "value": 25.01574
+          "value": 28.83755
         },
         "Z": {
           "type": "float",
-          "value": 0.995
+          "value": 1.012
         },
         "VisualTransform": {
           "__struct_id": 6,
@@ -52568,15 +52568,15 @@
             "__struct_id": 6,
             "ScaleX": {
               "type": "float",
-              "value": 0.46
+              "value": 0.31
             },
             "ScaleY": {
               "type": "float",
-              "value": 0.46
+              "value": 0.31
             },
             "ScaleZ": {
               "type": "float",
-              "value": 0.46
+              "value": 0.31
             }
           }
         }
@@ -52833,7 +52833,7 @@
         },
         "Appearance": {
           "type": "dword",
-          "value": 476
+          "value": 2935
         },
         "AutoRemoveKey": {
           "type": "byte",
@@ -52841,7 +52841,7 @@
         },
         "Bearing": {
           "type": "float",
-          "value": 2.05
+          "value": -1.621592654
         },
         "BodyBag": {
           "type": "byte",
@@ -52910,7 +52910,7 @@
         "LocName": {
           "type": "cexolocstring",
           "value": {
-            "0": "Veiled Descent seated stone dragon"
+            "0": "Veiled Descent marble dragon statue"
           }
         },
         "OnClick": {
@@ -53039,15 +53039,15 @@
         },
         "X": {
           "type": "float",
-          "value": 17.92303
+          "value": 23.47537
         },
         "Y": {
           "type": "float",
-          "value": 32.72042
+          "value": 37.90661
         },
         "Z": {
           "type": "float",
-          "value": 0.995
+          "value": 1.012
         },
         "VisualTransform": {
           "__struct_id": 6,
@@ -53056,15 +53056,15 @@
             "__struct_id": 6,
             "ScaleX": {
               "type": "float",
-              "value": 0.46
+              "value": 0.31
             },
             "ScaleY": {
               "type": "float",
-              "value": 0.46
+              "value": 0.31
             },
             "ScaleZ": {
               "type": "float",
-              "value": 0.46
+              "value": 0.31
             }
           }
         }
