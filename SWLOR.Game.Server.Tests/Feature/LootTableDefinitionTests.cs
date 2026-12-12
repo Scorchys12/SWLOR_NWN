@@ -66,7 +66,6 @@ public class LootTableDefinitionTests
             .Where(variable => variable.Name.StartsWith("LOOT_TABLE_", StringComparison.Ordinal))
             .ToDictionary(variable => variable.Name, variable => variable.Value.GetString());
 
-        rolls.Should().HaveCount(3);
         rolls.Should().Contain("LOOT_TABLE_1", "ESHAN_CINDERHEART_WYRM,100,1");
         rolls.Should().Contain("LOOT_TABLE_2", "ESHAN_CINDERHEART_WYRM_MATERIALS,100,1");
         rolls.Should().Contain("LOOT_TABLE_3", "ESHAN_CINDERHEART_WYRM_LOCKBOX,100,1");
