@@ -135,6 +135,10 @@ namespace SWLOR.Game.Server.Feature.LootTableDefinition
                 .IsRare()
                 .AddItem("nx_kiln_gloves", 1, 1, true);
 
+            _builder.Create("ESHAN_CINDERHEART_WYRMLING_MATERIALS")
+                .AddItem("raw_keromber", 75)
+                .AddItem("raw_jasioclase", 25);
+
             _builder.Create("ESHAN_MAP_RARES")
                 .IsRare()
                 .AddItem("esh_map_orbit", 2, 1, true)

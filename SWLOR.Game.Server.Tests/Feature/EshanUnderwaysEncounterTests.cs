@@ -91,6 +91,39 @@ public sealed class EshanUnderwaysEncounterTests
         eggs["DescIdentified"]!["value"]!["0"]!.Value<string>()!.Should().Contain("Farmlands");
     }
 
+    [TestCase("esh_nx_ashveil", "ESHAN_CINDERHEART_ASHVEIL,10,1")]
+    [TestCase("esh_nx_emberclaw", "ESHAN_CINDERHEART_EMBERCLAW,10,1")]
+    public void CinderheartWyrmling_KeepsRareGearAndAddsOneOreRoll(string resref, string rareRoll)
+    {
+        var git = Read("Module/git/esh_cindernexus.git.json");
+        var placed = git["Creature List"]!["value"]!
+            .Where(creature => Value(creature, "TemplateResRef") == resref)
+            .Should().ContainSingle().Subject;
+        var blueprint = Read($"Module/utc/{resref}.utc.json");
+
+        foreach (var creature in new[] { placed, blueprint })
+        {
+            var locals = creature["VarTable"]!["value"]!
+                .Where(local => Value(local, "Name").StartsWith("LOOT_TABLE_", StringComparison.Ordinal))
+                .ToDictionary(local => Value(local, "Name"), local => Value(local, "Value"));
+            locals.Should().HaveCount(2)
+                .And.Contain("LOOT_TABLE_1", rareRoll)
+                .And.Contain("LOOT_TABLE_2", "ESHAN_CINDERHEART_WYRMLING_MATERIALS,100,1");
+        }
+    }
+
+    [Test]
+    public void CinderheartWyrmlingMaterials_UsesOneUnitOfStockRawOre()
+    {
+        var table = new EshanLootTableDefinition().BuildLootTables()["ESHAN_CINDERHEART_WYRMLING_MATERIALS"];
+
+        table.IsRare.Should().BeFalse();
+        table.Select(item => (item.Resref, item.Weight, item.MaxQuantity, item.IsRare)).Should()
+            .BeEquivalentTo(new[] { ("raw_keromber", 75, 1, false), ("raw_jasioclase", 25, 1, false) });
+        foreach (var item in table)
+            File.Exists(Path.Combine(Root(), $"Module/uti/{item.Resref}.uti.json")).Should().BeTrue();
+    }
+
     private static string Root()
     {
         var directory = new DirectoryInfo(TestContext.CurrentContext.TestDirectory);
