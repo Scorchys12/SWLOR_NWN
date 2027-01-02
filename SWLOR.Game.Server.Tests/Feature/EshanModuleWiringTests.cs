@@ -57,6 +57,29 @@ public class EshanModuleWiringTests
         static Vector2 Position(JsonElement p) => new(Value(p, "X").GetSingle(), Value(p, "Y").GetSingle());
     }
 
+    [TestCase("pw_sc_eshhouse", "esc_", "esc_bridge", "esc_rill", "esc_aerie")]
+    [TestCase("esh_skycourt", "wce_", "wce_pond", "wce_falls", "wce_mirror")]
+    public void EstateScenery_MatchesItsBlueprintsAndToolsetRecords(
+        string area, string prefix, params string[] landmarks)
+    {
+        using var instances = Read($"Module/git/{area}.git.json");
+        using var comments = Read($"Module/gic/{area}.gic.json");
+        var objects = Value(instances.RootElement, "Placeable List");
+        Assert.That(Value(comments.RootElement, "Placeable List").GetArrayLength(), Is.EqualTo(objects.GetArrayLength()));
+
+        var scenery = objects.EnumerateArray()
+            .GroupBy(p => Value(p, "TemplateResRef").GetString()!)
+            .Where(group => group.Key.StartsWith(prefix, StringComparison.Ordinal))
+            .ToArray();
+        Assert.That(scenery.Select(group => group.Key), Is.SupersetOf(landmarks));
+        foreach (var group in scenery)
+        {
+            using var blueprint = Read($"Module/utp/{group.Key}.utp.json");
+            var appearance = Value(blueprint.RootElement, "Appearance").GetInt32();
+            Assert.That(group.Select(p => Value(p, "Appearance").GetInt32()), Is.All.EqualTo(appearance), group.Key);
+        }
+    }
+
     [Test]
     public void WhiteCraneEstates_LabelsTheLandmarksAndReturnGateOnTheMap()
     {
@@ -235,7 +258,9 @@ public class EshanModuleWiringTests
     {
         using var document = Read($"Module/git/{area}.git.json");
         var objects = Value(document.RootElement, "Placeable List").EnumerateArray().ToArray();
-        var benches = objects.Where(p => Value(p, "Appearance").GetInt32() is 31569 or 31830 or 31831 or 21256).ToArray();
+        var benches = objects.Where(p =>
+            Value(p, "Appearance").GetInt32() is 31569 or 31830 or 31831 or 21256 ||
+            Value(p, "TemplateResRef").GetString() == "esc_bench").ToArray();
         using var seatBlueprint = Read("Module/utp/night_invissit.utp.json");
         var seats = objects.Where(p => Value(p, "TemplateResRef").GetString() == "night_invissit").ToArray();
         Assert.That(benches, Has.Length.EqualTo(expectedBenches));

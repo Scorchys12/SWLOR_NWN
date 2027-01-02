@@ -558,6 +558,50 @@
                             "type": "resref",
                             "value": "wce_gate"
                           }
+                        },
+                        {
+                          "__struct_id": 0,
+                          "NAME": {
+                            "type": "cexostring",
+                            "value": "Moon gate - winter plum"
+                          },
+                          "RESREF": {
+                            "type": "resref",
+                            "value": "esc_gate"
+                          }
+                        },
+                        {
+                          "__struct_id": 0,
+                          "NAME": {
+                            "type": "cexostring",
+                            "value": "Highcourt - Gate of the Two Moons"
+                          },
+                          "RESREF": {
+                            "type": "resref",
+                            "value": "esc_highgate"
+                          }
+                        },
+                        {
+                          "__struct_id": 0,
+                          "NAME": {
+                            "type": "cexostring",
+                            "value": "Practice court gate"
+                          },
+                          "RESREF": {
+                            "type": "resref",
+                            "value": "esc_postern"
+                          }
+                        },
+                        {
+                          "__struct_id": 0,
+                          "NAME": {
+                            "type": "cexostring",
+                            "value": "Highcourt - Wind arch"
+                          },
+                          "RESREF": {
+                            "type": "resref",
+                            "value": "esc_windgate"
+                          }
                         }
                       ]
                     },
@@ -1348,6 +1392,72 @@
                             "type": "resref",
                             "value": "wce_pond"
                           }
+                        },
+                        {
+                          "__struct_id": 0,
+                          "NAME": {
+                            "type": "cexostring",
+                            "value": "Moon bridge - petal pools"
+                          },
+                          "RESREF": {
+                            "type": "resref",
+                            "value": "esc_bridge"
+                          }
+                        },
+                        {
+                          "__struct_id": 0,
+                          "NAME": {
+                            "type": "cexostring",
+                            "value": "Moonstone fountain - falling petals"
+                          },
+                          "RESREF": {
+                            "type": "resref",
+                            "value": "esc_font"
+                          }
+                        },
+                        {
+                          "__struct_id": 0,
+                          "NAME": {
+                            "type": "cexostring",
+                            "value": "Water garden - twin falls"
+                          },
+                          "RESREF": {
+                            "type": "resref",
+                            "value": "esc_rill"
+                          }
+                        },
+                        {
+                          "__struct_id": 0,
+                          "NAME": {
+                            "type": "cexostring",
+                            "value": "Stillwater pool"
+                          },
+                          "RESREF": {
+                            "type": "resref",
+                            "value": "wce_brook"
+                          }
+                        },
+                        {
+                          "__struct_id": 0,
+                          "NAME": {
+                            "type": "cexostring",
+                            "value": "Crane Falls"
+                          },
+                          "RESREF": {
+                            "type": "resref",
+                            "value": "wce_falls"
+                          }
+                        },
+                        {
+                          "__struct_id": 0,
+                          "NAME": {
+                            "type": "cexostring",
+                            "value": "Mirror pool"
+                          },
+                          "RESREF": {
+                            "type": "resref",
+                            "value": "wce_mirror"
+                          }
                         }
                       ]
                     },
@@ -1581,6 +1691,501 @@
                           "RESREF": {
                             "type": "resref",
                             "value": "wce_manor"
+                          }
+                        },
+                        {
+                          "__struct_id": 0,
+                          "NAME": {
+                            "type": "cexostring",
+                            "value": "Highcourt - Hall of the Silver Wind"
+                          },
+                          "RESREF": {
+                            "type": "resref",
+                            "value": "esc_aerie"
+                          }
+                        },
+                        {
+                          "__struct_id": 0,
+                          "NAME": {
+                            "type": "cexostring",
+                            "value": "Highcourt - Silver stair"
+                          },
+                          "RESREF": {
+                            "type": "resref",
+                            "value": "esc_ascent"
+                          }
+                        },
+                        {
+                          "__struct_id": 0,
+                          "NAME": {
+                            "type": "cexostring",
+                            "value": "Moonstone paving - avenue"
+                          },
+                          "RESREF": {
+                            "type": "resref",
+                            "value": "esc_avenue"
+                          }
+                        },
+                        {
+                          "__struct_id": 0,
+                          "NAME": {
+                            "type": "cexostring",
+                            "value": "Three-seat divan"
+                          },
+                          "RESREF": {
+                            "type": "resref",
+                            "value": "esc_bench"
+                          }
+                        },
+                        {
+                          "__struct_id": 0,
+                          "NAME": {
+                            "type": "cexostring",
+                            "value": "Moonstone paving - bend"
+                          },
+                          "RESREF": {
+                            "type": "resref",
+                            "value": "esc_bend"
+                          }
+                        },
+                        {
+                          "__struct_id": 0,
+                          "NAME": {
+                            "type": "cexostring",
+                            "value": "Sapphire family crest"
+                          },
+                          "RESREF": {
+                            "type": "resref",
+                            "value": "esc_blue"
+                          }
+                        },
+                        {
+                          "__struct_id": 0,
+                          "NAME": {
+                            "type": "cexostring",
+                            "value": "Highcourt - Incense of the Houses"
+                          },
+                          "RESREF": {
+                            "type": "resref",
+                            "value": "esc_censer"
+                          }
+                        },
+                        {
+                          "__struct_id": 0,
+                          "NAME": {
+                            "type": "cexostring",
+                            "value": "Highcourt - Silver moon chimes"
+                          },
+                          "RESREF": {
+                            "type": "resref",
+                            "value": "esc_chime"
+                          }
+                        },
+                        {
+                          "__struct_id": 0,
+                          "NAME": {
+                            "type": "cexostring",
+                            "value": "Garnet family crest"
+                          },
+                          "RESREF": {
+                            "type": "resref",
+                            "value": "esc_claret"
+                          }
+                        },
+                        {
+                          "__struct_id": 0,
+                          "NAME": {
+                            "type": "cexostring",
+                            "value": "Moonstone paving - cross"
+                          },
+                          "RESREF": {
+                            "type": "resref",
+                            "value": "esc_cross"
+                          }
+                        },
+                        {
+                          "__struct_id": 0,
+                          "NAME": {
+                            "type": "cexostring",
+                            "value": "Highcourt - Moon phase relief"
+                          },
+                          "RESREF": {
+                            "type": "resref",
+                            "value": "esc_cycles"
+                          }
+                        },
+                        {
+                          "__struct_id": 0,
+                          "NAME": {
+                            "type": "cexostring",
+                            "value": "Dawn school - practice hall"
+                          },
+                          "RESREF": {
+                            "type": "resref",
+                            "value": "esc_dojo"
+                          }
+                        },
+                        {
+                          "__struct_id": 0,
+                          "NAME": {
+                            "type": "cexostring",
+                            "value": "Court gallery - covered walk"
+                          },
+                          "RESREF": {
+                            "type": "resref",
+                            "value": "esc_gallery"
+                          }
+                        },
+                        {
+                          "__struct_id": 0,
+                          "NAME": {
+                            "type": "cexostring",
+                            "value": "Speeder portico"
+                          },
+                          "RESREF": {
+                            "type": "resref",
+                            "value": "esc_garage"
+                          }
+                        },
+                        {
+                          "__struct_id": 0,
+                          "NAME": {
+                            "type": "cexostring",
+                            "value": "Private garden teahouse"
+                          },
+                          "RESREF": {
+                            "type": "resref",
+                            "value": "esc_gazebo"
+                          }
+                        },
+                        {
+                          "__struct_id": 0,
+                          "NAME": {
+                            "type": "cexostring",
+                            "value": "Highcourt - Paired ceremonial blades"
+                          },
+                          "RESREF": {
+                            "type": "resref",
+                            "value": "esc_honor"
+                          }
+                        },
+                        {
+                          "__struct_id": 0,
+                          "NAME": {
+                            "type": "cexostring",
+                            "value": "Jade family crest"
+                          },
+                          "RESREF": {
+                            "type": "resref",
+                            "value": "esc_jade"
+                          }
+                        },
+                        {
+                          "__struct_id": 0,
+                          "NAME": {
+                            "type": "cexostring",
+                            "value": "Blossom Court - Twin Peonies"
+                          },
+                          "RESREF": {
+                            "type": "resref",
+                            "value": "esc_lotus"
+                          }
+                        },
+                        {
+                          "__struct_id": 0,
+                          "NAME": {
+                            "type": "cexostring",
+                            "value": "Highcourt - Lotus rain chain"
+                          },
+                          "RESREF": {
+                            "type": "resref",
+                            "value": "esc_lotusrain"
+                          }
+                        },
+                        {
+                          "__struct_id": 0,
+                          "NAME": {
+                            "type": "cexostring",
+                            "value": "Porcelain enclosure - 10 m low"
+                          },
+                          "RESREF": {
+                            "type": "resref",
+                            "value": "esc_low"
+                          }
+                        },
+                        {
+                          "__struct_id": 0,
+                          "NAME": {
+                            "type": "cexostring",
+                            "value": "Porcelain enclosure - 20 m low"
+                          },
+                          "RESREF": {
+                            "type": "resref",
+                            "value": "esc_lowlong"
+                          }
+                        },
+                        {
+                          "__struct_id": 0,
+                          "NAME": {
+                            "type": "cexostring",
+                            "value": "Moon-viewing pavilion"
+                          },
+                          "RESREF": {
+                            "type": "resref",
+                            "value": "esc_moon"
+                          }
+                        },
+                        {
+                          "__struct_id": 0,
+                          "NAME": {
+                            "type": "cexostring",
+                            "value": "Highcourt - Root stones"
+                          },
+                          "RESREF": {
+                            "type": "resref",
+                            "value": "esc_outcrop"
+                          }
+                        },
+                        {
+                          "__struct_id": 0,
+                          "NAME": {
+                            "type": "cexostring",
+                            "value": "Formal approach"
+                          },
+                          "RESREF": {
+                            "type": "resref",
+                            "value": "esc_path"
+                          }
+                        },
+                        {
+                          "__struct_id": 0,
+                          "NAME": {
+                            "type": "cexostring",
+                            "value": "Bamboo Court - Jade Gallery"
+                          },
+                          "RESREF": {
+                            "type": "resref",
+                            "value": "esc_pine"
+                          }
+                        },
+                        {
+                          "__struct_id": 0,
+                          "NAME": {
+                            "type": "cexostring",
+                            "value": "Plum cherry"
+                          },
+                          "RESREF": {
+                            "type": "resref",
+                            "value": "esc_plum"
+                          }
+                        },
+                        {
+                          "__struct_id": 0,
+                          "NAME": {
+                            "type": "cexostring",
+                            "value": "Porcelain enclosure - 8 m lattice"
+                          },
+                          "RESREF": {
+                            "type": "resref",
+                            "value": "esc_return"
+                          }
+                        },
+                        {
+                          "__struct_id": 0,
+                          "NAME": {
+                            "type": "cexostring",
+                            "value": "Court of Eight Blades"
+                          },
+                          "RESREF": {
+                            "type": "resref",
+                            "value": "esc_ring"
+                          }
+                        },
+                        {
+                          "__struct_id": 0,
+                          "NAME": {
+                            "type": "cexostring",
+                            "value": "Blushing cherry"
+                          },
+                          "RESREF": {
+                            "type": "resref",
+                            "value": "esc_rose"
+                          }
+                        },
+                        {
+                          "__struct_id": 0,
+                          "NAME": {
+                            "type": "cexostring",
+                            "value": "Sentinel of the Houses"
+                          },
+                          "RESREF": {
+                            "type": "resref",
+                            "value": "esc_sentinel"
+                          }
+                        },
+                        {
+                          "__struct_id": 0,
+                          "NAME": {
+                            "type": "cexostring",
+                            "value": "Porcelain enclosure - 10 m lattice"
+                          },
+                          "RESREF": {
+                            "type": "resref",
+                            "value": "esc_short"
+                          }
+                        },
+                        {
+                          "__struct_id": 0,
+                          "NAME": {
+                            "type": "cexostring",
+                            "value": "Hall of Names - ancestral tablets"
+                          },
+                          "RESREF": {
+                            "type": "resref",
+                            "value": "esc_shrine"
+                          }
+                        },
+                        {
+                          "__struct_id": 0,
+                          "NAME": {
+                            "type": "cexostring",
+                            "value": "Silver Court - Crescent Hall"
+                          },
+                          "RESREF": {
+                            "type": "resref",
+                            "value": "esc_silver"
+                          }
+                        },
+                        {
+                          "__struct_id": 0,
+                          "NAME": {
+                            "type": "cexostring",
+                            "value": "Snow cherry"
+                          },
+                          "RESREF": {
+                            "type": "resref",
+                            "value": "esc_snow"
+                          }
+                        },
+                        {
+                          "__struct_id": 0,
+                          "NAME": {
+                            "type": "cexostring",
+                            "value": "Manor doorstep"
+                          },
+                          "RESREF": {
+                            "type": "resref",
+                            "value": "esc_step"
+                          }
+                        },
+                        {
+                          "__struct_id": 0,
+                          "NAME": {
+                            "type": "cexostring",
+                            "value": "Highcourt - Meditation overlook"
+                          },
+                          "RESREF": {
+                            "type": "resref",
+                            "value": "esc_still"
+                          }
+                        },
+                        {
+                          "__struct_id": 0,
+                          "NAME": {
+                            "type": "cexostring",
+                            "value": "Highcourt - Garden strategy table"
+                          },
+                          "RESREF": {
+                            "type": "resref",
+                            "value": "esc_stones"
+                          }
+                        },
+                        {
+                          "__struct_id": 0,
+                          "NAME": {
+                            "type": "cexostring",
+                            "value": "Tea garden - open hall"
+                          },
+                          "RESREF": {
+                            "type": "resref",
+                            "value": "esc_tearoom"
+                          }
+                        },
+                        {
+                          "__struct_id": 0,
+                          "NAME": {
+                            "type": "cexostring",
+                            "value": "Highcourt - Lantern terrace"
+                          },
+                          "RESREF": {
+                            "type": "resref",
+                            "value": "esc_terrace"
+                          }
+                        },
+                        {
+                          "__struct_id": 0,
+                          "NAME": {
+                            "type": "cexostring",
+                            "value": "Highcourt - Long veranda"
+                          },
+                          "RESREF": {
+                            "type": "resref",
+                            "value": "esc_veranda"
+                          }
+                        },
+                        {
+                          "__struct_id": 0,
+                          "NAME": {
+                            "type": "cexostring",
+                            "value": "Porcelain enclosure - 20 m lattice"
+                          },
+                          "RESREF": {
+                            "type": "resref",
+                            "value": "esc_wall"
+                          }
+                        },
+                        {
+                          "__struct_id": 0,
+                          "NAME": {
+                            "type": "cexostring",
+                            "value": "Highcourt - Cloud pavilion"
+                          },
+                          "RESREF": {
+                            "type": "resref",
+                            "value": "esc_watch"
+                          }
+                        },
+                        {
+                          "__struct_id": 0,
+                          "NAME": {
+                            "type": "cexostring",
+                            "value": "Garden stone"
+                          },
+                          "RESREF": {
+                            "type": "resref",
+                            "value": "wce_marl"
+                          }
+                        },
+                        {
+                          "__struct_id": 0,
+                          "NAME": {
+                            "type": "cexostring",
+                            "value": "Moss ledge"
+                          },
+                          "RESREF": {
+                            "type": "resref",
+                            "value": "wce_scree"
+                          }
+                        },
+                        {
+                          "__struct_id": 0,
+                          "NAME": {
+                            "type": "cexostring",
+                            "value": "Cloud stone"
+                          },
+                          "RESREF": {
+                            "type": "resref",
+                            "value": "wce_strata"
                           }
                         }
                       ]
@@ -1893,6 +2498,17 @@
                     "RESREF": {
                       "type": "resref",
                       "value": "wce_lamp"
+                    }
+                  },
+                  {
+                    "__struct_id": 0,
+                    "NAME": {
+                      "type": "cexostring",
+                      "value": "Silver-edged lantern"
+                    },
+                    "RESREF": {
+                      "type": "resref",
+                      "value": "esc_lantern"
                     }
                   }
                 ]
